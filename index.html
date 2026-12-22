@@ -177,9 +177,6 @@ h2.sec{font-size:25px;font-weight:600;margin:34px 0 12px;line-height:1.1}
 .rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 28px}.rg button{display:flex;justify-content:space-between;gap:10px;border:0;border-bottom:1px solid var(--line);background:none;min-height:50px;padding:6px 2px;text-align:left;cursor:pointer;align-items:center}.rg button:hover{background:var(--soft)}.rg b{color:var(--mute);font-weight:500}
 @media(max-width:900px){.bdz{grid-template-columns:1fr}.bdz>section:not(.on){display:none}.bdz>section{background:none;padding:0}.bdz>section h3{display:none}.bdz .q{font-size:15px;padding:14px}.bdz .q p{-webkit-line-clamp:none}
 .segs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 14px}.segs button{border:1px solid var(--line);background:var(--card);border-radius:9px;min-height:62px;font-size:12.5px;line-height:1.15;padding:5px 2px;cursor:pointer;color:var(--mute)}.segs b{display:block;font-size:19px;color:var(--ink)}.segs .on{background:var(--field);color:#d6ece7;border-color:var(--field)}.segs .on b{color:#fff}
-#tabs{position:fixed;inset:auto 0 0 0;z-index:15;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-#tabs button{flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:6px 0;font-size:12.5px;color:var(--mute)}#tabs svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#tabs button:hover{color:var(--ink)}#tabs .on{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}#tabs i{position:absolute;top:5px;left:55%;font-size:11.5px;padding:1px 6px}
-.hd{min-height:54px;gap:8px}.tb{top:54px}main{padding-bottom:96px}.toast{bottom:84px!important}
 .dayz{grid-template-columns:1fr;gap:22px}.full{padding-top:26px}.mo{grid-template-columns:1fr;gap:6px}}
 @media(max-width:600px){.outl{display:none}.pt h1{font-size:27px}.phd{grid-template-columns:1fr;gap:10px}.phd .dd{text-align:left;display:flex;align-items:baseline;gap:10px}.phd .dd b{font-size:42px}.tb button{padding:0 11px}
 .bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bar input.f,.bar select.f{min-width:0;max-width:none}.bar input[type=search]{grid-column:1/-1}.bar>.btn:only-child{grid-column:1/-1}
@@ -197,10 +194,21 @@ table.stack td>*{grid-column:2}table.stack td.id:first-child{font-size:16px}.rn{
 @media(max-width:600px){.tb{gap:0}.tb button{padding:0 9px;font-size:14px}.tb+*+*+.bar .p,.bar #all0{grid-column:1/-1}.kpis:has(.kpi:nth-child(3):last-child) .kpi:last-child{grid-column:1/-1}}
 
 .six{margin:18px 0 0;grid-template-columns:repeat(6,minmax(0,1fr))}.six .kpi{text-align:left;cursor:pointer;min-height:84px;align-content:start}.six .kpi:hover{border-color:var(--field)}.six+.card{margin-top:18px}
-@media(max-width:900px){.lx{display:none}.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 :root{--ft:"Times New Roman",Tinos,Times,serif}
 body{font-size-adjust:.49}
+
+@media(max-width:900px){.hd{gap:10px}#tabs button{padding:0 9px}}
+@media(max-width:720px){.lx{display:none}#tabs{position:fixed;inset:auto 0 0 0;z-index:15;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:6px 0;font-size:12.5px;color:var(--mute)}#tabs svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#tabs button:hover{color:var(--ink)}#tabs .on{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}#tabs i{position:absolute;top:5px;left:55%;font-size:11.5px;padding:1px 6px}
+.hd{min-height:54px;gap:8px}.tb{top:54px}main{padding-bottom:96px}.toast{bottom:84px!important}}
+@media(min-width:721px) and (max-width:900px){.hd .outl{display:none}}
+
+.vide{max-width:680px;padding:14px 0 10px}.vide h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 12px}.vide p{margin:0;color:#c6e0db}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;margin:24px 0 12px;border-radius:10px;background:var(--acc);color:#2a0d00;font-weight:700;font-size:18px;cursor:pointer}.vide:has(#fi:focus-visible) .cta{outline:3px solid #fff;outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#tabs button{white-space:nowrap}#tabs .lx{margin-left:-4px}@media(max-width:900px){.lx{display:none}}
 </style>
 <main id="main"><p class="mute">Chargement…</p></main>
 </div></div>
@@ -757,6 +765,11 @@ function readXlsx(buf){const wb=XLSX.read(buf,{type:'array',cellDates:true});con
   let mx=0;for(const r of out)if(r.A){const x=parseInt(r.A.replace(ENT[e].p,''));if(x>mx)mx=x}for(const r of out)if(!r.A)r.A=ENT[e].p+String(++mx).padStart(ENT[e].n,'0');
   data[e]=out;n+=out.length}
  return{data,n}}
+async function onImport(ev){const file=ev.target.files[0];if(!file)return;const msg=$('#imsg');msg.textContent='Lecture…';
+  try{let data,cfg=null,n;if(/\.json$/i.test(file.name)){const o=JSON.parse(await file.text());if(!o.data)throw new Error('fichier non reconnu');data=o.data;cfg={params:o.params,lists:o.lists,catalogue:o.catalogue,phase:o.phase,rates:o.rates};n=Object.values(data).reduce((s,a)=>s+a.length,0)}
+   else{if(!window.XLSX)throw new Error('bibliothèque Excel indisponible');({data,n}=readXlsx(new Uint8Array(await file.arrayBuffer())))}
+   askConfirm(`Remplacer les données actuelles par ${n} enregistrement(s) de « ${file.name} » ?`,async()=>{for(const e in ENT)data[e]=data[e]||[];await bulkReplace(data,cfg,(i,t)=>msg.textContent=`Import… ${i}/${t}`);msg.textContent=`${n} enregistrement(s) importé(s).`;await logJ('IMPORT',file.name,'Autre','Import de '+n+' enregistrement(s)');refresh();toast(n+' enregistrements importés');go('dashboard');if(syncOn()){try{await pushAll();toast('Import envoyé vers Google Sheets')}catch(e){toast('Import local OK – envoi Google Sheets en échec : '+e.message)}}})}
+  catch(err){msg.textContent='Import impossible : '+(err?.message||err)}ev.target.value=''}
 function vData(){setTitle('Import / export');
  $('#main').innerHTML=`${mode==='db'&&dbEmpty?banner():''}
  <div class="g2"><div class="card"><h3>Exporter</h3><p>Le classeur complet (toutes les bases, valeurs calculées et alertes) ou une sauvegarde intégrale réimportable.</p><div class="bar"><button class="btn p" id="xa">Exporter tout en Excel</button><button class="btn" id="xj">Sauvegarde complète (.json)</button></div></div>
@@ -766,11 +779,7 @@ function vData(){setTitle('Import / export');
  <div class="card"><h3>Stockage</h3><p>${mode==='db'?'Les données sont enregistrées dans la <b>base partagée</b> de cette page : toute personne à qui vous donnez accès en modification voit et met à jour le même registre.':(syncOn()?'Les données sont enregistrées sur ce téléphone <b>et synchronisées avec Google Sheets</b>. ':'Les données sont enregistrées <b>dans le navigateur de cet appareil</b>. Faites régulièrement une sauvegarde .json ; vider le navigateur efface les données. ')}</p>
  <div class="bar">${HAS_SEED?'<button class="btn w" id="rs">Recharger les données d’origine du classeur</button>':''}${STANDALONE?'<button class="btn" id="cpin">Changer le code d’accès</button>':''}${STANDALONE&&!isInstalled()&&!canInstall()?'<button class="btn" id="reinst">Réafficher l’icône Installer</button>':''}<button class="btn d w" id="clr">Vider toutes les données</button></div></div>`;
  $('#xa').onclick=exportAll;$('#xj').onclick=backupJSON;bindSync();
- $('#fi').onchange=async ev=>{const file=ev.target.files[0];if(!file)return;const msg=$('#imsg');msg.textContent='Lecture…';
-  try{let data,cfg=null,n;if(/\.json$/i.test(file.name)){const o=JSON.parse(await file.text());if(!o.data)throw new Error('fichier non reconnu');data=o.data;cfg={params:o.params,lists:o.lists,catalogue:o.catalogue,phase:o.phase,rates:o.rates};n=Object.values(data).reduce((s,a)=>s+a.length,0)}
-   else{if(!window.XLSX)throw new Error('bibliothèque Excel indisponible');({data,n}=readXlsx(new Uint8Array(await file.arrayBuffer())))}
-   askConfirm(`Remplacer les données actuelles par ${n} enregistrement(s) de « ${file.name} » ?`,async()=>{for(const e in ENT)data[e]=data[e]||[];await bulkReplace(data,cfg,(i,t)=>msg.textContent=`Import… ${i}/${t}`);msg.textContent=`${n} enregistrement(s) importé(s).`;await logJ('IMPORT',file.name,'Autre','Import de '+n+' enregistrement(s)');refresh();if(syncOn()){try{await pushAll();toast('Import envoyé vers Google Sheets')}catch(e){toast('Import local OK – envoi Google Sheets en échec : '+e.message)}}})}
-  catch(err){msg.textContent='Import impossible : '+(err?.message||err)}ev.target.value=''};
+ $('#fi').onchange=onImport;
  if($('#cpin'))$('#cpin').onclick=()=>pinScreen('set');if($('#reinst'))$('#reinst').onclick=()=>{clearInstFlag();installedNow=false;relatedFound=false;showInstall();toast('Icône Installer réaffichée');vData()};
  if($('#rs'))$('#rs').onclick=()=>askConfirm('Remplacer toutes les données par celles du classeur d’origine (COSMOS, 10/12/2026) ? Les modifications faites depuis dans l’application seront perdues.',async()=>{await bulkReplace(clone(SEED.data),{params:{...clone(SEED.params),utilisateur:S.params.utilisateur},lists:clone(SEED.lists),catalogue:clone(SEED.catalogue),phase:clone(SEED.phase),rates:clone(SEED.rates)},(i,t)=>$('#imsg').textContent=`${i}/${t}`);toast('Données d’origine rechargées');refresh()});
  $('#clr').onclick=()=>askConfirm('Vider TOUTES les données (les paramètres et listes sont conservés) ? Pensez à exporter une sauvegarde avant.',async()=>{await bulkReplace(Object.fromEntries(Object.keys(ENT).map(e=>[e,[]])),null);toast('Données vidées');refresh()});
@@ -810,8 +819,14 @@ async function moveAll(ids){if(roGuard())return;try{for(const id of ids){const q
 function qCard(q,name){const i=stg(q),c=C(q),d=dn(c.Q);return `<article class="q"><header><span><b>${name?esc(c.pn||IDX.PRODUITS[IDX.REGISTRE_AMM[q.B]?.G]?.B||q.B):esc(q.A)}</b> · ${esc(q.F||'')}</span><span>${isOpen(q)&&d!=null?jj(d-TD):esc(ST[i][0])}</span></header><p>${esc(q.G||'')}</p>${q.N?`<div class="need">À fournir : ${esc(q.N)}</div>`:''}
  <div class="ac">${i<4?`<button class="btn p w" data-adv="${esc(q.A)}">${NEXT[i]}</button>`:''}${i>0?`<button class="btn w" data-rew="${esc(q.A)}">Étape précédente</button>`:''}<button class="btn" data-go="QUERIES|${esc(q.A)}">Détail</button></div></article>`}
 
-/* ---------- Aujourd'hui ---------- */
-function vDash(){if(!Object.entries(S.data).some(([e,a])=>e!=='JOURNAL'&&a.length)){vStats();return}
+/* ---------- Accueil d'un appareil encore vide ---------- */
+function vEmpty(){setTitle('Tableau de bord');const db0=mode==='db';
+ $('#main').innerHTML=`<section class="full" style="margin-top:-14px"><div class="vide"><h1>Importez votre classeur pour afficher le tableau de bord</h1><p>${db0?'La base partagée ne contient encore aucun dossier.':'L’application est installée, mais cet appareil ne contient encore aucun dossier.'}</p>
+ ${isRO()?'<p style="margin-top:18px">Accès en consultation : les données arriveront dès que l’administrateur les aura envoyées.</p>':`<label class="cta" for="fi">Choisir le classeur Excel COSMOS</label><input type="file" id="fi" accept=".json,.xlsx,.xlsm" class="vh"><p id="imsg" role="status">Fichier .xlsx, ou sauvegarde .json de cette application.</p>`}</div></section>
+ ${STANDALONE&&!syncOn()?'<h2 class="sec">Rejoindre un registre déjà partagé</h2><div class="bar"><button class="btn" id="wScan">Scanner le QR code</button><button class="btn" id="wKey">Saisir un code personnel</button></div>':''}<div style="margin-top:18px">${installCard()}</div>`;
+ if($('#fi'))$('#fi').onchange=onImport;if($('#wScan'))$('#wScan').onclick=scanQR;if($('#wKey'))$('#wKey').onclick=()=>pinScreen('key');if($('#instCard'))$('#instCard').onclick=doInstall}
+/* ---------- Tableau de bord ---------- */
+function vDash(){if(!Object.entries(S.data).some(([e,a])=>e!=='JOURNAL'&&a.length)){vEmpty();return}
  setTitle('Tableau de bord');const Q=Dt('QUERIES'),O=Q.filter(isOpen),due=minDue(Q),late=O.filter(q=>dn(C(q).Q)!=null&&dn(C(q).Q)<TD).length,n=due==null?null:due-TD;
  const pO=new Set(O.map(q=>IDX.REGISTRE_AMM[q.B]?.G)).size,todo=[];
  for(const p of Dt('PRODUITS')){const a=qOf(p.A),x=[0,1,2].map(i=>a.filter(q=>stg(q)===i).length),dd=minDue(a);const w=dd==null?'':(dd-TD<0?'En retard de '+pl(TD-dd,'jour'):'Échéance '+(internal(a.filter(isOpen))?'interne ':'')+'le '+fmtD(fromDn(dd)));const lv=dd!=null&&dd<TD?'r':'o';
@@ -888,7 +903,7 @@ function vRegs(){setTitle('Registres');const G=[['Suivi des dossiers',['REGISTRE
 const TABS=[['dashboard','Tableau<span class="lx"> de bord</span>','<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/>'],['produits','Produits','<rect x="3" y="8.5" width="18" height="7" rx="3.5"/><path d="M12 8.5v7"/>'],['reponses','Réponses','<path d="M4 4h16v12H9l-5 4z"/><path d="m9 10 2 2 4-4"/>'],['calendrier','Calendrier','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'],['registres','Registres','<path d="M4 5h16M4 12h16M4 19h16"/>']];
 function renderNav(){const n=view.name,cur=n==='produit'?'produits':['dashboard','produits','reponses','calendrier'].includes(n)?n:'registres';const a=Dt('QUERIES').filter(q=>isOpen(q)).length;
  $('#tabs').innerHTML=TABS.map(([k,l,p])=>`<button type="button" data-tab="${k}" ${k==='dashboard'?'aria-label="Tableau de bord"':''} class="${cur===k?'on':''}" ${cur===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${l}${k==='reponses'&&a?`<i>${a}</i>`:''}</button>`).join('');
- for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>go(b.dataset.tab);$('#pt').hidden=n==='dashboard'&&Object.entries(S.data).some(([e,x])=>e!=='JOURNAL'&&x.length)||n==='produit'}
+ for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>go(b.dataset.tab);$('#pt').hidden=n==='dashboard'||n==='produit'}
 function setTitle(t){$('#ttl').textContent=t;document.title=t+' – AMM COSMOS';if(typeof applyRole==='function'&&STANDALONE)applyRole()}
 
 /* ---------- Aide ---------- */

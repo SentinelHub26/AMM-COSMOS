@@ -39,7 +39,7 @@ a{color:light-dark(#0b6b66,var(--sky))}
 </style>
 <div class="app">
 <div id="side" hidden><button id="burger"></button><div id="navlinks"></div><a id="outSide"></a></div>
-<header class="hd"><a class="brandx" href="#dashboard" data-k="dashboard">AMM <span>UNI PHARMA</span></a><nav id="tabs" aria-label="Navigation principale"></nav><span class="sp"></span><span id="whoChip" class="whochip" title=""></span><button id="instBtn" class="btn p" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px"><img src="icon-192.png" alt="" width="24" height="24" style="border-radius:6px"><span class="outl">Installer</span></button><button id="outBtn" class="btn" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px" title="Se déconnecter (verrouiller l’application)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="outl">Déconnexion</span></button></header>
+<header class="hd"><a class="brandx" href="#dashboard" data-k="dashboard" aria-label="AMM UNI PHARMA, tableau de bord"><img src="logo-uni.png" alt="" width="300" height="249">AMM <span>UNI PHARMA</span></a><nav id="tabs" aria-label="Navigation principale"></nav><span class="sp"></span><span id="whoChip" class="whochip" title=""></span><button id="instBtn" class="btn p" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px"><img src="icon-192.png" alt="" width="24" height="24" style="border-radius:6px"><span class="outl">Installer</span></button><button id="outBtn" class="btn" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px" title="Se déconnecter (verrouiller l’application)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="outl">Déconnexion</span></button></header>
 <div class="pt" id="pt"><h1 id="ttl">Tableau de bord</h1><small id="syncInfo"></small></div>
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
@@ -230,6 +230,25 @@ button.kpi,.pc{transition:transform .18s,box-shadow .18s}
 @media(hover:hover){.pc:hover,button.kpi:hover{border-color:color-mix(in srgb,var(--field) 45%,var(--mint));transform:translateY(-3px);box-shadow:var(--shh)}}
 .pc:active,button.kpi:active{transform:translateY(0);box-shadow:var(--sh)}
 @media(max-width:600px){table.stack tbody tr{border-color:var(--edge);box-shadow:var(--sh);background:var(--lift)}}
+/* Logos */
+.brandx{display:flex;align-items:center;gap:10px}.brandx img{height:46px;width:auto;flex:none}
+.ll{display:inline-block;height:44px;width:auto;padding:6px 10px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--edge),0 6px 14px -8px var(--shc);flex:none}
+h2.sec:has(.ll){display:flex;align-items:center;gap:14px;flex-wrap:wrap}h2.sec:has(.ll)+p{margin-top:0!important}h2.sec .ll{height:60px;padding:8px 12px}
+.todo button:has(.ll){grid-template-columns:10px auto minmax(0,1fr) auto}
+.phd .ll{height:52px;display:block;margin:10px 0 0;box-shadow:0 10px 20px -10px #000a}.dayz .ll{height:66px;margin-bottom:22px;box-shadow:0 14px 26px -12px #000c}
+@media(max-width:600px){.todo .ll{height:36px;padding:5px 7px}h2.sec .ll{height:54px}}
+@media(max-width:720px){.brandx{gap:8px}.brandx span{display:none}.brandx img{height:42px}}
+/* Photos des produits */
+.pc .im.ph{width:84px;height:84px;top:14px;right:14px;object-fit:cover;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--edge),0 10px 18px -8px var(--shc)}
+.phs{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}.phs:empty{display:none}
+.phs .th{width:104px;height:104px;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;background:#fff;box-shadow:0 0 0 2px #ffffff40,0 14px 24px -10px #000c;transition:transform .18s}.phs .th img{display:block;width:100%;height:100%;object-fit:cover}
+@media(hover:hover){.phs .th:hover{transform:translateY(-3px)}}
+.phs .ad{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:8px 16px;border:1px solid color-mix(in srgb,var(--mint) 55%,transparent);border-radius:12px;color:var(--mint);cursor:pointer;font-weight:600}.phs .ad:hover{background:#ffffff14}.phs .ad:has(input:focus-visible){outline:3px solid var(--mint);outline-offset:2px}
+.phs .ad svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.phs small{color:#c6dde6;font-size:14px}
+.card .phs{margin-top:0}.card .phs .ad,.card .phs small{color:var(--ink)}.card .phs .ad{border-color:var(--line)}.card .phs .ad:hover{background:var(--soft)}
+@media(hover:hover) and (pointer:fine){.phs .cam{display:none}}
+.phv{max-width:760px!important}.phv img{display:block;width:100%;max-height:66vh;object-fit:contain;border-radius:12px;background:#fff;margin-bottom:14px}
+@media print{.phs{display:none}}
 @media print{.card,.kpi,.q,.pc{box-shadow:none!important;background:#fff!important}.pc .im{display:none}}
 </style>
 <main id="main"><p class="mute">Chargement…</p></main>
@@ -478,13 +497,13 @@ async function bulkReplace(data,cfg,prog){
   for(const[e,id]of cur){await db.doc(docId(e,id)).delete();prog&&prog(++n,tot)}
   if(cfg){Object.assign(S,cfg);await db.doc('cfg/main').set({d:JSON.stringify(cfgObj())})}
   for(const e in data)for(const r of data[e]){await db.doc(docId(e,r.A)).set({ent:e,d:JSON.stringify(stripCalc(r))});prog&&prog(++n,tot)}}
- else{if(cfg)Object.assign(S,cfg);S.data=clone(data);saveLocal();refresh()}}
+ else{if(cfg)Object.assign(S,cfg);S.data=clone(data);phIn(S.data.PRODUITS);saveLocal();refresh()}}
 function nextId(e){const m=ENT[e];let mx=0;for(const r of S.data[e]||[]){const n=parseInt(String(r.A).replace(m.p,''));if(n>mx)mx=n}return m.p+String(mx+1).padStart(m.n,'0')}
 async function logJ(ent,id,act,det){if(ent==='JOURNAL'||isRO())return;const r={A:nextId('JOURNAL'),B:nowStamp(),C:whoName(),D:ent,E:id,F:act,G:det||''};(S.data.JOURNAL=S.data.JOURNAL||[]).push(r);await putRec('JOURNAL',r)}
 
 /* Un compte « laboratoire » travaille dans un espace séparé : les données complètes de l'appareil ne lui sont jamais montrées */
 function dk(){return LSKEY+(SY.lab?'-lab':'')}
-function setLab(l){l=l||'';if((SY.lab||'')===l)return;SY.lab=l;saveSync();if(l)try{localStorage.removeItem(LSKEY+'-lab')}catch(e){}view.name='dashboard';view.ent=null;view.id=null;view.lab='';view.fp='';view.pq='';initLocal()}
+function setLab(l){l=l||'';if((SY.lab||'')===l)return;SY.lab=l;SY.maj='';saveSync();if(l)try{localStorage.removeItem(LSKEY+'-lab')}catch(e){}view.name='dashboard';view.ent=null;view.id=null;view.lab='';view.fp='';view.pq='';initLocal()}
 function initLocal(){mode='local';let st=null;try{st=JSON.parse(localStorage.getItem(dk())||'null')}catch(e){}
  S=st&&st.data?st:clone(SEED);S.lists=S.lists||{};for(const k in SEED.lists)if(!(k in S.lists))S.lists[k]=clone(SEED.lists[k]);for(const e in ENT)S.data[e]=S.data[e]||[];for(const k in SEED.params)if(!(k in S.params))S.params[k]=SEED.params[k];refresh()}
 async function initDb(){
@@ -636,6 +655,7 @@ function vDetail(){const e=view.ent,m=ENT[e],r=IDX[e]?.[view.id];
  const inF=FIELDS(e).filter(f=>r[f.k]!==undefined&&r[f.k]!=='');const emptyF=FIELDS(e).filter(f=>r[f.k]===undefined||r[f.k]==='');
  const cks=calcKeys(e).filter(k=>r.__c[k]!==''&&r.__c[k]!=null);
  let extra='';
+ if(e==='PRODUITS')extra=`<div class="card"><h3>Photos</h3>${phStrip(r)}${isRO()&&!phList(r).length?'<p class="mute" style="margin:0">Aucune photo.</p>':''}</div>`;
  if(e==='REGISTRE_AMM'){const wf=(S.data.WORKFLOW||[]).filter(x=>x.B===r.A);const steps=S.lists.Etapes||[];
   extra=`<div class="card"><h3>Avancement du workflow ${r.__c.AP?'('+esc(r.__c.AP)+')':''}</h3><div class="steps">${steps.map(s=>{const w=wf.find(x=>x.D===s);const st=w?.I||'';return `<div class="${st==='Terminé'?'ok':st==='En cours'?'cur':st==='Bloqué'?'bl':''}"><b>${esc(s)}</b><br>${esc(st||'—')}</div>`}).join('')}</div>
   <div class="bar noprint w" style="margin:10px 0 0"><button class="btn s" id="genWf">Créer les 8 étapes manquantes</button><button class="btn s" id="genCk">Générer la checklist CTD (${S.catalogue.length} documents)</button></div></div>
@@ -656,7 +676,7 @@ function vDetail(){const e=view.ent,m=ENT[e],r=IDX[e]?.[view.id];
  if($('#ed')){$('#ed').onclick=()=>openForm(e,r);$('#dup').onclick=()=>{const c=stripCalc(r);delete c.A;openForm(e,null,c)};$('#del').onclick=()=>confirmDel(e,r)}
  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const[e2,f]=b.dataset.add.split('|');const pre={[f]:r.A};if(e2==='DECISIONS_AMM'&&e==='REGISTRE_AMM')pre.C=r.G;openForm(e2,null,pre)});
  document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>runFix(FX[+b.dataset.fx]));
- if($('#genWf'))$('#genWf').onclick=()=>genWorkflow(r);if($('#genCk'))$('#genCk').onclick=()=>genChecklist(r);
+ if(e==='PRODUITS')phBind(r);if($('#genWf'))$('#genWf').onclick=()=>genWorkflow(r);if($('#genCk'))$('#genCk').onclick=()=>genChecklist(r);
  bindRows()}
 async function genAllChecklists(list){if(roGuard())return;let n=0;const add=[];
  for(const r of list){const have=new Set((S.data.CHECKLIST_DOCS||[]).filter(x=>x.B===r.A).map(x=>x.D));
@@ -780,9 +800,9 @@ function exportAll(){if(!window.XLSX){toast('Bibliothèque Excel indisponible (h
  for(const e in ENT){const cols=['A',...FIELDS(e).map(f=>f.k),...calcKeys(e)];XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(sheetRows(e,S.data[e]||[],cols).length?sheetRows(e,S.data[e]||[],cols):[Object.fromEntries(cols.map(k=>[label(e,k),'']))]),e.slice(0,31))}
  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(ALERTS.map(a=>({'Niveau':a.lv,'Type':ATYPES[a.t-1],'Référence':a.id,'Objet':a.txt,'Échéance':fmtD(a.due),'Jours restants':a.d}))),'ALERTES');
  saveFile('Registre AMM UNI PHARMA '+fromDn(TD)+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
-function backupJSON(){const o={app:'amm-registre',version:1,exported:nowStamp(),...cfgObj(),data:Object.fromEntries(Object.entries(S.data).map(([e,a])=>[e,a.map(stripCalc)]))};saveFile('Sauvegarde AMM '+fromDn(TD)+'.json',new Blob([JSON.stringify(o,null,1)],{type:'application/json'}))}
+function backupJSON(){const o={app:'amm-registre',version:1,exported:nowStamp(),...cfgObj(),data:Object.fromEntries(Object.entries(S.data).map(([e,a])=>[e,a.map(r=>e==='PRODUITS'?phOut(stripCalc(r)):stripCalc(r))]))};saveFile('Sauvegarde AMM '+fromDn(TD)+'.json',new Blob([JSON.stringify(o,null,1)],{type:'application/json'}))}
 function readXlsx(buf){const wb=XLSX.read(buf,{type:'array',cellDates:true});const data={};let n=0;
- for(const e in ENT){const ws=wb.Sheets[e];if(!ws)continue;const rows=XLSX.utils.sheet_to_json(ws,{header:'A',range:5,defval:'',raw:true});const fk=FIELDS(e).map(f=>f.k);const out=[];
+ for(const e in ENT){const ws=wb.Sheets[e];if(!ws)continue;if(ws.A1&&String(ws.A1.v).trim()===label(e,'A'))throw new Error('ce fichier est un export de consultation, il ne se réimporte pas. Utilisez la sauvegarde complète .json ou le classeur d’origine');const rows=XLSX.utils.sheet_to_json(ws,{header:'A',range:5,defval:'',raw:true});const fk=FIELDS(e).map(f=>f.k);const out=[];
   for(const row of rows){const rec={};for(const k of fk){let v=row[k];if(v instanceof Date&&e==='JOURNAL'){const d=new Date(v.getTime()+3e4),p=x=>String(x).padStart(2,'0');v=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}if(v instanceof Date){const d=new Date(v.getTime()+12*36e5);v=d.toISOString().slice(0,10)}if(v!==''&&v!=null)rec[k]=typeof v==='string'?v.trim():v}
    for(const f of FIELDS(e))if(f.t==='date'&&typeof rec[f.k]==='number')rec[f.k]=fromDn(Math.round(rec[f.k])-25569);
    if(!Object.keys(rec).length)continue;rec.A=row.A&&String(row.A).startsWith(ENT[e].p)?String(row.A):null;out.push(rec)}
@@ -791,7 +811,7 @@ function readXlsx(buf){const wb=XLSX.read(buf,{type:'array',cellDates:true});con
  return{data,n}}
 async function onImport(ev){const file=ev.target.files[0];if(!file)return;const msg=$('#imsg');msg.textContent='Lecture…';
   try{let data,cfg=null,n;if(/\.json$/i.test(file.name)){const o=JSON.parse(await file.text());if(!o.data)throw new Error('fichier non reconnu');data=o.data;cfg={params:o.params,lists:o.lists,catalogue:o.catalogue,phase:o.phase,rates:o.rates};n=Object.values(data).reduce((s,a)=>s+a.length,0)}
-   else{if(!window.XLSX)throw new Error('bibliothèque Excel indisponible');({data,n}=readXlsx(new Uint8Array(await file.arrayBuffer())))}
+   else{if(!window.XLSX)throw new Error('bibliothèque Excel indisponible');({data,n}=readXlsx(new Uint8Array(await file.arrayBuffer())));for(const r of data.PRODUITS||[]){const o=IDX.PRODUITS[r.A];if(o&&o.B===r.B)for(const k of PHK)if(o[k])r[k]=o[k]}}
    askConfirm(`Remplacer les données actuelles par ${n} enregistrement(s) de « ${file.name} » ?`,async()=>{for(const e in ENT)data[e]=data[e]||[];await bulkReplace(data,cfg,(i,t)=>msg.textContent=`Import… ${i}/${t}`);msg.textContent=`${n} enregistrement(s) importé(s).`;await logJ('IMPORT',file.name,'Autre','Import de '+n+' enregistrement(s)');refresh();toast(n+' enregistrements importés');go('dashboard');if(syncOn()){try{await pushAll();toast('Import envoyé vers Google Sheets')}catch(e){toast('Import local OK – envoi Google Sheets en échec : '+e.message)}}})}
   catch(err){msg.textContent='Import impossible : '+(err?.message||err)}ev.target.value=''}
 function vData(){setTitle('Import / export');
@@ -822,6 +842,8 @@ const Dt=e=>S.data[e]||[];
 /* UNI PHARMA est le représentant local de plusieurs laboratoires : chaque produit est rattaché au sien */
 const labId=p=>p?(p.AB||Dt('REGISTRE_AMM').find(d=>d.G===p.A)?.E||''):'';
 const labName=p=>IDX.LABORATOIRES[labId(p)]?.B||'';
+/* Logos fournis par les laboratoires, reconnus à leur nom */
+const labLogo=n=>/\bcosmos\b/i.test(n||'')?'<img class="ll" src="logo-cosmos.png" alt="Logo COSMOS">':'';
 const auLab=p=>labName(p)?'à '+labName(p):'au laboratoire';
 const labQ=q=>IDX.PRODUITS[IDX.REGISTRE_AMM[q.B]?.G];
 const labs=()=>{const L=Dt('LABORATOIRES').map(l=>({id:l.A,n:l.B,c:l.C||''}));if(Dt('PRODUITS').some(p=>!IDX.LABORATOIRES[labId(p)]))L.push({id:'?',n:'Laboratoire non renseigné',c:''});return L.map(l=>{const P=Dt('PRODUITS').filter(p=>(IDX.LABORATOIRES[labId(p)]?labId(p):'?')===l.id),Q=P.flatMap(p=>qOf(p.A)),o=Q.filter(q=>C(q).S==='Oui');return{...l,P,o:o.length,late:o.filter(q=>dn(C(q).Q)!=null&&dn(C(q).Q)<TD).length,due:minDue(Q.filter(q=>dn(C(q).Q)>=TD))}})};
@@ -865,6 +887,48 @@ function pic(p){const nrm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u0
 function qCard(q,name){const i=stg(q),c=C(q),d=dn(c.Q);return `<article class="q"><header><span><b>${name?esc(c.pn||IDX.PRODUITS[IDX.REGISTRE_AMM[q.B]?.G]?.B||q.B):esc(q.A)}</b> · ${esc(q.F||'')}${name&&labName(labQ(q))?'<br>'+esc(labName(labQ(q))):''}</span><span>${isOpen(q)&&d!=null?jj(d-TD):esc(ST[i][0])}</span></header><p>${esc(q.G||'')}</p>${q.N?`<div class="need">À fournir : ${esc(q.N)}</div>`:''}
  <div class="ac">${i<4?`<button class="btn p w" data-adv="${esc(q.A)}">${NEXT[i]}</button>`:''}${i>0?`<button class="btn w" data-rew="${esc(q.A)}">Étape précédente</button>`:''}<button class="btn" data-go="QUERIES|${esc(q.A)}">Détail</button></div></article>`}
 
+/* ---------- Photos des produits ----------
+ * Les fiches ne contiennent qu'une référence (#empreinte) ; l'image compressée est gardée dans IndexedDB
+ * et n'est jointe à la fiche que pour l'envoi vers Google Sheets et la sauvegarde .json. */
+const PHK=['PH1','PH2','PH3'],PHMAX=45000,PHOTOS=new Map(),PHRE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+const phDb=new Promise(res=>{try{const q=indexedDB.open(LSKEY+'-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=q.onblocked=()=>res(null)}catch(e){res(null)}});
+const phReady=phDb.then(d=>d&&new Promise(res=>{const c=d.transaction('p').objectStore('p').openCursor();c.onsuccess=()=>{const r=c.result;if(r){if(!PHOTOS.has(r.key))PHOTOS.set(r.key,r.value);r.continue()}else res()};c.onerror=()=>res()})).catch(()=>{});
+function phHash(s){const h=n=>{let a=0xdeadbeef^n,b=0x41c6ce57^n;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(b>>>0).toString(16).padStart(8,'0')+(a>>>0).toString(16).padStart(8,'0')};return '#'+h(1)+h(7)}
+async function phPut(u){const k=phHash(u);PHOTOS.set(k,u);const d=await phDb;if(!d)return{k,ok:false};return new Promise(res=>{try{const t=d.transaction('p','readwrite');t.objectStore('p').put(u,k);t.oncomplete=()=>res({k,ok:true});t.onerror=t.onabort=()=>res({k,ok:false})}catch(e){res({k,ok:false})}})}
+/* image reçue -> référence */
+function phIn(rows){for(const r of rows||[])for(const k of PHK){const v=r[k];if(v==null)continue;if(typeof v==='string'&&v[0]==='#')continue;if(typeof v==='string'&&PHRE.test(v)){r[k]=phHash(v);if(!PHOTOS.has(r[k])){PHOTOS.set(r[k],v);phPut(v)}}else delete r[k]}return rows}
+/* référence -> image, dans une copie */
+function phOut(r){let o=r;for(const k of PHK)if(typeof r[k]==='string'&&r[k][0]==='#'){if(o===r)o={...r};if(PHOTOS.has(r[k]))o[k]=PHOTOS.get(r[k]);else delete o[k]}return o}
+const phMiss=rows=>(rows||[]).some(r=>PHK.some(k=>typeof r[k]==='string'&&r[k][0]==='#'&&!PHOTOS.has(r[k])));
+async function phBody(b){const L=b.action==='upsert'&&b.ent==='PRODUITS'?[b.rec]:b.action==='pushAll'?(b.bases||[]).find(x=>x.ent==='PRODUITS')?.rows:null;if(!L)return b;await phReady;
+ if(phMiss(L)){const j=await api({action:'pull'});phIn(j.data?.PRODUITS)}
+ return b.action==='upsert'?{...b,rec:phOut(b.rec)}:{...b,bases:b.bases.map(x=>x.ent==='PRODUITS'?{...x,rows:x.rows.map(phOut)}:x)}}
+const phList=p=>PHK.map(k=>p[k]).filter(v=>typeof v==='string'&&v[0]==='#');
+const phImg=p=>{const u=PHOTOS.get(phList(p)[0]);return u?`<img class="im ph" src="${u}" alt="">`:pic(p)};
+function phStrip(p){const L=phList(p),ic='<svg viewBox="0 0 24 24" aria-hidden="true">',add=!isRO()&&L.length<PHK.length&&mode==='local';
+ return `<div class="phs">${L.map((k,i)=>PHOTOS.has(k)?`<button class="th" data-ph="${i}" aria-label="Agrandir la photo ${i+1} de ${esc(p.B)}"><img src="${PHOTOS.get(k)}" alt=""></button>`:'').join('')}${add?`<label class="ad cam">${ic}<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>Prendre une photo<input type="file" class="vh" data-phf accept="image/*" capture="environment"></label><label class="ad">${ic}<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m4 16 5-5 4 4 2.5-2.5L20 17"/><circle cx="15.5" cy="9" r="1.2"/></svg>${L.length?'Ajouter une photo':'Choisir une photo'}<input type="file" class="vh" data-phf accept="image/*" multiple></label>`:''}${!isRO()&&L.length===PHK.length?'<small>3 photos au maximum</small>':''}</div>`}
+function phBind(p){document.querySelectorAll('[data-phf]').forEach(i=>i.onchange=()=>{const f=[...i.files];i.value='';phAdd(p.A,f)});document.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>phView(p.A,+b.dataset.ph))}
+/* Réduit la photo jusqu'à la taille admise par une cellule Google Sheets (50 000 caractères) */
+async function phShrink(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await new Promise((a,b)=>{im.onload=a;im.onerror=()=>b(new Error('ce format d’image n’est pas lisible sur cet appareil'))});
+ const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas'),x=c.getContext('2d');if(!W||!H)throw new Error('image vide');
+ for(const m of[1000,840,700,580,480,380,300,220]){const s=Math.min(1,m/Math.max(W,H));c.width=Math.max(1,Math.round(W*s));c.height=Math.max(1,Math.round(H*s));x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);
+  for(const q of[.82,.7,.58]){let u=c.toDataURL('image/webp',q);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',q);if(u.length<=PHMAX)return u}}
+ throw new Error('photo trop lourde')}finally{URL.revokeObjectURL(url)}}
+async function phSave(id,L,det){const p=IDX.PRODUITS[id];if(!p)return;const rec=stripCalc(p);PHK.forEach((k,i)=>{if(L[i])rec[k]=L[i];else delete rec[k]});await putRec('PRODUITS',rec);await logJ('PRODUITS',id,'Modification',det)}
+async function phAdd(id,files){if(roGuard()||!files.length)return;toast('Préparation de la photo…');let n=0,err='';
+ try{navigator.storage?.persist?.()}catch(e){}
+ const L=phList(IDX.PRODUITS[id]),free=PHK.length-L.length;
+ for(const f of files.slice(0,free)){try{const{k,ok}=await phPut(await phShrink(f));if(!ok&&!syncOn())throw new Error('cet appareil refuse d’enregistrer des images (navigation privée ou mémoire pleine)');if(!L.includes(k)){L.push(k);n++}else err='cette photo est déjà enregistrée'}catch(e){err=String(e.message||e)}}
+ if(n){try{await phSave(id,L,n>1?n+' photos ajoutées':'Photo ajoutée')}catch(e){err=String(e.message||e)}}
+ toast(err?'Photo non ajoutée : '+err:files.length>free?`${n} photo(s) ajoutée(s), 3 au maximum par produit`:n>1?n+' photos ajoutées':'Photo ajoutée')}
+function phView(id,i){const p=IDX.PRODUITS[id],L=phList(p),k=L[i];if(!k)return;
+ $('#modalRoot').innerHTML=`<div class="modal" id="mdl"><div class="box phv" role="dialog" aria-modal="true" aria-label="Photo de ${esc(p.B)}"><h3>${esc(p.B)}${L.length>1?` <span class="mute">photo ${i+1} sur ${L.length}</span>`:''}</h3><img src="${PHOTOS.get(k)||''}" alt="Photo de ${esc(p.B)}"><div class="bar" style="margin:0">${L.length>1?'<button class="btn" id="phN">Photo suivante</button>':''}${i?'<button class="btn w" id="ph1">Mettre en photo principale</button>':''}<button class="btn d w" id="phD">Supprimer</button><button class="btn p" id="cx">Fermer</button></div></div></div>`;
+ $('#cx').onclick=closeForm;$('#mdl').onclick=e=>{if(e.target.id==='mdl')closeForm()};$('#cx').focus();if($('#phN'))$('#phN').onclick=()=>phView(id,(i+1)%L.length);
+ const done=async(N,d)=>{closeForm();try{await phSave(id,N,d);toast(d)}catch(e){toast('Échec : '+(e.message||e))}};
+ if($('#ph1'))$('#ph1').onclick=()=>done([k,...L.filter(x=>x!==k)],'Photo principale modifiée');
+ $('#phD').onclick=()=>askConfirm(`Supprimer cette photo de ${p.B} ?`,()=>done(L.filter(x=>x!==k),'Photo supprimée'))}
+phReady.then(()=>{if(PHOTOS.size&&!$('#mdl')&&(view.name==='produits'||view.name==='produit'||view.ent==='PRODUITS'))render()});
+
 /* ---------- Accueil d'un appareil encore vide ---------- */
 function vEmpty(){setTitle('Tableau de bord');const db0=mode==='db';
  $('#main').innerHTML=`<section class="full" style="margin-top:-14px"><div class="vide"><h1>Importez votre classeur pour afficher le tableau de bord</h1><p>${db0?'La base partagée ne contient encore aucun dossier.':'L’application est installée, mais cet appareil ne contient encore aucun dossier.'}</p>
@@ -888,17 +952,17 @@ function vDash(){if(!Object.entries(S.data).some(([e,a])=>e!=='JOURNAL'&&a.lengt
  if(nw.length)adm.push(['o',`Date de dépôt à renseigner : ${pl(nw.length,'dossier')}`,nm(nw),'Voir','data-nav="produits"']);
  if(nc.length)adm.push(['o',`Checklist CTD à créer : ${pl(nc.length,'dossier')}`,S.catalogue.length+' documents par dossier','Créer','id="ckAll"']);
  const li=a=>`<div class="todo">${a.map(t=>`<button ${t[4]}><span class="lv ${t[0]}"></span><span><b>${esc(t[1])}</b><small>${esc(t[2])}</small></span><em>${t[3]}</em></button>`).join('')}</div>`;
- $('#main').innerHTML=`<section class="full" style="margin-top:-14px"><div class="dayz"><div>${n==null?`<h1>Aucune question ABREMA ouverte</h1><p>${pl(Dt('REGISTRE_AMM').length,'dossier')} dans le registre.</p>`:`<div class="big ${n<0?'late':''}">${Math.abs(n)}</div><h1>${n<0?(Math.abs(n)>1?'jours':'jour')+' de retard sur la première échéance ABREMA':(n>1?'jours':'jour')+' avant la prochaine échéance ABREMA'}</h1><p>${pl(O.length,'question')} ouverte${O.length>1?'s':''} sur ${pl(pO,'produit')}, première échéance le ${fmtD(fromDn(due))}${late?`, dont ${late} en retard`:''}.</p>`}<p style="margin-top:8px">${SY.lab?esc(SY.labN||'')+', représenté par '+esc(S.params.repLocal||''):esc(S.params.repLocal||'')+', représentant local de '+pl(Dt('LABORATOIRES').length,'laboratoire')}</p></div>
+ $('#main').innerHTML=`<section class="full" style="margin-top:-14px"><div class="dayz"><div>${SY.lab?labLogo(SY.labN||labs()[0]?.n):''}${n==null?`<h1>Aucune question ABREMA ouverte</h1><p>${pl(Dt('REGISTRE_AMM').length,'dossier')} dans le registre.</p>`:`<div class="big ${n<0?'late':''}">${Math.abs(n)}</div><h1>${n<0?(Math.abs(n)>1?'jours':'jour')+' de retard sur la première échéance ABREMA':(n>1?'jours':'jour')+' avant la prochaine échéance ABREMA'}</h1><p>${pl(O.length,'question')} ouverte${O.length>1?'s':''} sur ${pl(pO,'produit')}, première échéance le ${fmtD(fromDn(due))}${late?`, dont ${late} en retard`:''}.</p>`}<p style="margin-top:8px">${SY.lab?esc(SY.labN||'')+', représenté par '+esc(S.params.repLocal||''):esc(S.params.repLocal||'')+', représentant local de '+pl(Dt('LABORATOIRES').length,'laboratoire')}</p></div>
  <div class="fun">${ST.map((s,i)=>{const k=Q.filter(q=>stg(q)===i).length;return `<button class="s${i}" data-nav="reponses|${i}"><span>${s[0]}</span><b>${k}</b><span class="tk"><i style="width:${Q.length?k/Q.length*100:0}%"></i></span></button>`}).join('')}</div></div></section>
  <div class="kpis six">${(R=>[['Dossiers AMM',R.length,'produits'],['Dossiers actifs',R.filter(x=>C(x).AG==='Oui').length,'produits'],['En attente de compléments',R.filter(x=>C(x).AF==='Compléments').length,'produits'],['AMM approuvées',R.filter(x=>C(x).AF==='Approuvé').length,'e:DECISIONS_AMM'],['Dossiers en retard',R.filter(x=>C(x).AO==='Oui').length,'alertes'],['Alertes suivies',ALERTS.length,'alertes']])(Dt('REGISTRE_AMM')).map(([l,v,k])=>`<button class="kpi" data-nav="${k}"><b>${v}</b><span>${l}</span></button>`).join('')}</div>${installCard()}
- ${SY.lab?"":`<h2 class="sec">Laboratoires représentés</h2>`}<div class="todo">${(SY.lab?[]:labs()).filter(l=>l.id!=='?'||l.P.length).map(l=>`<button data-lab="${esc(l.id)}"><span class="lv ${l.late?'r':l.o?'o':''}"></span><span><b>${esc(l.n)}</b><small>${[l.c,pl(l.P.length,'produit'),l.o?pl(l.o,'question')+(l.o>1?' ouvertes':' ouverte'):'aucune question ouverte',l.late?l.late+' en retard':'',l.due!=null?'prochaine échéance '+jj(l.due-TD):''].filter(Boolean).map(esc).join(', ')}</small></span><em>Voir</em></button>`).join('')}</div>${todo.length?`<h2 class="sec">À faire pour répondre à l’ABREMA</h2>${li(todo)}`:''}${adm.length&&!isRO()?`<h2 class="sec">À régulariser dans le registre</h2>${li(adm)}`:''}`;
+ ${SY.lab?"":`<h2 class="sec">Laboratoires représentés</h2>`}<div class="todo">${(SY.lab?[]:labs()).filter(l=>l.id!=='?'||l.P.length).map(l=>`<button data-lab="${esc(l.id)}"><span class="lv ${l.late?'r':l.o?'o':''}"></span>${labLogo(l.n)}<span><b>${esc(l.n)}</b><small>${[l.c,pl(l.P.length,'produit'),l.o?pl(l.o,'question')+(l.o>1?' ouvertes':' ouverte'):'aucune question ouverte',l.late?l.late+' en retard':'',l.due!=null?'prochaine échéance '+jj(l.due-TD):''].filter(Boolean).map(esc).join(', ')}</small></span><em>Voir</em></button>`).join('')}</div>${todo.length?`<h2 class="sec">À faire pour répondre à l’ABREMA</h2>${li(todo)}`:''}${adm.length&&!isRO()?`<h2 class="sec">À régulariser dans le registre</h2>${li(adm)}`:''}`;
  if($('#ckAll'))$('#ckAll').onclick=()=>{if(roGuard())return;askConfirm(`Créer la checklist CTD (${S.catalogue.length} documents, statut « Non reçu ») pour ${pl(nc.length,'dossier')} ?`,()=>genAllChecklists(nc))};
  if($('#instCard'))$('#instCard').onclick=doInstall;bindX()}
 
 /* ---------- Produits ---------- */
 function vProds(){setTitle('Produits');const f=(view.pq||'').toLowerCase();const L=Dt('PRODUITS').filter(p=>inLab(p,view.lab)).filter(p=>!f||[p.B,p.C,p.H,p.A,p.E,labName(p)].join(' ').toLowerCase().includes(f));
  $('#main').innerHTML=`<div class="bar"><input class="f" id="pq" type="search" placeholder="Nom, DCI, classe ou laboratoire" aria-label="Rechercher un produit" value="${esc(view.pq||'')}"><select class="f" id="pl" aria-label="Laboratoire">${labOpt(view.lab)}</select><button class="btn w" id="np">Nouveau produit</button></div>${legend()}
- ${labs().map(l=>{const G=L.filter(p=>inLab(p,l.id));return G.length?`<h2 class="sec">${esc(l.n)}</h2><p class="mute" style="margin:-8px 0 12px">${[l.c,pl(l.P.length,'produit'),l.o?pl(l.o,'question')+(l.o>1?' ouvertes':' ouverte'):'',l.late?l.late+' en retard':''].filter(Boolean).map(esc).join(', ')}</p><div class="pg">${G.map(p=>{const a=qOf(p.A),o=a.filter(isOpen),d=minDue(a),r=dosOf(p.A)[0];return `<button class="pc" data-p="${esc(p.A)}"><div><h3>${esc(p.B)}</h3><p>${esc(p.C||'')}${p.E?', '+esc(p.E):''}</p></div>${pic(p)}${seg(a)}<div class="ft"><span>${o.length?pl(o.length,'question')+' ouverte'+(o.length>1?'s':''):'Aucune question ouverte'}</span><b>${d==null?'':jj(d-TD)}</b></div><div class="ft"><span>${esc(r?r.AE||'':C(p).W||'')}</span><span class="mute">${r&&C(r).AP?'Étape '+esc(C(r).AP):''}</span></div></button>`}).join('')}</div>`:''}).join('')||'<p class="empty">Aucun produit trouvé.</p>'}`;$('#pl').onchange=e=>{view.lab=e.target.value;vProds()};
+ ${labs().map(l=>{const G=L.filter(p=>inLab(p,l.id));return G.length?`<h2 class="sec">${labLogo(l.n)}<span>${esc(l.n)}</span></h2><p class="mute" style="margin:-8px 0 12px">${[l.c,pl(l.P.length,'produit'),l.o?pl(l.o,'question')+(l.o>1?' ouvertes':' ouverte'):'',l.late?l.late+' en retard':''].filter(Boolean).map(esc).join(', ')}</p><div class="pg">${G.map(p=>{const a=qOf(p.A),o=a.filter(isOpen),d=minDue(a),r=dosOf(p.A)[0];return `<button class="pc" data-p="${esc(p.A)}"><div><h3>${esc(p.B)}</h3><p>${esc(p.C||'')}${p.E?', '+esc(p.E):''}</p></div>${phImg(p)}${seg(a)}<div class="ft"><span>${o.length?pl(o.length,'question')+' ouverte'+(o.length>1?'s':''):'Aucune question ouverte'}</span><b>${d==null?'':jj(d-TD)}</b></div><div class="ft"><span>${esc(r?r.AE||'':C(p).W||'')}</span><span class="mute">${r&&C(r).AP?'Étape '+esc(C(r).AP):''}</span></div></button>`}).join('')}</div>`:''}).join('')||'<p class="empty">Aucun produit trouvé.</p>'}`;$('#pl').onchange=e=>{view.lab=e.target.value;vProds()};
  const i=$('#pq');i.oninput=()=>{view.pq=i.value;const s=i.selectionStart;vProds();const n=$('#pq');n.focus();n.setSelectionRange(s,s)};$('#np').onclick=()=>openForm('PRODUITS',null,{});bindX()}
 function vProd(){const p=IDX.PRODUITS[view.id];if(!p){go('produits');return}setTitle(p.B);const a=qOf(p.A),D=dosOf(p.A),r=D[0],o=a.filter(isOpen),d=minDue(a),t=view.tab||'q',f=IDX.FABRICANTS[p.T];
  const X=Dt('ECHANGES_AUTORITE').filter(x=>D.some(k=>k.A===x.B)).sort((x,y)=>(String(y.G||y.H)).localeCompare(String(x.G||x.H))||String(y.A).localeCompare(x.A));
@@ -911,13 +975,13 @@ function vProd(){const p=IDX.PRODUITS[view.id];if(!p){go('produits');return}setT
   <h2 class="sec">Documents CTD</h2>${ck.length?tableHTML('CHECKLIST_DOCS',ck,['A','F','I','P','O','Q']):(r?`<p class="mute">La checklist de ce dossier n’est pas encore créée.</p><button class="btn p w" id="gck">Créer la checklist (${S.catalogue.length} documents)</button>`:'')}`}
  if(t==='d'){const row=(e,x,k)=>{const v=rawVal(e,x,k);return v===''||v==null?'':`<div><dt>${esc(label(e,k))}</dt><dd>${disp(e,x,k)}</dd></div>`};h=`${r?`<h2 class="sec" style="margin-top:0">Dossier ${esc(r.A)}</h2><dl class="dl">${['AE','M','N','W','V','AN','AK','AL','AH','AS','AT','AV'].map(k=>row('REGISTRE_AMM',r,k)).join('')}</dl><div class="bar" style="margin-top:14px"><button class="btn p w" data-ed="REGISTRE_AMM|${r.A}">Modifier le dossier</button><button class="btn" data-go="REGISTRE_AMM|${r.A}">Fiche complète</button><button class="btn w" data-new="PAIEMENTS|B|${r.A}">Ajouter un paiement</button><button class="btn w" data-new="DECISIONS_AMM|B|${r.A}|C|${p.A}">Saisir la décision</button></div>`:`<button class="btn p w" data-new="REGISTRE_AMM|G|${p.A}">Créer le dossier AMM</button>`}
   <h2 class="sec">Produit ${esc(p.A)}</h2><dl class="dl">${['D','F','G','H','I','K','L','N','O','R','V','AA','AE','Z'].map(k=>row('PRODUITS',p,k)).join('')}</dl><div class="bar" style="margin-top:14px"><button class="btn w" data-ed="PRODUITS|${p.A}">Modifier le produit</button></div>`}
- $('#main').innerHTML=`<section class="full" style="margin-top:-14px;margin-bottom:0"><div class="phd"><div><button class="bk" data-nav="produits">Tous les produits</button><h1>${esc(p.B)}</h1><p>${esc(p.C||'')}${p.E?', '+esc(p.E):''}${p.F?', '+esc(p.F).toLowerCase():''}</p><p>${labName(p)?'Laboratoire : <b>'+esc(labName(p))+'</b>':'Laboratoire non renseigné'}</p><p>${esc(r?.AE||C(p).W||'')}${r?.W?', déposé le '+fmtD(r.W):''}</p></div>${d==null?'':`<div class="dd"><b style="${d<TD?'color:var(--acc)':''}">${Math.abs(d-TD)}</b><span>${d<TD?'jours de retard':'jours restants'}, ${fmtD(fromDn(d))}</span></div>`}</div></section>
+ $('#main').innerHTML=`<section class="full" style="margin-top:-14px;margin-bottom:0"><div class="phd"><div><button class="bk" data-nav="produits">Tous les produits</button><h1>${esc(p.B)}</h1><p>${esc(p.C||'')}${p.E?', '+esc(p.E):''}${p.F?', '+esc(p.F).toLowerCase():''}</p><p>${labName(p)?'Laboratoire : <b>'+esc(labName(p))+'</b>':'Laboratoire non renseigné'}</p><p>${esc(r?.AE||C(p).W||'')}${r?.W?', déposé le '+fmtD(r.W):''}</p>${labLogo(labName(p))}</div>${d==null?'':`<div class="dd"><b style="${d<TD?'color:var(--acc)':''}">${Math.abs(d-TD)}</b><span>${d<TD?'jours de retard':'jours restants'}, ${fmtD(fromDn(d))}</span></div>`}</div>${phStrip(p)}</section>
  <div class="tb" role="tablist">${T.map(([k,l])=>`<button role="tab" aria-selected="${t===k}" class="${t===k?'on':''}" data-tb="${k}">${l}</button>`).join('')}</div>${h}`;
  document.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{view.tab=b.dataset.tb;vProd();if(isRO())applyRole()});
  document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>runFix(C(p).fix[+b.dataset.fx]));if($('#gck'))$('#gck').onclick=()=>genChecklist(r);
  if($('#all0'))$('#all0').onclick=()=>{const ids=a.filter(q=>stg(q)===0).map(q=>q.A);askConfirm(`Enregistrer la transmission ${auLab(p)} des ${ids.length} questions de ${p.B} ?`,()=>moveAll(ids))};
  if($('#cpq'))$('#cpq').onclick=async()=>{const tx=`${p.B} ${p.E||''} – ABREMA\n${X[0]?.I||''}\n${d!=null?(internal(o)?'Échéance interne : ':'Échéance : ')+fmtD(fromDn(d))+'\n':''}\n`+o.map(q=>`- ${q.G}${q.N?'\n  À fournir : '+q.N:''}`).join('\n');try{await navigator.clipboard.writeText(tx);toast('Liste copiée')}catch(e){toast('Copie impossible sur cet appareil')}};
- bindX()}
+ phBind(p);bindX()}
 
 /* ---------- Réponses : tableau par étape ---------- */
 function vRep(){setTitle('Réponses à l’ABREMA');const col=view.col||0,fp=view.fp||'';const Q=Dt('QUERIES').filter(q=>inLab(labQ(q),view.lab)&&(!fp||IDX.REGISTRE_AMM[q.B]?.G===fp)).sort((a,b)=>(dn(C(a).Q)||9e9)-(dn(C(b).Q)||9e9)||String(a.A).localeCompare(b.A));
@@ -971,8 +1035,8 @@ const syncOn=()=>STANDALONE&&mode==='local'&&!!SY.url&&!!SY.key;
 const isRO=()=>syncOn()&&SY.role==='lecteur';
 function applyRole(){document.body.classList.toggle('ro',isRO());const t=$('#ttl');if(t&&isRO()&&!t.querySelector('.robadge'))t.insertAdjacentHTML('beforeend','<span class="robadge">Consultation</span>')}
 function roGuard(){if(isRO()){toast('Accès en consultation : seul l’administrateur peut modifier');return true}return false}
-const keysOf=e=>['A',...FIELDS(e).map(f=>f.k)],labelsOf=e=>[label(e,'A'),...FIELDS(e).map(f=>f.l)];
-async function api(body){const k0=SY.key;const r=await fetch(SY.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:k0}),redirect:'follow'});
+const keysOf=e=>['A',...FIELDS(e).map(f=>f.k),...(e==='PRODUITS'?PHK:[])],labelsOf=e=>[label(e,'A'),...FIELDS(e).map(f=>f.l),...(e==='PRODUITS'?['Photo 1','Photo 2','Photo 3']:[])];
+async function api(body){const k0=SY.key;body=await phBody(body);if(SY.key!==k0)throw new Error('session changée');const r=await fetch(SY.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:k0}),redirect:'follow'});
  const txt=await r.text();let j;try{j=JSON.parse(txt)}catch(e){const t=(txt.match(/<title>([^<]*)<\/title>/i)||[])[1]||'';const low=txt.toLowerCase();
   let why='réponse inattendue';if(/accounts\.google|connexion|sign in|se connecter/.test(low))why='Google demande une connexion : réglez « Qui a accès » sur « Tout le monde » puis redéployez';
   else if(/introuvable|not found|dopost|doget/.test(low))why='le script déployé ne contient pas le code AMM : collez-le, enregistrez, puis Gérer les déploiements → Nouvelle version';
@@ -988,7 +1052,10 @@ async function flush(){if(flushing||!syncOn()||!SY.queue.length)return true;flus
 function packAll(){return{action:'pushAll',cfg:{...cfgObj(),params:{...S.params,utilisateur:''}},bases:Object.keys(ENT).map(e=>({ent:e,keys:keysOf(e),labels:labelsOf(e),rows:(S.data[e]||[]).map(stripCalc)}))}}
 async function pushAll(){if(!syncOn())throw new Error('synchronisation non configurée');await flush();SY.queue=SY.queue.filter(x=>x.action!=='pushAll');await api(packAll());SY.err='';SY.last=nowStamp();saveSync();syncStatus()}
 async function pullSync(silent){if(!syncOn())return;const ok=await flush();if(!ok){if(!silent)toast('Envoi en attente impossible : '+SY.err);return}
- try{const j=await api({action:'pull'});const nR=Object.values(j.data||{}).reduce((s,a)=>s+a.length,0);
+ try{const who=()=>SY.key+'|'+(SY.lab||'');await phReady;
+  /* rien n'a changé dans la base : inutile de tout retélécharger (photos comprises) ; relecture complète au moins toutes les 30 min */
+  if(silent&&SY.maj&&SY.majK===who()&&Date.now()-(SY.majT||0)<18e5&&(S.data.PRODUITS||[]).length&&!phMiss(S.data.PRODUITS)){const g=await api({action:'ping'});if(g.maj&&g.maj===SY.maj&&SY.majK===who()){SY.last=nowStamp();SY.err='';saveSync();syncStatus();return}}
+  const j=await api({action:'pull'});if(SY.queue.length)return;phIn(j.data?.PRODUITS);SY.maj=j.maj||'';SY.majT=Date.now();SY.majK=who();const nR=Object.values(j.data||{}).reduce((s,a)=>s+a.length,0);
   if(!nR&&!j.cfg){const nL=Object.values(S.data).reduce((s,a)=>s+a.length,0);if(nL&&!silent)toast('La base Google est vide : utilisez « Envoyer tout »');SY.last=nowStamp();SY.err='';saveSync();syncStatus();return}
   const data={};for(const e in ENT)data[e]=(j.data&&j.data[e])||[];for(const e in data)data[e].sort((a,b)=>String(a.A).localeCompare(String(b.A),'fr',{numeric:true}));
   S.data=data;if(j.cfg){const u=S.params.utilisateur;Object.assign(S,j.cfg);S.params={...SEED.params,...S.params,utilisateur:u};S.lists=S.lists||{};for(const k in SEED.lists)if(!(k in S.lists))S.lists[k]=clone(SEED.lists[k])}
@@ -1166,7 +1233,7 @@ function pinInit(){pinScreen(getPin()?'unlock':'set');document.addEventListener(
 function pinScreen(kind){const old=document.getElementById('pinOv');if(old)old.remove();const ov=document.createElement('div');ov.id='pinOv';
  ov.style.cssText='position:fixed;inset:0;z-index:100;background:#0b3b3c;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px';
  const set=kind==='set'||kind==='upgrade';const canCancel=(kind==='set'||kind==='key')&&!!getPin();
- ov.innerHTML=`<form id="pinF" style="width:100%;max-width:340px;text-align:center"><div style="font-size:34px;font-weight:300;line-height:1.1">AMM UNI PHARMA</div><p style="color:#7fe3cf;margin:6px 0 22px">${esc(S.params.repLocal||'Gestion réglementaire')}</p>
+ ov.innerHTML=`<form id="pinF" style="width:100%;max-width:340px;text-align:center"><img src="logo-uni.png" alt="Logo UNI PHARMA" width="300" height="249" style="width:132px;height:auto;margin:0 auto 14px;display:block"><div style="font-size:34px;font-weight:300;line-height:1.1">AMM UNI PHARMA</div><p style="color:#7fe3cf;margin:6px 0 22px">${esc(S.params.repLocal||'Gestion réglementaire')}</p>
  <p id="pinMsg" style="margin:0 0 10px">${kind==='key'?'Entrez le <b>code personnel</b> fourni par l’administrateur (ex. UNI-XXXXXX). Il servira aussi à déverrouiller l’application sur cet appareil.':set?(kind==='upgrade'?'Nouvelle règle : le code d’accès doit commencer par <b>UNI</b>. Choisissez un nouveau code (au moins 9 caractères en tout).':'Choisissez un code d’accès commençant par <b>UNI</b>, d’au moins 9 caractères (lettres, chiffres ou symboles)'):'Entrez votre code d’accès<br><span style="font-size:13px;color:#bfe3dc">Code de cet appareil, ou code personnel fourni par l’administrateur</span>'}</p>
  <input id="pin1" class="f" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" style="text-align:center;font-size:22px;letter-spacing:4px;background:#134f4e;color:#fff;border-color:#1f5f5d" aria-label="Code d’accès"><label style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:13.5px;color:#bfe3dc"><input type="checkbox" id="pinNum" style="width:18px;height:18px"> Clavier numérique</label><label style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;font-size:13.5px;color:#bfe3dc"><input type="checkbox" id="pinShow" style="width:18px;height:18px"> Afficher le code</label>
  ${set?'<input id="pin2" class="f" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Confirmer" style="margin-top:10px;text-align:center;font-size:22px;letter-spacing:4px;background:#134f4e;color:#fff;border-color:#1f5f5d" aria-label="Confirmer le code PIN">':''}
@@ -1179,7 +1246,7 @@ function pinScreen(kind){const old=document.getElementById('pinOv');if(old)old.r
  if(canCancel)ov.querySelector('#pinCx').onclick=()=>ov.remove();
  ov.querySelector('#pinInst').onclick=doInstall;
  if(ov.querySelector('#pinKey'))ov.querySelector('#pinKey').onclick=()=>pinScreen('key');if(ov.querySelector('#pinBack'))ov.querySelector('#pinBack').onclick=()=>pinScreen('set');
- if(kind==='unlock')ov.querySelector('#pinLost').onclick=()=>{msg.innerHTML='Le code ne peut pas être récupéré. Pour le réinitialiser, il faut <b>effacer toutes les données</b> de l’application sur ce téléphone (vous pourrez ensuite réimporter une sauvegarde .json ou le classeur).<br><button type="button" id="pinWipe" class="btn d" style="margin-top:10px;background:#fff">Effacer les données et réinitialiser</button>';ov.querySelector('#pinWipe').onclick=()=>{try{localStorage.removeItem(PINKEY);localStorage.removeItem(LSKEY)}catch(e){}location.reload()}};
+ if(kind==='unlock')ov.querySelector('#pinLost').onclick=()=>{msg.innerHTML='Le code ne peut pas être récupéré. Pour le réinitialiser, il faut <b>effacer toutes les données</b> de l’application sur ce téléphone (vous pourrez ensuite réimporter une sauvegarde .json ou le classeur).<br><button type="button" id="pinWipe" class="btn d" style="margin-top:10px;background:#fff">Effacer les données et réinitialiser</button>';ov.querySelector('#pinWipe').onclick=()=>{try{localStorage.removeItem(PINKEY);localStorage.removeItem(LSKEY);indexedDB.deleteDatabase(LSKEY+'-photos')}catch(e){}location.reload()}};
  ov.querySelector('#pinF').onsubmit=async ev=>{ev.preventDefault();const a=i1.value.replace(/[\u200b-\u200d\ufeff\u00a0]/g,'').trim().replace(/^['"‘’“”]+|['"‘’“”;]+$/g,'');
   if(set&&(!/^(UNI|COSMOS)/.test(a)||a.length<9||a.length>20||/\s/.test(a))){msg.innerHTML=!/^(UNI|COSMOS)/.test(a)?'Le code doit commencer par <b>UNI</b> (en majuscules).':'Le code doit comporter de 9 à 20 caractères en tout, sans espace.';return}
   if(set){WHO.since=Date.now();if(ov.querySelector('#pin2').value.trim()!==a){msg.textContent='Les deux codes ne correspondent pas.';return}try{localStorage.setItem(PINKEY,await hashPin(a));localStorage.setItem('amm-cosmos-pin-ok','1')}catch(e){}ov.remove();toast('Code d’accès enregistré');render();if(!localName()&&!SY.who)setTimeout(askName,250)}

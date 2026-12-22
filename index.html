@@ -925,12 +925,12 @@ const isRO=()=>syncOn()&&SY.role==='lecteur';
 function applyRole(){document.body.classList.toggle('ro',isRO());const t=$('#ttl');if(t&&isRO()&&!t.querySelector('.robadge'))t.insertAdjacentHTML('beforeend','<span class="robadge">Consultation</span>')}
 function roGuard(){if(isRO()){toast('Accès en consultation : seul l’administrateur peut modifier');return true}return false}
 const keysOf=e=>['A',...FIELDS(e).map(f=>f.k)],labelsOf=e=>[label(e,'A'),...FIELDS(e).map(f=>f.l)];
-async function api(body){const r=await fetch(SY.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:SY.key}),redirect:'follow'});
+async function api(body){const k0=SY.key;const r=await fetch(SY.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:k0}),redirect:'follow'});
  const txt=await r.text();let j;try{j=JSON.parse(txt)}catch(e){const t=(txt.match(/<title>([^<]*)<\/title>/i)||[])[1]||'';const low=txt.toLowerCase();
   let why='réponse inattendue';if(/accounts\.google|connexion|sign in|se connecter/.test(low))why='Google demande une connexion : réglez « Qui a accès » sur « Tout le monde » puis redéployez';
   else if(/introuvable|not found|dopost|doget/.test(low))why='le script déployé ne contient pas le code AMM : collez-le, enregistrez, puis Gérer les déploiements → Nouvelle version';
   else if(/autoris|authoriz|permission/.test(low))why='le script n’est pas autorisé : exécutez la fonction « autoriser » dans Apps Script';
-  throw new Error(why+(t?' (page reçue : « '+t.trim().slice(0,80)+' »)':''))}if(j.role==='admin'&&SY.key&&SY.adminKey!==SY.key){SY.adminKey=SY.key;saveSync()}if(j.role&&j.role!==SY.role){SY.role=j.role;saveSync();applyRole()}if(typeof j.utilisateur==='string'&&j.utilisateur!==SY.who){SY.who=j.utilisateur;saveSync()}if(!j.ok)throw new Error(j.erreur||'erreur du script');return j}
+  throw new Error(why+(t?' (page reçue : « '+t.trim().slice(0,80)+' »)':''))}if(SY.key!==k0)throw new Error('session changée');if(j.role==='admin'&&SY.key&&SY.adminKey!==SY.key){SY.adminKey=SY.key;saveSync()}if(j.role&&j.role!==SY.role){SY.role=j.role;saveSync();applyRole()}if(typeof j.utilisateur==='string'&&j.utilisateur!==SY.who){SY.who=j.utilisateur;saveSync()}if(!j.ok)throw new Error(j.erreur||'erreur du script');return j}
 function syncStatus(){const el=$('#syncInfo');if(!el||!STANDALONE)return;const n=SY.queue.length;
  el.textContent=`Situation au ${fmtD(fromDn(TD))} · `+(!syncOn()?'non synchronisé':SY.err?'⚠ synchro en échec':n?`${n} envoi(s) en attente`:'synchronisé ✓'+(SY.last?' '+SY.last.slice(11):''))}
 function queueOp(op){if(!syncOn())return;if(op.action==='cfg')SY.queue=SY.queue.filter(x=>x.action!=='cfg');SY.queue.push(op);saveSync();syncStatus();flush()}
@@ -1099,6 +1099,7 @@ async function keyLogin(code,setPin){const prev={url:SY.url,key:SY.key,role:SY.r
  try{const j=await api({action:'ping'});
   if(prev.key&&prev.key!==code&&j.role==='lecteur')SY.queue=[];
   SY.role=j.role||'admin';SY.who=j.role==='admin'?'':(typeof j.utilisateur==='string'?j.utilisateur:'');SY.readKey=j.cleLecture||'';if(SY.role==='admin')SY.adminKey=code;SY.err='';saveSync();
+  if(SY.role==='admin'&&prev.role==='lecteur'&&prev.key&&getPin()&&getPin()===await hashPin(prev.key)){try{localStorage.setItem(PINKEY,await hashPin(code))}catch(e){}}
   if(setPin){try{localStorage.setItem(PINKEY,await hashPin(code));localStorage.setItem('amm-cosmos-pin-ok','1')}catch(e){}}
   applyRole();pullSync(true);return j}
  catch(e){SY.url=prev.url;SY.key=prev.key;SY.role=prev.role;SY.who=prev.who;saveSync();throw e}}

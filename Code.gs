@@ -12,14 +12,15 @@
  * SÉCURITÉ – deux clés, à remplacer par des codes secrets de votre choix (différents) :
  *  - CLE_ADMIN    : administrateur – consulte ET modifie (ajout, modification, suppression, import)
  *  - CLE_LECTURE  : autres utilisateurs – consultation uniquement ; toute modification est refusée ici
+ * Faites-les commencer par COSMOS, sans espace (8 à 20 caractères) : elles serviront aussi à l'écran d'accès.
  * La clé saisie dans l'application (Import / export > Synchronisation) détermine le rôle de l'appareil.
  *
  * CODES PERSONNELS DES RESPONSABLES : l'administrateur les crée et les révoque depuis l'application
  * (Administration > Accès des responsables). Ils sont stockés chiffrés (empreinte SHA-256) dans l'onglet
  * ACCES de ce classeur et ne donnent QUE la consultation.
  */
-const CLE_ADMIN   = 'ADMIN-CHANGEZ-MOI';
-const CLE_LECTURE = 'LECTURE-CHANGEZ-MOI';
+const CLE_ADMIN   = 'COSMOS-ADMIN-CHANGEZ-MOI';
+const CLE_LECTURE = 'COSMOS-LECTURE-CHANGEZ-MOI';
 
 const BASES = ['REGISTRE_AMM','WORKFLOW','CHECKLIST_DOCS','ECHANGES_AUTORITE','QUERIES','PAIEMENTS',
   'DECISIONS_AMM','VARIATIONS_RENOUV','ENGAGEMENTS','DEMANDEURS','LABORATOIRES','FABRICANTS',
@@ -34,6 +35,8 @@ function doPost(e) {
 }
 
 function traiter_(p) {
+  if (/CHANGEZ-MOI/.test(CLE_ADMIN + CLE_LECTURE) || CLE_ADMIN === CLE_LECTURE)
+    return sortie_({ ok: false, erreur: 'Choisissez deux clés différentes en haut du script (CLE_ADMIN et CLE_LECTURE), puis déployez une nouvelle version' });
   const cle = String(p.key || '');
   let role = cle === CLE_ADMIN ? 'admin' : (cle === CLE_LECTURE ? 'lecteur' : '');
   let nom = '';

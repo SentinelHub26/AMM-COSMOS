@@ -26,6 +26,15 @@ a{color:light-dark(#0b6b66,var(--sky))}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#eef3f7"/><stop offset="1" stop-color="#c3d0db"/></linearGradient>
+<linearGradient id="gS" x1="0" x2="1"><stop offset="0" stop-color="#d9e2ea"/><stop offset=".3" stop-color="#f6f9fb"/><stop offset="1" stop-color="#9fb0bf"/></linearGradient>
+<linearGradient id="gM" x1="0" x2="1"><stop offset="0" stop-color="#5cc9b4"/><stop offset=".28" stop-color="#b9f3e6"/><stop offset="1" stop-color="#2c8f80"/></linearGradient>
+<linearGradient id="gD" x1="0" x2="1"><stop offset="0" stop-color="#0f4d4d"/><stop offset=".3" stop-color="#3d8583"/><stop offset="1" stop-color="#072b2c"/></linearGradient>
+<linearGradient id="gC" x1="0" x2="1"><stop offset="0" stop-color="#a8562a"/><stop offset=".35" stop-color="#f0ae7c"/><stop offset="1" stop-color="#8b4119"/></linearGradient>
+<radialGradient id="gO"><stop offset="0" stop-color="#04121f" stop-opacity=".42"/><stop offset="1" stop-color="#04121f" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
 <style>
 </style>
 <div class="app">
@@ -209,6 +218,19 @@ body{font-size-adjust:.49}
 .cta{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;margin:24px 0 12px;border-radius:10px;background:var(--acc);color:#2a0d00;font-weight:700;font-size:18px;cursor:pointer}.vide:has(#fi:focus-visible) .cta{outline:3px solid #fff;outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 #tabs button{white-space:nowrap}#tabs .lx{margin-left:-4px}@media(max-width:900px){.lx{display:none}}
+/* Relief des cartes et illustrations ombrées */
+:root{--shc:light-dark(rgb(10 37 64/.17),rgb(0 0 0/.55));--shd:light-dark(rgb(10 37 64/.07),rgb(0 0 0/.35));--edge:light-dark(#e3eaf0,#ffffff1c);--sh:0 1px 2px var(--shd),0 10px 22px -10px var(--shc);--shh:0 2px 4px var(--shd),0 20px 34px -14px var(--shc);--lift:linear-gradient(160deg,var(--card) 45%,color-mix(in srgb,var(--mint) 11%,var(--card)))}
+.card,.kpi:not(.hot),.q,.pc{border-color:var(--edge);box-shadow:var(--sh);background:var(--lift)}
+.kpi.hot{box-shadow:var(--sh)}
+button.kpi,.pc{transition:transform .18s,box-shadow .18s}
+.pc{position:relative;overflow:hidden;border-radius:16px;padding:18px;isolation:isolate;background:radial-gradient(circle at calc(100% - 46px) 46px,color-mix(in srgb,var(--mint) 36%,transparent),color-mix(in srgb,var(--mint) 13%,transparent) 66px,transparent 130px),var(--lift)}
+.pc>div:first-child{padding-right:92px;min-height:76px}
+.pc .im{position:absolute;z-index:-1;top:8px;right:8px;width:92px;height:92px}
+.pg{gap:18px}.pc .ft+.ft{margin-top:0}
+@media(hover:hover){.pc:hover,button.kpi:hover{border-color:color-mix(in srgb,var(--field) 45%,var(--mint));transform:translateY(-3px);box-shadow:var(--shh)}}
+.pc:active,button.kpi:active{transform:translateY(0);box-shadow:var(--sh)}
+@media(max-width:600px){table.stack tbody tr{border-color:var(--edge);box-shadow:var(--sh);background:var(--lift)}}
+@media print{.card,.kpi,.q,.pc{box-shadow:none!important;background:#fff!important}.pc .im{display:none}}
 </style>
 <main id="main"><p class="mute">Chargement…</p></main>
 </div></div>
@@ -826,6 +848,20 @@ function stepQ(q,dir){const i=stg(q),j=i+dir;if(j<0||j>4)return null;const r=str
 async function moveQ(id,dir){if(roGuard())return;const q=IDX.QUERIES[id],r=q&&stepQ(q,dir);if(!r)return;const y=scrollY;
  try{await putRec('QUERIES',r);await logJ('QUERIES',id,'Modification','Statut : '+q.P+' → '+r.P);toast(id+' : '+r.P);scrollTo(0,y)}catch(e){toast('Échec de l’enregistrement : '+(e?.message||e))}}
 async function moveAll(ids){if(roGuard())return;try{for(const id of ids){const q=IDX.QUERIES[id],r=stepQ(q,1);if(r)await putRec('QUERIES',r)}await logJ('QUERIES',ids.join(', ').slice(0,200),'Modification','Transmission groupée au demandeur');toast(pl(ids.length,'question')+' : transmission enregistrée')}catch(e){toast('Échec : '+(e?.message||e))}}
+/* Illustration ombrée selon la forme pharmaceutique */
+function pic(p){const nrm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const f=nrm(p.F),t=nrm([p.B,p.C,p.G].join(' ')),sh=(x,y,a,b)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#gO)"/>`;
+ const pill=(x,y,r,g)=>`${sh(x+5,y+r*.62+7,r*1.2,r*.42)}<path d="M${x-r} ${y}v9a${r} ${r*.6} 0 0 0 ${2*r} 0v-9z" fill="url(#${g||'gS'})"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.6}" fill="url(#gW)"/><path d="M${x-r*.62} ${y+r*.3}L${x+r*.62} ${y-r*.3}" stroke="#a9b9c7" stroke-width="2" stroke-linecap="round"/><path d="M${x-r*.62} ${y+r*.3+1.6}L${x+r*.62} ${y-r*.3+1.6}" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>`;
+ let s;
+ if(/uterin|sterilet|\bdiu\b|\bsiu\b|\biud\b|t cu/.test(t)){const cu=/\bcu\b|cuivre/.test(t);s=sh(52,86,24,6)+`<path d="M48 66C47 76 41 78 43 88M48 66c1 9 6 12 4 21" fill="none" stroke="#8fa3b5" stroke-width="1.6" stroke-linecap="round"/><path d="M20 27C22 16 34 18 48 18s26-2 28 9" fill="none" stroke="url(#gS)" stroke-width="7" stroke-linecap="round"/><rect x="44.5" y="17" width="7" height="50" rx="3.5" fill="url(#gS)"/>`+(cu?`<rect x="42.5" y="28" width="11" height="30" rx="2.5" fill="url(#gC)"/><path d="M42.5 32h11M42.5 36h11M42.5 40h11M42.5 44h11M42.5 48h11M42.5 52h11" stroke="#7a3816" stroke-width=".9" opacity=".55"/><rect x="26" y="15.5" width="11" height="6.5" rx="2" fill="url(#gC)"/><rect x="59" y="15.5" width="11" height="6.5" rx="2" fill="url(#gC)"/>`:`<rect x="41.5" y="27" width="13" height="32" rx="5" fill="url(#gM)"/><path d="M45 32v21" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`)}
+ else if(/gelule|capsule/.test(f))s=sh(54,76,32,7)+`<g transform="rotate(48 48 46)"><path d="M34 46V26a14 14 0 0 1 28 0v20z" fill="url(#gM)"/><path d="M34 46v20a14 14 0 0 0 28 0V46z" fill="url(#gS)"/><rect x="33" y="44" width="30" height="5" rx="1.5" fill="url(#gM)"/><path d="M40 25v38" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".65"/></g>`;
+ else if(/inject|poudre/.test(f))s=sh(54,85,28,6)+`<rect x="37" y="10" width="22" height="13" rx="3" fill="url(#gD)"/><rect x="40" y="22" width="16" height="9" fill="url(#gS)"/><path d="M40 30h16c0 6 9 7 9 16v33a6 6 0 0 1-6 6H37a6 6 0 0 1-6-6V46c0-9 9-10 9-16z" fill="url(#gS)"/><path d="M31 60h34v19a6 6 0 0 1-6 6H37a6 6 0 0 1-6-6z" fill="url(#gM)"/><rect x="31" y="48" width="34" height="19" fill="#fff" opacity=".88"/><path d="M36 55h18M36 60h11" stroke="#8fa3b5" stroke-width="2" stroke-linecap="round"/><path d="M36 44v36" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>`;
+ else if(/collyre|goutte/.test(f))s=sh(54,86,24,6)+`<path d="M45 8h6l3 18H42z" fill="url(#gM)"/><rect x="38" y="25" width="20" height="10" rx="2" fill="url(#gD)"/><rect x="32" y="34" width="32" height="51" rx="8" fill="url(#gS)"/><rect x="32" y="48" width="32" height="22" fill="url(#gM)"/><path d="M37 41v36" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>`;
+ else if(/sirop|solution|suspension|buvable/.test(f))s=sh(54,86,30,6)+`<rect x="37" y="7" width="22" height="13" rx="3" fill="url(#gD)"/><path d="M40 20h16v6c0 5 12 6 12 16v37a7 7 0 0 1-7 7H35a7 7 0 0 1-7-7V42c0-10 12-11 12-16z" fill="url(#gC)"/><rect x="28" y="47" width="40" height="25" fill="url(#gW)"/><path d="M34 55h22M34 61h14" stroke="#8fa3b5" stroke-width="2" stroke-linecap="round"/><path d="M33 42v38" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".45"/>`;
+ else if(/creme|pommade|gel\b/.test(f))s=sh(54,86,24,6)+`<path d="M30 9h36l-6 60H36z" fill="url(#gS)"/><path d="M32 28h32l-2.4 24H34.4z" fill="url(#gM)"/><rect x="29" y="7" width="38" height="6" rx="1.5" fill="url(#gW)"/><rect x="38" y="69" width="20" height="17" rx="3" fill="url(#gD)"/><path d="M38 17l3 46" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>`;
+ else if(/suppo|ovule/.test(f))s=sh(54,82,30,6)+`<path d="M34 78c-4-26 4-58 14-64 10 6 18 38 14 64z" fill="url(#gS)"/><path d="M42 70c-1-18 1-34 5-44" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`;
+ else if(/comprim|dragee|pastille/.test(f))s=pill(62,30,21)+pill(38,56,29);
+ else s=sh(54,84,36,7)+`<path d="M16 34l32-14 32 14-32 14z" fill="url(#gW)"/><path d="M16 34l32 14v36L16 70z" fill="url(#gM)"/><path d="M80 34L48 48v36l32-14z" fill="url(#gD)"/><path d="M22 52l18 8M22 58l12 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>`;
+ return `<svg class="im" viewBox="0 0 96 96" aria-hidden="true">${s}</svg>`}
 function qCard(q,name){const i=stg(q),c=C(q),d=dn(c.Q);return `<article class="q"><header><span><b>${name?esc(c.pn||IDX.PRODUITS[IDX.REGISTRE_AMM[q.B]?.G]?.B||q.B):esc(q.A)}</b> · ${esc(q.F||'')}${name&&labName(labQ(q))?'<br>'+esc(labName(labQ(q))):''}</span><span>${isOpen(q)&&d!=null?jj(d-TD):esc(ST[i][0])}</span></header><p>${esc(q.G||'')}</p>${q.N?`<div class="need">À fournir : ${esc(q.N)}</div>`:''}
  <div class="ac">${i<4?`<button class="btn p w" data-adv="${esc(q.A)}">${NEXT[i]}</button>`:''}${i>0?`<button class="btn w" data-rew="${esc(q.A)}">Étape précédente</button>`:''}<button class="btn" data-go="QUERIES|${esc(q.A)}">Détail</button></div></article>`}
 
@@ -862,7 +898,7 @@ function vDash(){if(!Object.entries(S.data).some(([e,a])=>e!=='JOURNAL'&&a.lengt
 /* ---------- Produits ---------- */
 function vProds(){setTitle('Produits');const f=(view.pq||'').toLowerCase();const L=Dt('PRODUITS').filter(p=>inLab(p,view.lab)).filter(p=>!f||[p.B,p.C,p.H,p.A,p.E,labName(p)].join(' ').toLowerCase().includes(f));
  $('#main').innerHTML=`<div class="bar"><input class="f" id="pq" type="search" placeholder="Nom, DCI, classe ou laboratoire" aria-label="Rechercher un produit" value="${esc(view.pq||'')}"><select class="f" id="pl" aria-label="Laboratoire">${labOpt(view.lab)}</select><button class="btn w" id="np">Nouveau produit</button></div>${legend()}
- ${labs().map(l=>{const G=L.filter(p=>inLab(p,l.id));return G.length?`<h2 class="sec">${esc(l.n)}</h2><p class="mute" style="margin:-8px 0 12px">${[l.c,pl(l.P.length,'produit'),l.o?pl(l.o,'question')+(l.o>1?' ouvertes':' ouverte'):'',l.late?l.late+' en retard':''].filter(Boolean).map(esc).join(', ')}</p><div class="pg">${G.map(p=>{const a=qOf(p.A),o=a.filter(isOpen),d=minDue(a),r=dosOf(p.A)[0];return `<button class="pc" data-p="${esc(p.A)}"><div><h3>${esc(p.B)}</h3><p>${esc(p.C||'')}${p.E?', '+esc(p.E):''}</p></div>${seg(a)}<div class="ft"><span>${o.length?pl(o.length,'question')+' ouverte'+(o.length>1?'s':''):'Aucune question ouverte'}</span><b>${d==null?'':jj(d-TD)}</b></div><div class="ft"><span>${esc(r?r.AE||'':C(p).W||'')}</span><span class="mute">${r&&C(r).AP?'Étape '+esc(C(r).AP):''}</span></div></button>`}).join('')}</div>`:''}).join('')||'<p class="empty">Aucun produit trouvé.</p>'}`;$('#pl').onchange=e=>{view.lab=e.target.value;vProds()};
+ ${labs().map(l=>{const G=L.filter(p=>inLab(p,l.id));return G.length?`<h2 class="sec">${esc(l.n)}</h2><p class="mute" style="margin:-8px 0 12px">${[l.c,pl(l.P.length,'produit'),l.o?pl(l.o,'question')+(l.o>1?' ouvertes':' ouverte'):'',l.late?l.late+' en retard':''].filter(Boolean).map(esc).join(', ')}</p><div class="pg">${G.map(p=>{const a=qOf(p.A),o=a.filter(isOpen),d=minDue(a),r=dosOf(p.A)[0];return `<button class="pc" data-p="${esc(p.A)}"><div><h3>${esc(p.B)}</h3><p>${esc(p.C||'')}${p.E?', '+esc(p.E):''}</p></div>${pic(p)}${seg(a)}<div class="ft"><span>${o.length?pl(o.length,'question')+' ouverte'+(o.length>1?'s':''):'Aucune question ouverte'}</span><b>${d==null?'':jj(d-TD)}</b></div><div class="ft"><span>${esc(r?r.AE||'':C(p).W||'')}</span><span class="mute">${r&&C(r).AP?'Étape '+esc(C(r).AP):''}</span></div></button>`}).join('')}</div>`:''}).join('')||'<p class="empty">Aucun produit trouvé.</p>'}`;$('#pl').onchange=e=>{view.lab=e.target.value;vProds()};
  const i=$('#pq');i.oninput=()=>{view.pq=i.value;const s=i.selectionStart;vProds();const n=$('#pq');n.focus();n.setSelectionRange(s,s)};$('#np').onclick=()=>openForm('PRODUITS',null,{});bindX()}
 function vProd(){const p=IDX.PRODUITS[view.id];if(!p){go('produits');return}setTitle(p.B);const a=qOf(p.A),D=dosOf(p.A),r=D[0],o=a.filter(isOpen),d=minDue(a),t=view.tab||'q',f=IDX.FABRICANTS[p.T];
  const X=Dt('ECHANGES_AUTORITE').filter(x=>D.some(k=>k.A===x.B)).sort((x,y)=>(String(y.G||y.H)).localeCompare(String(x.G||x.H))||String(y.A).localeCompare(x.A));

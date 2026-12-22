@@ -1517,7 +1517,8 @@ Ajouter au registre|Add to the register
 Tout le contenu de ce fichier est déjà dans le registre|Everything in this file is already in the register
 # fiche(s) ajoutée(s)|# record(s) added
 ce fichier est destiné au registre {a}|this file is intended for the {a} register
-fiche introuvable dans le registre : {a}|record not found in the register: {a}`;
+fiche introuvable dans le registre : {a}|record not found in the register: {a}
+Saisissez votre code d'accès. Il commence par {a}, ou par ADMIN pour les deux registres.|Enter your access code. It starts with {a}, or with ADMIN for both registers.`;
 let L='fr';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')localStorage.setItem(KEY,q);L=localStorage.getItem(KEY)==='en'?'en':'fr'}catch(e){}
 const N='(\\d[\\d/.,: \\u00a0\\u202f]*\\d|\\d)',norm=s=>s.replace(/[\s\u00a0\u202f]+/g,' ').replace(/’/g,"'").trim(),D=new Map(),P=[];
 for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i<0)continue;const f=norm(l.slice(0,i)),e=l.slice(i+1).replace(/'/g,'’');

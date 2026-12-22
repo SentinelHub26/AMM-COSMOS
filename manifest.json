@@ -1,0 +1,39 @@
+{
+ "name": "AMM COSMOS – Gestion réglementaire",
+ "short_name": "AMM COSMOS",
+ "description": "Gestion des dossiers d'Autorisation de Mise sur le Marché",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0b3b3c",
+ "theme_color": "#0b3b3c",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/AMM-COSMOS/",
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://sentinelhub26.github.io/AMM-COSMOS/manifest.json"
+  }
+ ]
+}

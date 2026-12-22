@@ -12,15 +12,16 @@
  * SÉCURITÉ – deux clés, à remplacer par des codes secrets de votre choix (différents) :
  *  - CLE_ADMIN    : administrateur – consulte ET modifie (ajout, modification, suppression, import)
  *  - CLE_LECTURE  : autres utilisateurs – consultation uniquement ; toute modification est refusée ici
- * Faites-les commencer par COSMOS, sans espace (8 à 20 caractères) : elles serviront aussi à l'écran d'accès.
+ * Faites-les commencer par UNI, sans espace (8 à 20 caractères) : elles serviront aussi à l'écran d'accès.
  * La clé saisie dans l'application (Import / export > Synchronisation) détermine le rôle de l'appareil.
  *
- * CODES PERSONNELS DES RESPONSABLES : l'administrateur les crée et les révoque depuis l'application
- * (Administration > Accès des responsables). Ils sont stockés chiffrés (empreinte SHA-256) dans l'onglet
+ * CODES PERSONNELS : l'administrateur les crée et les révoque depuis l'application
+ * (Registres > Accès des utilisateurs). Un code peut être limité à un seul laboratoire.
+ *. Ils sont stockés chiffrés (empreinte SHA-256) dans l'onglet
  * ACCES de ce classeur et ne donnent QUE la consultation.
  */
-const CLE_ADMIN   = 'COSMOS-ADMIN-CHANGEZ-MOI';
-const CLE_LECTURE = 'COSMOS-LECTURE-CHANGEZ-MOI';
+const CLE_ADMIN   = 'UNI-ADMIN-CHANGEZ-MOI';
+const CLE_LECTURE = 'UNI-LECTURE-CHANGEZ-MOI';
 
 const BASES = ['REGISTRE_AMM','WORKFLOW','CHECKLIST_DOCS','ECHANGES_AUTORITE','QUERIES','PAIEMENTS',
   'DECISIONS_AMM','VARIATIONS_RENOUV','ENGAGEMENTS','DEMANDEURS','LABORATOIRES','FABRICANTS',
@@ -39,8 +40,8 @@ function traiter_(p) {
     return sortie_({ ok: false, erreur: 'Choisissez deux clés différentes en haut du script (CLE_ADMIN et CLE_LECTURE), puis déployez une nouvelle version' });
   const cle = String(p.key || '');
   let role = cle === CLE_ADMIN ? 'admin' : (cle === CLE_LECTURE ? 'lecteur' : '');
-  let nom = '';
-  if (!role && cle) { const u = trouverResponsable_(cle); if (u) { role = 'lecteur'; nom = u.nom; } }
+  let nom = '', lab = '';
+  if (!role && cle) { const u = trouverResponsable_(cle); if (u) { role = 'lecteur'; nom = u.nom; lab = u.lab; } }
   if (!role) return sortie_({ ok: false, erreur: 'Clé de synchronisation invalide' });
   if (role !== 'admin' && p.action !== 'ping' && p.action !== 'pull')
     return sortie_({ ok: false, role: role, erreur: 'Accès en consultation : seul l’administrateur peut modifier la base' });
@@ -50,9 +51,9 @@ function traiter_(p) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     switch (p.action) {
       case 'ping':
-        return sortie_({ ok: true, role: role, nom: ss.getName(), utilisateur: nom, maj: majGlobale_(), cleLecture: role === 'admin' ? CLE_LECTURE : undefined });
+        return sortie_({ ok: true, version: 3, role: role, laboratoire: lab, laboratoireNom: nomLabo_(ss, lab), nom: ss.getName(), utilisateur: nom, maj: majGlobale_(), cleLecture: role === 'admin' ? CLE_LECTURE : undefined });
       case 'pull':
-        return sortie_({ ok: true, role: role, cfg: lireConfig_(ss), data: lireTout_(ss), maj: majGlobale_() });
+        return sortie_({ ok: true, role: role, version: 3, laboratoire: lab, laboratoireNom: nomLabo_(ss, lab), cfg: lireConfig_(ss), data: lab ? filtrerLabo_(lireTout_(ss), lab) : lireTout_(ss), maj: majGlobale_() });
       case 'upsert':
         ecrireLignes_(ss, p.ent, p.keys, p.labels, [p.rec], false);
         return sortie_({ ok: true, maj: toucher_() });
@@ -69,7 +70,7 @@ function traiter_(p) {
       case 'users_list':
         return sortie_({ ok: true, users: listeResponsables_() });
       case 'users_add':
-        return sortie_({ ok: true, user: ajouterResponsable_(p.nom, p.fonction, p.code) });
+        return sortie_({ ok: true, user: ajouterResponsable_(p.nom, p.fonction, p.code, p.lab) });
       case 'users_revoke':
         majResponsable_(p.id, { actif: 'Non' });
         return sortie_({ ok: true });
@@ -188,6 +189,50 @@ function lireTout_(ss) {
   return data;
 }
 
+/* ---------- Accès limité à un laboratoire ----------
+ * Un laboratoire ne reçoit que ses produits et ce qui s'y rattache. Le tri est fait ici, avant l'envoi. */
+function lireBase_(ss, ent) {
+  const sh = ss.getSheetByName(ent);
+  if (!sh || sh.getLastRow() < 3) return [];
+  const v = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getValues();
+  return v.slice(2).map(function (l) { const r = {}; v[0].forEach(function (k, j) { r[String(k)] = String(l[j]); }); return r; });
+}
+function nomLabo_(ss, lab) {
+  if (!lab) return '';
+  const l = lireBase_(ss, 'LABORATOIRES').filter(function (r) { return r.A === lab; })[0];
+  return l ? l.B : '';
+}
+function filtrerLabo_(d, lab) {
+  const dans = function (liste, cle) { const s = {}; liste.forEach(function (r) { if (r[cle]) s[r[cle]] = true; }); return s; };
+  const r = {};
+  BASES.forEach(function (b) { r[b] = []; });
+  const labDuProduit = function (p) {
+    if (p.AB) return p.AB;
+    const x = d.REGISTRE_AMM.filter(function (y) { return y.G === p.A; })[0];
+    return x ? x.E : '';
+  };
+  r.PRODUITS = d.PRODUITS.filter(function (p) { return labDuProduit(p) === lab; });
+  const prod = dans(r.PRODUITS, 'A');
+  r.REGISTRE_AMM = d.REGISTRE_AMM.filter(function (x) { return prod[x.G]; });
+  const dos = dans(r.REGISTRE_AMM, 'A');
+  ['WORKFLOW', 'CHECKLIST_DOCS', 'ECHANGES_AUTORITE', 'QUERIES', 'PAIEMENTS', 'ENGAGEMENTS'].forEach(function (b) {
+    r[b] = d[b].filter(function (x) { return dos[x.B]; });
+  });
+  r.DECISIONS_AMM = d.DECISIONS_AMM.filter(function (x) { return x.C ? prod[x.C] : dos[x.B]; });
+  const amm = dans(r.DECISIONS_AMM, 'A');
+  r.VARIATIONS_RENOUV = d.VARIATIONS_RENOUV.filter(function (x) { return x.C ? dos[x.C] : amm[x.B]; });
+  r.LABORATOIRES = d.LABORATOIRES.filter(function (x) { return x.A === lab; });
+  r.LIENS_DEM_LABO = d.LIENS_DEM_LABO.filter(function (x) { return x.C === lab; });
+  r.MANDATS = d.MANDATS.filter(function (x) { return x.C === lab; });
+  r.LIENS_PROD_FAB = d.LIENS_PROD_FAB.filter(function (x) { return prod[x.B]; });
+  const fab = Object.assign(dans(r.PRODUITS, 'T'), dans(r.LIENS_PROD_FAB, 'C'));
+  r.FABRICANTS = d.FABRICANTS.filter(function (x) { return fab[x.A]; });
+  const dem = Object.assign(dans(r.PRODUITS, 'S'), dans(r.REGISTRE_AMM, 'C'));
+  r.DEMANDEURS = d.DEMANDEURS.filter(function (x) { return dem[x.A]; });
+  r.PAYS = d.PAYS;
+  return r; // le JOURNAL interne n'est jamais transmis
+}
+
 /* ---------- Configuration (paramètres, listes, catalogue) ---------- */
 function ecrireConfig_(ss, cfg) {
   let sh = ss.getSheetByName('CONFIG');
@@ -208,7 +253,7 @@ function lireConfig_(ss) {
 }
 
 /* ---------- Codes personnels des Responsables (consultation seule) ---------- */
-const ACCES_ENTETE = ['ID', 'Nom', 'Fonction', 'Empreinte du code', 'Actif', 'Créé le', 'Dernier accès'];
+const ACCES_ENTETE = ['ID', 'Nom', 'Fonction', 'Empreinte du code', 'Actif', 'Créé le', 'Dernier accès', 'Laboratoire (vide = tous)'];
 function empreinte_(code) {
   const b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'amm-acces|' + code, Utilities.Charset.UTF_8);
   return b.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join('');
@@ -220,6 +265,8 @@ function feuilleAcces_() {
     sh = ss.insertSheet('ACCES');
     sh.getRange(1, 1, 1, ACCES_ENTETE.length).setValues([ACCES_ENTETE]).setFontWeight('bold').setBackground('#0a2540').setFontColor('#ffffff');
     sh.setFrozenRows(1);
+  } else if (String(sh.getRange(1, 8).getValues()[0][0]) !== ACCES_ENTETE[7]) {
+    sh.getRange(1, 8).setValue(ACCES_ENTETE[7]).setFontWeight('bold').setBackground('#0a2540').setFontColor('#ffffff');
   }
   return sh;
 }
@@ -228,11 +275,11 @@ function lignesAcces_() {
   if (sh.getLastRow() < 2) return [];
   return sh.getRange(2, 1, sh.getLastRow() - 1, ACCES_ENTETE.length).getValues().map(function (r, i) {
     return { ligne: i + 2, id: String(r[0]), nom: String(r[1]), fonction: String(r[2]), hash: String(r[3]), actif: String(r[4]),
-      cree: r[5] instanceof Date ? r[5].toISOString() : String(r[5] || ''), vu: r[6] instanceof Date ? r[6].toISOString() : String(r[6] || '') };
+      cree: r[5] instanceof Date ? r[5].toISOString() : String(r[5] || ''), vu: r[6] instanceof Date ? r[6].toISOString() : String(r[6] || ''), lab: String(r[7] || '').trim() };
   });
 }
 function listeResponsables_() {
-  return lignesAcces_().map(function (u) { return { id: u.id, nom: u.nom, fonction: u.fonction, actif: u.actif, cree: u.cree, vu: u.vu }; });
+  return lignesAcces_().map(function (u) { return { id: u.id, nom: u.nom, fonction: u.fonction, actif: u.actif, cree: u.cree, vu: u.vu, lab: u.lab }; });
 }
 function trouverResponsable_(code) {
   const h = empreinte_(code);
@@ -240,9 +287,11 @@ function trouverResponsable_(code) {
   if (u) feuilleAcces_().getRange(u.ligne, 7).setValue(new Date());
   return u || null;
 }
-function ajouterResponsable_(nom, fonction, code) {
+function ajouterResponsable_(nom, fonction, code, lab) {
   nom = String(nom || '').trim(); code = String(code || '').trim();
-  if (!nom) throw new Error('Nom du responsable manquant');
+  lab = String(lab || '').trim();
+  if (!nom) throw new Error('Nom de l’utilisateur manquant');
+  if (lab && !nomLabo_(SpreadsheetApp.getActiveSpreadsheet(), lab)) throw new Error('Laboratoire introuvable dans le Google Sheets : utilisez d’abord « Envoyer tout vers Google Sheets »');
   if (code.length < 6) throw new Error('Le code doit comporter au moins 6 caractères');
   if (code === CLE_ADMIN || code === CLE_LECTURE) throw new Error('Ce code est déjà utilisé comme clé du script');
   const h = empreinte_(code);
@@ -250,7 +299,7 @@ function ajouterResponsable_(nom, fonction, code) {
   if (lignes.some(function (x) { return x.hash === h; })) throw new Error('Ce code est déjà attribué à un autre responsable');
   const n = lignes.reduce(function (m, x) { const k = parseInt(String(x.id).replace('RSP-', ''), 10); return isNaN(k) ? m : Math.max(m, k); }, 0) + 1;
   const id = 'RSP-' + ('00' + n).slice(-3);
-  feuilleAcces_().appendRow([id, nom, String(fonction || ''), h, 'Oui', new Date(), '']);
+  feuilleAcces_().appendRow([id, nom, String(fonction || ''), h, 'Oui', new Date(), '', lab]);
   return { id: id, nom: nom, fonction: String(fonction || ''), actif: 'Oui' };
 }
 function majResponsable_(id, champs) {

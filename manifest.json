@@ -1,6 +1,6 @@
 {
- "name": "AMM COSMOS – Gestion réglementaire",
- "short_name": "AMM COSMOS",
+ "name": "AMM UNI PHARMA – Gestion réglementaire",
+ "short_name": "AMM UNI PHARMA",
  "description": "Gestion des dossiers d'Autorisation de Mise sur le Marché",
  "start_url": "./index.html",
  "scope": "./",

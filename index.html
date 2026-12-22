@@ -1093,7 +1093,7 @@ async function showUserCode(nom,c){const link=linkWithKey(c);let svg='';try{svg=
  $('#cpL').onclick=()=>cp(link);$('#cpC').onclick=()=>cp(c);$('#cx').onclick=()=>{closeForm();vAcces()}}
 
 /* ---------- Connexion par code personnel (Responsable / administrateur) ---------- */
-const DEFAULT_SYNC_URL='';
+const DEFAULT_SYNC_URL='https://script.google.com/macros/s/AKfycbzFNI9K1OoxpyRKV16o7bAG02YgLTZMx_0TnNHKm61rm1J58WEv2QJ6-PEQUGkP04Fg/exec';
 async function keyLogin(code,setPin){const prev={url:SY.url,key:SY.key,role:SY.role,who:SY.who};
  if(!SY.url&&!DEFAULT_SYNC_URL)throw new Error('cet appareil n’est pas encore relié au Google Sheets COSMOS. Scannez le QR code fourni par l’administrateur.');SY.url=SY.url||DEFAULT_SYNC_URL;SY.key=code;
  try{const j=await api({action:'ping'});

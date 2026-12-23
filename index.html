@@ -1052,6 +1052,7 @@ function vHelp(){setTitle('Aide');$('#main').innerHTML=`<div class="card" style=
 <h3>Excel</h3><p>« Import / export » permet d’exporter tout le registre en Excel et de réimporter le classeur d’origine (mêmes noms de feuilles, données à partir de la ligne 6).</p></div>`}
 
 /* ---------- Synchronisation Google Sheets (version installable) ---------- */
+const DEFAULT_SYNC_URL='https://script.google.com/macros/s/AKfycbzFNI9K1OoxpyRKV16o7bAG02YgLTZMx_0TnNHKm61rm1J58WEv2QJ6-PEQUGkP04Fg/exec';
 const SYNCKEY='amm-cosmos-sync';const SY={url:'',key:'',last:'',queue:[],err:'',role:'',readKey:''};
 try{Object.assign(SY,JSON.parse(localStorage.getItem(SYNCKEY)||'{}'))}catch(e){}
 function saveSync(){try{localStorage.setItem(SYNCKEY,JSON.stringify(SY))}catch(e){}}
@@ -1136,16 +1137,18 @@ function installCard(){if(!STANDALONE)return '';if(!canInstall())return '';retur
 const b64e=t=>btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=t=>decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))));
 function appBase(){return location.origin+location.pathname.replace(/index\.html$/,'')}
-function connectLink(mode){if(!syncOn()||mode==='none')return appBase();const admin=mode==='admin';const k=admin?SY.key:SY.readKey;if(!k)return appBase();return appBase()+'#connect='+b64e(JSON.stringify({u:SY.url,k,r:admin?'admin':'lecteur'}))}
+/* l'adresse habituelle du script n'est pas répétée dans le QR code : il reste plus simple à scanner */
+function urlQR(){return SY.url===DEFAULT_SYNC_URL?{}:{u:SY.url}}
+function connectLink(mode){if(!syncOn()||mode==='none')return appBase();const admin=mode==='admin';const k=admin?SY.key:SY.readKey;if(!k)return appBase();return appBase()+'#connect='+b64e(JSON.stringify({...urlQR(),k,r:admin?'admin':'lecteur'}))}
 function applyConnect(txt){const m=String(txt||'').match(/#connect=([A-Za-z0-9_-]+)/);if(!m)return false;
- try{const o=JSON.parse(b64d(m[1]));if(!/^https:\/\/script\.google\.com\//.test(o.u)||!o.k)return false;SY.url=o.u;SY.key=o.k;SY.err='';SY.queue=[];SY.role=o.r||'';SY.who='';SY.lab=o.r==='admin'?'':'?';saveSync();if(SY.lab)try{localStorage.removeItem(LSKEY+'-lab')}catch(e){}return true}catch(e){return false}}
+ try{const o=JSON.parse(b64d(m[1]));if(!o.u)o.u=DEFAULT_SYNC_URL;if(!/^https:\/\/script\.google\.com\//.test(o.u)||!o.k)return false;SY.url=o.u;SY.key=o.k;SY.err='';SY.queue=[];SY.role=o.r||'';SY.who='';SY.lab=o.r==='admin'?'':'?';saveSync();if(SY.lab)try{localStorage.removeItem(LSKEY+'-lab')}catch(e){}return true}catch(e){return false}}
 function loadScript(src){return new Promise((ok,ko)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=ko;document.head.append(sc)})}
 async function showQR(){if(!syncOn()){toast('Configurez d’abord la synchronisation Google Sheets');return}
  try{await loadScript('qrcode.js')}catch(e){toast('Générateur de QR code indisponible');return}
  if(isRO()){toast('Seul l’administrateur peut générer un QR code');return}
  try{const j=await api({action:'ping'});if(j.cleLecture){SY.readKey=j.cleLecture;saveSync()}}catch(e){}
  const hasRead=!!SY.readKey;
- const draw=m=>{const q=qrcode(0,'M');q.addData(connectLink(m));q.make();return q.createSvgTag({cellSize:5,margin:4,scalable:true})};
+ const draw=m=>qrLogo(connectLink(m));
  $('#modalRoot').innerHTML=`<div class="modal" id="mdl"><div class="box" style="max-width:460px;text-align:center"><h3>Installer sur un autre appareil</h3>
  <div id="qrBox" style="background:#fff;border-radius:12px;padding:8px;max-width:320px;margin:0 auto">${draw(hasRead?'lecteur':'admin')}</div>
  <label for="qrKey" style="display:block;margin:12px 0;font-size:14px;text-align:left">Accès donné au nouvel appareil<select class="f" id="qrKey" style="margin-top:4px">${hasRead?'<option value="lecteur" selected>Consultation uniquement (recommandé)</option>':''}<option value="admin" ${hasRead?'':'selected'}>Administrateur (consultation et modification)</option><option value="none">Installation seule, sans accès aux données</option></select></label>${hasRead?'':'<p class="mute" style="font-size:12.5px;text-align:left">Le script déployé n’a qu’une clé : mettez à jour le script (clé de consultation) pour proposer l’accès en consultation.</p>'}
@@ -1189,8 +1192,11 @@ function whoHeader(){const h=document.getElementById('whoChip');if(!h)return;h.t
 /* ---------- Accès des utilisateurs (codes personnels de consultation) ---------- */
 let ACC_USERS=null,ACC_ERR='';
 function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';const r=new Uint32Array(6);try{crypto.getRandomValues(r)}catch(e){for(let i=0;i<6;i++)r[i]=Math.random()*1e9}for(let i=0;i<6;i++)c+=A[r[i]%A.length];return 'UNI-'+c}
-function linkWithKey(k){return appBase()+'#connect='+b64e(JSON.stringify({u:SY.url,k,r:'lecteur'}))}
-async function qrSvg(text){await loadScript('qrcode.js');const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:5,margin:4,scalable:true})}
+function linkWithKey(k){return appBase()+'#connect='+b64e(JSON.stringify({...urlQR(),k,r:'lecteur'}))}
+/* QR code au logo : correction d'erreurs maximale (H), le logo ne couvre qu'environ 5 % du code */
+function qrLogo(text){const q=qrcode(0,'H');q.addData(text);q.make();const n=(q.getModuleCount()+8)*5,w=n*.21,h=w*249/300,p=n*.014,x=(n-w)/2,y=(n-h)/2;
+ return q.createSvgTag({cellSize:5,margin:20,scalable:true}).replace('fill="black"','fill="#0b3b3c"').replace('</svg>',`<rect x="${x-p}" y="${y-p}" width="${w+2*p}" height="${h+2*p}" rx="${p*2}" fill="#fff"/><image href="logo-uni.png" x="${x}" y="${y}" width="${w}" height="${h}"/></svg>`)}
+async function qrSvg(text){await loadScript('qrcode.js');return qrLogo(text)}
 async function loadUsers(){ACC_ERR='';try{const j=await api({action:'users_list'});ACC_USERS=j.users||[]}catch(e){ACC_USERS=[];ACC_ERR=String(e.message||e)}if(view.name==='acces')vAcces()}
 function vAcces(){setTitle('Accès des utilisateurs');
  const intro=`<p>Créez un <b>code d’accès personnel</b> pour chaque utilisateur. Il <b>consulte</b> sans rien pouvoir modifier.</p><ul style="margin:0 0 14px;padding-left:20px"><li><b>Équipe ${esc(S.params.repLocal||'')}</b> : voit tous les laboratoires.</li><li><b>Un laboratoire</b> : reçoit uniquement ses propres produits et dossiers. Le filtre est appliqué par le script Google : les données des autres laboratoires ne lui sont jamais envoyées.</li></ul>`;
@@ -1226,14 +1232,13 @@ function userForm(u){const code=genCode();
 async function showUserCode(nom,c){const link=linkWithKey(c);let svg='';try{svg=await qrSvg(link)}catch(e){}
  $('#modalRoot').innerHTML=`<div class="modal" id="mdl"><div class="box" style="max-width:460px;text-align:center"><h3>Accès créé pour ${esc(nom)}</h3>
  <p style="margin:6px 0">Code d’accès personnel (consultation seule) :</p><div style="font-size:26px;font-weight:700;letter-spacing:2px;background:var(--soft);border-radius:10px;padding:10px;margin-bottom:12px;user-select:all">${esc(c)}</div>
- ${svg?`<div style="background:#fff;border-radius:12px;padding:8px;max-width:280px;margin:0 auto">${svg}</div><p class="mute" style="font-size:13.5px">Sur l’appareil du responsable : scannez ce QR code, installez l’application et choisissez un code de verrouillage commençant par UNI. Il sera connecté en consultation, à son nom.</p>`:''}
+ ${svg?`<div style="background:#fff;border-radius:12px;padding:8px;max-width:320px;margin:0 auto">${svg}</div><p class="mute" style="font-size:13.5px">Sur l’appareil du responsable : scannez ce QR code, installez l’application et choisissez un code de verrouillage commençant par UNI. Il sera connecté en consultation, à son nom.</p>`:''}
  <p class="mute" style="font-size:13px;text-align:left">Autre méthode : dans l’application du responsable, Import / export → Synchronisation, saisir l’URL du script et ce code comme clé.<br>⚠ Ce code ne sera plus affiché. Transmettez-le uniquement à ${esc(nom)}.</p>
  <div class="bar" style="justify-content:center;margin:10px 0 0"><button class="btn" id="cpL">Copier le lien</button><button class="btn" id="cpC">Copier le code</button><button class="btn p" id="cx">Terminé</button></div></div></div>`;
  const cp=async t=>{try{await navigator.clipboard.writeText(t);toast('Copié')}catch(e){toast('Copie impossible')}};
  $('#cpL').onclick=()=>cp(link);$('#cpC').onclick=()=>cp(c);$('#cx').onclick=()=>{closeForm();vAcces()}}
 
 /* ---------- Connexion par code personnel (Responsable / administrateur) ---------- */
-const DEFAULT_SYNC_URL='https://script.google.com/macros/s/AKfycbzFNI9K1OoxpyRKV16o7bAG02YgLTZMx_0TnNHKm61rm1J58WEv2QJ6-PEQUGkP04Fg/exec';
 async function keyLogin(code,setPin){const prev={url:SY.url,key:SY.key,role:SY.role,who:SY.who,queue:(SY.queue||[]).slice()};
  if(!SY.url&&!DEFAULT_SYNC_URL)throw new Error('cet appareil n’est pas encore relié au Google Sheets UNI PHARMA. Scannez le QR code fourni par l’administrateur.');SY.url=SY.url||DEFAULT_SYNC_URL;SY.key=code;
  try{const j=await api({action:'ping'});

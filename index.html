@@ -15,10 +15,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
+/* Times New Roman : police de l'appareil, sinon Tinos (mêmes proportions) fournie avec l'application ; Android la remplacerait par une autre */
+@font-face{font-family:TNW;font-weight:400;font-display:swap;src:local("Times New Roman"),local("TimesNewRomanPSMT"),url(tinos-400.woff2) format("woff2")}@font-face{font-family:TNW;font-weight:700;font-display:swap;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),url(tinos-700.woff2) format("woff2")}
 :root{color-scheme:light dark;--sea:#0b3b3c;--sky:#7fe3cf;--pink:#ff5c8a;--bg:light-dark(#f3f8f7,#071f20);--card:light-dark(#fff,#0d2b2c);--ink:light-dark(#0b1a2b,#e8f0f8);--mute:light-dark(#52696a,#9bb8b4);--line:light-dark(#d8e6e3,#1f4a4a);--red:#e5484d;--org:#f08c2e;--yel:#e7b416;--grn:#2f9e6b;--soft:light-dark(#e9f3f1,#13393a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Times New Roman",Tinos,Times,serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 TNW,"Times New Roman",Tinos,Times,serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:light-dark(#0b6b66,var(--sky))}
 .scroll{overflow-x:auto}
@@ -205,7 +207,7 @@ table.stack td>*{grid-column:2}table.stack td.id:first-child{font-size:16px}.rn{
 .six{margin:18px 0 0;grid-template-columns:repeat(6,minmax(0,1fr))}.six .kpi{text-align:left;cursor:pointer;min-height:84px;align-content:start}.six .kpi:hover{border-color:var(--field)}.six+.card{margin-top:18px}
 @media(max-width:900px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
-:root{--ft:"Times New Roman",Tinos,Times,serif}
+:root{--ft:TNW,"Times New Roman",Tinos,Times,serif}
 body{font-size-adjust:.49}
 
 @media(max-width:900px){.hd{gap:10px}#tabs button{padding:0 9px}}

@@ -1662,7 +1662,7 @@ addEventListener('storage',e=>{if(e.key===KEY){const l=e.newValue==='en'?'en':'f
 /* bouton : absent des applications affichées dans l'enveloppe, qui a déjà le sien */
 const nested=(()=>{try{return self!==top}catch(e){return true}})();
 function face(b){const f=L==='fr';const t=f?'EN':'FR',a=f?'Switch to English':'Passer en français';if(b.textContent!==t)b.textContent=t;b.setAttribute('aria-label',a);b.title=a;b.lang=f?'en':'fr'}
-function mk(css){const b=document.createElement('button');b.type='button';b.className='lgb';b.setAttribute('data-notr','');b.style.cssText='min-width:44px;min-height:40px;border:1px solid #ffffff73;border-radius:9px;background:transparent;color:#fff;font:700 15px "Times New Roman",Tinos,serif;cursor:pointer;flex:none;padding:0 8px;'+css;b.onclick=()=>set(L==='fr'?'en':'fr');face(b);return b}
+function mk(css){const b=document.createElement('button');b.type='button';b.className='lgb';b.setAttribute('data-notr','');b.style.cssText='min-width:44px;min-height:40px;border:1px solid #ffffff73;border-radius:9px;background:transparent;color:#fff;font:700 15px TNW,"Times New Roman",Tinos,serif;cursor:pointer;flex:none;padding:0 8px;'+css;b.onclick=()=>set(L==='fr'?'en':'fr');face(b);return b}
 function deco(){if(nested||!document.body)return;const q=s=>document.querySelector(s);
  const h=q('header.hd');if(h&&!h.querySelector('.lgb'))h.insertBefore(mk(''),q('#instBtn'));
  const o=q('#pinOv');if(o&&!o.querySelector('.lgb'))o.append(mk('position:absolute;top:14px;right:14px;min-height:44px;'));

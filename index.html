@@ -270,10 +270,16 @@ h2.sec:has(.ll){display:flex;align-items:center;gap:14px;flex-wrap:wrap}h2.sec:h
 .pt2{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;padding:0;border:0;background:none;display:grid;place-items:center}.pt2::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--ln);border:2px solid var(--card);box-shadow:0 0 0 1px var(--ln)}.pt2.e::before{background:var(--acc)}.pt2.on::before{width:16px;height:16px}
 .tdh2{display:flex;flex-wrap:wrap;gap:8px}.chip2{min-height:44px;padding:4px 14px;border-radius:9px;border:1px solid light-dark(var(--field),var(--mint));background:none;color:light-dark(var(--field),var(--mint))}.chip2[aria-pressed=true]{background:light-dark(var(--field),var(--mint));color:light-dark(#fff,var(--field))}
 .tdd{background:var(--soft);border:2px solid light-dark(var(--field),var(--mint));border-radius:14px;padding:16px 18px;scroll-margin:74px 0 84px}.tdd .h{display:flex;align-items:flex-start;gap:12px}.tdd .h h2{flex:1}.tdd .r{margin-top:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}.tdd .r button{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 0;text-align:left;border:0;border-bottom:1px solid var(--line);background:none}.tdd .r .lv{display:none}.tdd .r .lv.r{display:block;width:10px;height:10px;border-radius:50%;background:#e5484d;flex:none}.tdd .r span:nth-child(2){flex:1}.tdd .r b{display:block;line-height:1.2}.tdd .r small{font-size:14px;color:var(--mute)}.tdd .r em{font-style:normal;font-weight:700;color:var(--acct)}
+/* Ombres des cartes et des cadres */
+:root{--so:0 1px 2px light-dark(rgb(6 45 46/.14),rgb(0 0 0/.5)),0 6px 12px -4px light-dark(rgb(6 45 46/.16),rgb(0 0 0/.5)),0 18px 30px -12px light-dark(rgb(6 45 46/.30),rgb(0 0 0/.75));--soh:0 2px 4px light-dark(rgb(6 45 46/.16),rgb(0 0 0/.5)),0 12px 20px -6px light-dark(rgb(6 45 46/.22),rgb(0 0 0/.55)),0 28px 42px -14px light-dark(rgb(6 45 46/.38),rgb(0 0 0/.85))}
+.tkc,.tdx,.tdd{box-shadow:var(--so)}.tkc{border-color:light-dark(transparent,#ffffff1c)}#tdb{gap:22px;margin-bottom:30px}.tdk{gap:16px}
+.chip2,.sg2{box-shadow:0 3px 7px -2px light-dark(rgb(6 45 46/.26),rgb(0 0 0/.6))}
+@media(hover:hover){.tkc:hover{box-shadow:var(--soh)}}
 @media(max-width:1000px){.tdk{grid-template-columns:repeat(3,minmax(0,1fr))}.tdd .r{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){#tdb{grid-template-columns:minmax(0,1fr)}.tdx,.tdd{grid-column:1/-1}}
 @media(max-width:600px){.tdk{grid-template-columns:repeat(2,minmax(0,1fr))}.tdd .r{grid-template-columns:minmax(0,1fr)}.tkc{padding:12px}.tkc>b{font-size:32px}.tdt{gap:10px 20px}}
-@media print{.tdd .btn,.sg2{display:none}}
+@media(max-width:600px){#tdb{gap:18px}.tdk{gap:12px}}
+@media print{.tdd .btn,.sg2{display:none}.tkc,.tdx,.tdd,.chip2{box-shadow:none;border:1px solid #bbb}}
 </style>
 <main id="main"><p class="mute">Chargement…</p></main>
 </div></div>

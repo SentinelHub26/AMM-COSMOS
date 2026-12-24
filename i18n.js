@@ -1522,7 +1522,63 @@ Saisissez votre code d'accès. Il commence par {a}, ou par ADMIN pour les deux r
 Ajout en cours…|Adding…
 base partagée injoignable, rien n’a été ajouté. Vérifiez Internet puis recommencez|shared database unreachable, nothing was added. Check the Internet connection and try again
 · # fiche(s)|· # record(s)
-tous les laboratoires|all laboratories`;
+tous les laboratoires|all laboratories
+Abonnement et paiement|Subscription and payment
+État de l’option|Option status
+Activée|Enabled
+Désactivée|Disabled
+Aucun utilisateur ne voit cette option. Les réglages ci-dessous sont gardés sur cet appareil jusqu’à l’activation.|No user can see this option. The settings below are kept on this device until it is enabled.
+L’équipe voit le rappel sur le tableau de bord à l’approche de l’échéance. Les laboratoires ne voient rien.|The team sees the reminder on the dashboard as the due date approaches. Laboratories see nothing.
+Réglages|Settings
+Vendeur (nom sur la facture)|Seller (name on the invoice)
+Nom de la formule|Plan name
+Mise en service (une seule fois)|Set-up fee (one-off)
+Montant de l’abonnement|Subscription amount
+Par mois|Per month
+Par an|Per year
+Fin de l’abonnement en cours|End of current subscription
+Rappel avant l’échéance (jours)|Reminder before the due date (days)
+Lien de paiement en ligne (https://…)|Online payment link (https://…)
+Moyens de paiement, un par ligne : nom ; code marchand ou compte ; titulaire|Payment methods, one per line: name ; merchant code or account ; holder
+Lumicash ; code marchand ; titulaire|Lumicash ; merchant code ; holder
+Consigne au client (facultatif)|Instructions to the client (optional)
+N’inscrivez ici ni mot de passe, ni code PIN, ni clé secrète du prestataire.|Do not enter any password, PIN or secret key from the provider here.
+Enregistrer les réglages|Save settings
+Réglages enregistrés|Settings saved
+Aperçu : non visible par les utilisateurs|Preview: not visible to users
+Échéance à définir|Due date to be set
+Abonnement échu depuis # jour(s)|Subscription overdue by # day(s)
+Abonnement à renouveler aujourd’hui|Subscription due for renewal today
+Abonnement à renouveler dans # jour(s)|Subscription due for renewal in # day(s)
+Montant|Amount
+Référence à indiquer|Reference to quote
+à définir|to be set
+Payer en ligne|Pay online
+Copier les instructions|Copy instructions
+Activation|Activation
+Les réglages sont complets.|The settings are complete.
+Il manque : {a}.|Missing: {a}.
+Il manque : {a}|Missing: {a}
+le nom du vendeur|the seller’s name
+le montant|the amount
+la date de fin|the end date
+au moins un moyen de paiement|at least one payment method
+Activer l’option…|Enable the option…
+Désactiver|Disable
+Paiement reçu|Payment received
+Paiement reçu, prolonger|Payment received, extend
+Paiements enregistrés|Recorded payments
+Option activée|Option enabled
+Option désactivée|Option disabled
+Abonnement prolongé|Subscription extended
+Le lien de paiement doit commencer par https://|The payment link must start with https://
+Base partagée injoignable : option non activée|Shared database unreachable: option not enabled
+Le script Google doit d’abord être mis à jour (version 4). Option non activée.|The Google script must be updated first (version 4). Option not enabled.
+Après avoir vérifié le paiement sur votre compte, prolongez l’abonnement jusqu’au {a}.|After checking the payment in your account, extend the subscription to {a}.
+Activer l’abonnement et le paiement ? L’équipe verra le rappel sur le tableau de bord à l’approche de l’échéance.|Enable subscription and payment? The team will see the reminder on the dashboard as the due date approaches.
+Désactiver l’abonnement et le paiement ? Le rappel disparaît pour tous les utilisateurs.|Disable subscription and payment? The reminder disappears for all users.
+Confirmez-vous avoir reçu {a}, référence {b} ?|Do you confirm receipt of {a}, reference {b}?
+Période|Period`;
 let L='fr';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')localStorage.setItem(KEY,q);L=localStorage.getItem(KEY)==='en'?'en':'fr'}catch(e){}
 const N='(\\d[\\d/.,: \\u00a0\\u202f]*\\d|\\d)',norm=s=>s.replace(/[\s\u00a0\u202f]+/g,' ').replace(/’/g,"'").trim(),D=new Map(),P=[];
 for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i<0)continue;const f=norm(l.slice(0,i)),e=l.slice(i+1).replace(/'/g,'’');

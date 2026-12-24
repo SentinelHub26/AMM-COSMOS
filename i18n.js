@@ -1624,7 +1624,10 @@ août #|Aug #
 sept. #|Sep #
 oct. #|Oct #
 nov. #|Nov #
-déc. #|Dec #`;
+déc. #|Dec #
+Registre de cet appareil|Register on this device
+Retirer ce registre le masque ici. Ses données ne sont pas effacées.|Removing this register hides it here. Its data are not deleted.
+Dossiers par statut|Dossiers by status`;
 let L='fr';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')localStorage.setItem(KEY,q);L=localStorage.getItem(KEY)==='en'?'en':'fr'}catch(e){}
 const N='(\\d[\\d/.,: \\u00a0\\u202f]*\\d|\\d)',norm=s=>s.replace(/[\s\u00a0\u202f]+/g,' ').replace(/’/g,"'").trim(),D=new Map(),P=[];
 for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i<0)continue;const f=norm(l.slice(0,i)),e=l.slice(i+1).replace(/'/g,'’');

@@ -1756,7 +1756,43 @@ Aucune alerte en cours.|No active alerts.
 Aucun événement.|No events.
 # autre dans l'export Excel.|# more in the Excel export.
 # autres dans l'export Excel.|# more in the Excel export.
-Journal inaccessible : {a}|Log unavailable: {a}`;
+Journal inaccessible : {a}|Log unavailable: {a}
+# laboratoires|# laboratories
+# laboratoire|# laboratory
+Exporter en PDF|Export to PDF
+Dossier complet en PDF|Full dossier as PDF
+Dossiers complets en PDF|Full dossiers as PDF
+Liste en PDF|List as PDF
+Rapport de synthèse en PDF|Summary report as PDF
+Rapport de synthèse|Summary report
+Préparation du PDF…|Preparing the PDF…
+PDF créé|PDF created
+PDF impossible : {a}|PDF could not be created: {a}
+Aucun produit à exporter|No product to export
+Dossiers des produits|Product dossiers
+Liste des produits|Product list
+Calendrier des échéances|Calendar of deadlines
+Établi le|Issued on
+Précision|Details
+Part|Share
+Expiration|Expiry
+Valeurs calculées|Calculated values
+Prochaine échéance|Next deadline
+Produits et prochaines échéances|Products and next deadlines
+AMM obtenues|MAs granted
+Numéro d'AMM|MA number
+Alertes à traiter : #|Alerts to act on: #
+Aucune alerte en rouge ou en orange.|No red or orange alerts.
+Documents du dossier : {a} conformes|Dossier documents: {a} compliant
+N° du certificat BPF|GMP certificate no.
+Expiration du certificat BPF|GMP certificate expiry
+Statut du certificat BPF|GMP certificate status
+Produit non identifié|Unidentified product
+Le signe « ? » remplace un caractère non latin, visible dans l'application.|The “?” sign replaces a non-Latin character, which is visible in the app.
+Les # événements les plus récents sont imprimés. L'export Excel les contient tous.|The # most recent events are printed. The Excel export contains them all.
+À fournir|To provide
+Parcours du dossier|Dossier workflow
+Dénomination commune internationale|International non-proprietary name`;
 let L='fr';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')localStorage.setItem(KEY,q);L=localStorage.getItem(KEY)==='en'?'en':'fr'}catch(e){}
 const N='(\\d[\\d/.,: \\u00a0\\u202f]*\\d|\\d)',DD=new Map(),norm=s=>s.replace(/[\s\u00a0\u202f]+/g,' ').replace(/’/g,"'").trim(),D=new Map(),P=[];
 for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i<0)continue;const f=norm(l.slice(0,i)),e=l.slice(i+1).replace(/'/g,'’');

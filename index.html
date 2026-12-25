@@ -132,7 +132,7 @@ table.t .bd{white-space:normal;line-height:1.3}
 details.ctl{border-bottom:1px solid var(--line);padding:8px 0}
 details.ctl summary{cursor:pointer;display:flex;gap:10px;align-items:center}
 details.ctl summary span{flex:1}
-body.ro .w{display:none!important}
+body.ro .w,body.gest .lsBtn,body.gest .adl{display:none!important}
 .robadge{background:var(--pink);color:#fff;border-radius:10px;padding:2px 9px;font-size:12px;font-weight:600;margin-left:8px;vertical-align:middle}
 @media print{nav.side,header.top,.bar,.noprint{display:none!important}.app{display:block}main{padding:0}.card{border:0}}
 </style>
@@ -608,16 +608,17 @@ function stripCalc(r){const o={};for(const k in r)if(k!=='__c')o[k]=r[k];return 
 function cfgObj(){return{params:S.params,lists:S.lists,catalogue:S.catalogue,phase:S.phase,rates:S.rates}}
 function saveLocal(){if(mode!=='local')return;try{localStorage.setItem(dk(),JSON.stringify({...cfgObj(),data:Object.fromEntries(Object.entries(S.data).map(([e,a])=>[e,a.map(stripCalc)]))}))}catch(e){}}
 const docId=(e,id)=>`rec/${e}__${String(id).replace(/[^\w-]/g,'_')}`;
-async function putRec(e,r){if(e!=='JOURNAL'&&isRO())throw new Error('consultation uniquement');if(e==='JOURNAL'&&isRO())return;const clean=stripCalc(r);if(mode==='db'){await db.doc(docId(e,r.A)).set({ent:e,d:JSON.stringify(clean)})}else{const a=S.data[e]=S.data[e]||[];const i=a.findIndex(x=>x.A===r.A);if(i>=0)a[i]=clean;else a.push(clean);saveLocal();queueOp({action:'upsert',ent:e,keys:keysOf(e),labels:labelsOf(e),rec:clean});refresh()}}
-async function delRec(e,id){if(mode==='db'){await db.doc(docId(e,id)).delete()}else{S.data[e]=(S.data[e]||[]).filter(x=>x.A!==id);saveLocal();queueOp({action:'delete',ent:e,id});refresh()}}
-async function saveCfg(){if(isRO()){toast('Accès en consultation');return}if(mode==='db'){await db.doc('cfg/main').set({d:JSON.stringify(cfgObj())})}else{saveLocal();queueOp({action:'cfg',cfg:{...cfgObj(),params:{...S.params,utilisateur:''}}});refresh()}}
+async function putRec(e,r){if(e!=='JOURNAL'&&isRO())throw new Error('consultation uniquement');if(e==='JOURNAL'&&isRO())return;const clean=stripCalc(r);if(mode==='db'){await db.doc(docId(e,r.A)).set({ent:e,d:JSON.stringify(clean)})}else{const a=S.data[e]=S.data[e]||[];const i=a.findIndex(x=>x.A===r.A),neuf=NEUFS.delete(e+'|'+r.A),av=i>=0?a[i]:null,plus=neuf?{neuf:1}:av&&av!==r?{champs:keysOf(e).filter(k=>k!=='A'&&String(av[k]??'')!==String(clean[k]??''))}:{};if(i>=0)a[i]=clean;else a.push(clean);saveLocal();queueOp({action:'upsert',ent:e,keys:keysOf(e),labels:labelsOf(e),rec:clean,op:Date.now().toString(36)+Math.random().toString(36).slice(2,10),...plus});refresh()}}
+async function delRec(e,id,nom){if(mode==='db'){await db.doc(docId(e,id)).delete()}else{S.data[e]=(S.data[e]||[]).filter(x=>x.A!==id);saveLocal();queueOp({action:'delete',ent:e,id,nom:nom||'',par:whoName()});refresh()}}
+async function saveCfg(){if(admGuard())return;if(mode==='db'){await db.doc('cfg/main').set({d:JSON.stringify(cfgObj())})}else{saveLocal();queueOp({action:'cfg',cfg:{...cfgObj(),params:{...S.params,utilisateur:''}}});refresh()}}
 async function bulkReplace(data,cfg,prog){
  if(mode==='db'){const cur=[];for(const e in S.data)for(const r of S.data[e])cur.push([e,r.A]);let n=0;const tot=cur.length+Object.values(data).reduce((s,a)=>s+a.length,0);
   for(const[e,id]of cur){await db.doc(docId(e,id)).delete();prog&&prog(++n,tot)}
   if(cfg){Object.assign(S,cfg);await db.doc('cfg/main').set({d:JSON.stringify(cfgObj())})}
   for(const e in data)for(const r of data[e]){await db.doc(docId(e,r.A)).set({ent:e,d:JSON.stringify(stripCalc(r))});prog&&prog(++n,tot)}}
  else{if(cfg)Object.assign(S,cfg);S.data=clone(data);phIn(S.data.PRODUITS);saveLocal();refresh()}}
-function nextId(e){const m=ENT[e];let mx=0;for(const r of S.data[e]||[]){const n=parseInt(String(r.A).replace(m.p,''));if(n>mx)mx=n}return m.p+String(mx+1).padStart(m.n,'0')}
+function nextId(e){const id=nextId0(e);NEUFS.add(e+'|'+id);return id}
+function nextId0(e){const m=ENT[e];let mx=0;for(const r of S.data[e]||[]){const n=parseInt(String(r.A).replace(m.p,''));if(n>mx)mx=n}return m.p+String(mx+1).padStart(m.n,'0')}
 async function logJ(ent,id,act,det){if(ent==='JOURNAL'||isRO())return;const r={A:nextId('JOURNAL'),B:nowStamp(),C:whoName(),D:ent,E:id,F:act,G:det||''};(S.data.JOURNAL=S.data.JOURNAL||[]).push(r);await putRec('JOURNAL',r)}
 
 /* Un compte « laboratoire » travaille dans un espace séparé : les données complètes de l'appareil ne lui sont jamais montrées */
@@ -649,10 +650,10 @@ const roEnts=()=>new Set(['REGISTRE_AMM',...CHILD_ORDER]);
 const ADMIN_VIEWS=new Set(['ntjournal','parametres','acces','abonnement','donnees','aide']);
 function isAdminUser(){if(STANDALONE)return !syncOn()||SY.role==='admin';return !WHO.claude||WHO.role==='Propriétaire'}
 function allowedView(name,ent){if(!isAdminUser()&&(ADMIN_VIEWS.has(name)||((name==='entity'||name==='detail')&&ent==='JOURNAL')))return false;if(typeof isRO!=='function'||!isRO())return true;if(SY.lab&&(name==='controles'||name==='portefeuille'))return false;if(name==='entity'||name==='detail')return roEnts().has(ent);return RO_VIEWS.has(name)}
-function go(k,id){{const nm=k.startsWith('e:')?(id?'detail':'entity'):k,en=k.startsWith('e:')?k.slice(2):null;if(!allowedView(nm,en)){toast('Non accessible en consultation');return}}view.q='';view.f='';view.sort=null;if(k.startsWith('e:')){view.name='entity';view.ent=k.slice(2)}else view.name=k;if(id){view.name='detail';view.id=id}
+function go(k,id){{const nm=k.startsWith('e:')?(id?'detail':'entity'):k,en=k.startsWith('e:')?k.slice(2):null;if(!allowedView(nm,en)){toast(isRO()?'Non accessible en consultation':'Réservé à l’administrateur');return}}view.q='';view.f='';view.sort=null;if(k.startsWith('e:')){view.name='entity';view.ent=k.slice(2)}else view.name=k;if(id){view.name='detail';view.id=id}
  const h=view.name==='detail'?view.ent+'-'+view.id:view.name==='entity'?view.ent:view.name;try{history.replaceState(null,'','#'+h.replace(/_/g,'-').replace(/[^A-Za-z0-9-]/g,''))}catch(e){}snapHot()
  $('#side').classList.remove('open');render();window.scrollTo(0,0)}
-function fromHash(){const h=(location.hash||'').slice(1);if(!h)return;for(const e of Object.keys(ENT).sort((a,b)=>b.length-a.length)){const k=e.replace(/_/g,'-');if(h===k){view.name='entity';view.ent=e;return}if(h.startsWith(k+'-')){view.name='detail';view.ent=e;view.id=h.slice(k.length+1);return}}if(h.startsWith('produit-')){view.name='produit';view.id=h.slice(8);return}if(['notifs','ntjournal','dashboard','produits','reponses','calendrier','registres','stats','alertes','controles','rapports','portefeuille','parametres','donnees','aide','acces','abonnement'].includes(h))view.name=h}
+function fromHash(){const h=(location.hash||'').slice(1);if(!h)return;for(const e of Object.keys(ENT).sort((a,b)=>b.length-a.length)){const k=e.replace(/_/g,'-');if(h===k){view.name='entity';view.ent=e;return}if(h.startsWith(k+'-')){view.name='detail';view.ent=e;view.id=h.slice(k.length+1);return}}if(h.startsWith('produit-')){view.name='produit';view.id=h.slice(8);return}if(['notifs','corbeille','ntjournal','dashboard','produits','reponses','calendrier','registres','stats','alertes','controles','rapports','portefeuille','parametres','donnees','aide','acces','abonnement'].includes(h))view.name=h}
 
 function refresh(){computeAll();render()}
 function render(){
@@ -661,7 +662,7 @@ function render(){
  const pRef=S.params.dateOverride?` (forcée)`:'';
  $('#syncInfo').textContent=`Situation au ${fmtD(fromDn(TD))}${pRef} · ${mode==='db'?'base partagée':'données sur cet appareil'}`;syncStatus();
  if(!allowedView(view.name,view.ent)){view.name='dashboard';view.ent=null;view.id=null;try{history.replaceState(null,'',location.pathname)}catch(e){}renderNav()}
- const V={dashboard:vDash,produits:vProds,produit:vProd,reponses:vRep,calendrier:vCal,registres:vRegs,stats:vStats,notifs:vNotifs,ntjournal:vNtJournal,alertes:vAlerts,controles:vCtl,rapports:vRpt,portefeuille:vPort,parametres:vParams,acces:vAcces,abonnement:vAbo,donnees:vData,aide:vHelp,entity:vEntity,detail:vDetail}[view.name]||vDash;
+ const V={dashboard:vDash,produits:vProds,produit:vProd,reponses:vRep,calendrier:vCal,registres:vRegs,stats:vStats,notifs:vNotifs,corbeille:vCorbeille,ntjournal:vNtJournal,alertes:vAlerts,controles:vCtl,rapports:vRpt,portefeuille:vPort,parametres:vParams,acces:vAcces,abonnement:vAbo,donnees:vData,aide:vHelp,entity:vEntity,detail:vDetail}[view.name]||vDash;
  V();
 }
 /* ---------- Vue : tableau de bord ---------- */
@@ -797,13 +798,13 @@ function vDetail(){const e=view.ent,m=ENT[e],r=IDX[e]?.[view.id];
  document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>runFix(FX[+b.dataset.fx]));
  if(e==='PRODUITS')phBind(r);if($('#genWf'))$('#genWf').onclick=()=>genWorkflow(r);if($('#genCk'))$('#genCk').onclick=()=>genChecklist(r);
  bindRows()}
-async function genAllChecklists(list){if(roGuard())return;let n=0;const add=[];
+async function genAllChecklists(list){if(roGuard())return;if(syncOn()){SY.maj='';await pullSync(true);if(SY.err||SY.queue.length){toast('Base partagée injoignable : vérifiez Internet puis recommencez');return}}let n=0;const add=[];
  for(const r of list){const have=new Set((S.data.CHECKLIST_DOCS||[]).filter(x=>x.B===r.A).map(x=>x.D));
   for(const c of S.catalogue)if(!have.has(c.code)){const rec={A:nextId('CHECKLIST_DOCS'),B:r.A,D:c.code,H:c.requis==='Oui'?'Oui':c.requis||'À confirmer',I:'Non',P:'Non reçu'};(S.data.CHECKLIST_DOCS=S.data.CHECKLIST_DOCS||[]).push(rec);add.push(rec);n++}}
  if(!n){toast('Toutes les checklists existent déjà');return}
  toast(`Création de ${n} lignes de checklist…`);
  try{if(mode==='db'){for(const rec of add)await db.doc(docId('CHECKLIST_DOCS',rec.A)).set({ent:'CHECKLIST_DOCS',d:JSON.stringify(rec)})}
-  else{saveLocal();if(syncOn()){await pushAll()}}
+  else{saveLocal();if(syncOn()){if(isAdminUser())await pushAll();else for(const rec of add)await putRec('CHECKLIST_DOCS',rec)}}
   await logJ('CHECKLIST_DOCS',list.map(r=>r.A).join(', ').slice(0,80),'Création',`${n} documents de checklist créés pour ${list.length} dossier(s)`);
   toast(`${n} documents de checklist créés pour ${list.length} dossier(s)`);refresh()}
  catch(e){toast('Création partielle : '+(e.message||e));refresh()}}
@@ -829,7 +830,7 @@ function options(f,val){let arr=[];
  else if(f.t==='ref')arr=(S.data[f.ref]||[]).map(x=>[x.A,x.A+' – '+String(ENT[f.ref].name(x)||'').slice(0,70)]);
  if(val&&!arr.some(a=>a[0]===val))arr.unshift([val,val+' (hors liste)']);
  return '<option value=""></option>'+arr.map(([v,l])=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(l)}</option>`).join('')}
-function editList(e,L,fk){if(roGuard())return;const f=FMAP[e][fk];S.lists[L]=S.lists[L]||[];
+function editList(e,L,fk){if(admGuard())return;const f=FMAP[e][fk];S.lists[L]=S.lists[L]||[];
  const draw=()=>{const items=S.lists[L];const used=new Set((S.data[e]||[]).map(r=>String(r[fk]??'')));
   $('#modal2').innerHTML=`<div class="modal" id="mdl2"><div class="box" style="max-width:480px"><h3>Choix de la liste – ${esc(f.l)}</h3>
   <div style="max-height:50vh;overflow-y:auto">${items.length?items.map((x,i)=>`<div class="lsrow"><span>${esc(x)}${used.has(x)?' <span class="mute" style="font-size:12px">(utilisé)</span>':''}</span><button type="button" class="btn s" data-up="${i}" ${i?'':'disabled'} aria-label="Monter">↑</button><button type="button" class="btn s d" data-rm="${i}">Retirer</button></div>`).join(''):'<p class="mute">Liste vide.</p>'}</div>
@@ -853,7 +854,7 @@ function openForm(e,r,pre,focus){if(roGuard())return;const m=ENT[e];const vals=r
  $('#modalRoot').innerHTML=`<div class="modal" id="mdl"><form class="box" id="frm"><h3>${r?'Modifier '+esc(r.A):'Nouveau – '+esc(m.s)}</h3><div class="fg">
  ${fl.map(f=>{const v=vals[f.k]??'';const id='fld_'+f.k;let inp;
   if(['list','pays','doc','ref'].includes(f.t))inp=`<select class="f" id="${id}" name="${f.k}">${options(f,v)}</select>${f.t==='list'?`<button type="button" class="lsBtn" data-ls="${esc(f.list)}" data-fk="${f.k}">Gérer les choix de la liste</button>`:''}`;
-  else if(f.t==='combo'){const opts=comboOpts(e,f);const inL=!v||opts.includes(String(v));inp=`<select class="f" id="${id}" name="${f.k}" data-combo="1"><option value=""></option>${opts.map(o=>`<option ${String(v)===o?'selected':''}>${esc(o)}</option>`).join('')}<option value="__autre__" ${inL?'':'selected'}>Autre (saisir)…</option></select><span id="${id}_ow" style="display:${inL?'none':'block'}"><input class="f" id="${id}_o" placeholder="Préciser" value="${inL?'':esc(v)}" style="margin-top:6px">${String(f.list).startsWith('@')?'':`<span style="display:flex;gap:6px;align-items:center;font-size:12.5px;margin-top:4px"><input type="checkbox" id="${id}_add" checked style="width:16px;height:16px"><span>Ajouter ce choix à la liste</span></span>`}</span>${String(f.list).startsWith('@')?'':`<button type="button" class="lsBtn" data-ls="${esc(f.list)}" data-fk="${f.k}">Gérer les choix de la liste</button>`}`}
+  else if(f.t==='combo'){const opts=comboOpts(e,f);const inL=!v||opts.includes(String(v));inp=`<select class="f" id="${id}" name="${f.k}" data-combo="1"><option value=""></option>${opts.map(o=>`<option ${String(v)===o?'selected':''}>${esc(o)}</option>`).join('')}<option value="__autre__" ${inL?'':'selected'}>Autre (saisir)…</option></select><span id="${id}_ow" style="display:${inL?'none':'block'}"><input class="f" id="${id}_o" placeholder="Préciser" value="${inL?'':esc(v)}" style="margin-top:6px">${String(f.list).startsWith('@')?'':`<span class="adl" style="display:flex;gap:6px;align-items:center;font-size:12.5px;margin-top:4px"><input type="checkbox" id="${id}_add" checked style="width:16px;height:16px"><span>Ajouter ce choix à la liste</span></span>`}</span>${String(f.list).startsWith('@')?'':`<button type="button" class="lsBtn" data-ls="${esc(f.list)}" data-fk="${f.k}">Gérer les choix de la liste</button>`}`}
   else if(f.t==='date')inp=`<input class="f" type="date" id="${id}" name="${f.k}" value="${esc(isISO(v)?v.slice(0,10):'')}">`;
   else if(f.t==='num')inp=`<input class="f" type="number" step="any" id="${id}" name="${f.k}" value="${esc(v)}">`;
   else if(f.t==='textarea')inp=`<textarea class="f" id="${id}" name="${f.k}">${esc(v)}</textarea>`;
@@ -865,7 +866,7 @@ function openForm(e,r,pre,focus){if(roGuard())return;const m=ENT[e];const vals=r
  document.querySelectorAll('#frm .lsBtn').forEach(bt=>bt.onclick=ev=>{ev.preventDefault();editList(e,bt.dataset.ls,bt.dataset.fk)});
  if(focus&&focus.length){const keys=focus.filter(k=>document.getElementById('fld_'+k));if(keys.length){$('#frm h3').insertAdjacentHTML('afterend',`<p class="miss-note">⚠ Complétez le(s) champ(s) en rouge : ${keys.map(k=>esc(FMAP[e][k]?.l||k)).join(', ')}.</p>`);for(const k of keys)document.getElementById('fld_'+k).closest('label').classList.add('miss');setTimeout(()=>{const el=document.getElementById('fld_'+keys[0]);el.scrollIntoView({block:'center'});el.focus()},60)}}
  $('#frm').onsubmit=async ev=>{ev.preventDefault();const rec=r?stripCalc(r):{};const changed=[];
-  const addL=[];for(const f of fl){const el=document.getElementById('fld_'+f.k);let v=el.value.trim();if(f.t==='combo'&&v==='__autre__'){v=document.getElementById('fld_'+f.k+'_o').value.trim();const ck=document.getElementById('fld_'+f.k+'_add');if(v&&ck&&ck.checked)addL.push([f.list,v])}if(f.t==='num'&&v!=='')v=parseFloat(v);const old=rec[f.k]??'';if(v===''){if(old!=='')changed.push(f.l);delete rec[f.k]}else{if(String(old)!==String(v))changed.push(f.l);rec[f.k]=v}}
+  const addL=[];for(const f of fl){const el=document.getElementById('fld_'+f.k);let v=el.value.trim();if(f.t==='combo'&&v==='__autre__'){v=document.getElementById('fld_'+f.k+'_o').value.trim();const ck=document.getElementById('fld_'+f.k+'_add');if(v&&ck&&ck.checked&&isAdminUser())addL.push([f.list,v])}if(f.t==='num'&&v!=='')v=parseFloat(v);const old=rec[f.k]??'';if(v===''){if(old!=='')changed.push(f.l);delete rec[f.k]}else{if(String(old)!==String(v))changed.push(f.l);rec[f.k]=v}}
   let trn='';for(const f of fl)if(f.tr&&rec[f.k]&&changed.includes(FMAP[e][f.tr].l)&&!changed.includes(f.l)){delete rec[f.k];trn='. Traduction anglaise à refaire'}
   if(e==='CHECKLIST_DOCS'&&rec.D&&!rec.H){const c=S.catalogue.find(x=>x.code===rec.D);if(c)rec.H=c.requis}
   if(!Object.keys(rec).some(k=>k!=='A')){toast('Formulaire vide');return}
@@ -878,9 +879,9 @@ function closeForm(){$('#modalRoot').innerHTML='';FORM=null}
 function confirmDel(e,r){if(roGuard())return;let refs=0;for(const e2 in ENT)for(const f of FIELDS(e2))if(f.t==='ref'&&f.ref===e)refs+=(S.data[e2]||[]).filter(x=>x[f.k]===r.A).length;
  const gov=['ECHANGES_AUTORITE','PAIEMENTS','DECISIONS_AMM'].includes(e);
  $('#modalRoot').innerHTML=`<div class="modal" id="mdl"><div class="box" style="max-width:520px"><h3>Supprimer ${esc(r.A)} ?</h3>
- <p>${refs?`<b>${refs} enregistrement(s)</b> y font référence et deviendront orphelins. `:''}${gov?'Bonne pratique : ne pas supprimer un échange, un paiement ou une décision – ajoutez plutôt une nouvelle ligne (ex. remboursement). ':''}Cette suppression est définitive (elle reste tracée dans le journal).</p>
- <div class="bar" style="justify-content:flex-end;margin:0"><button class="btn" id="cx">Annuler</button><button class="btn d" id="ok">Supprimer définitivement</button></div></div></div>`;
- $('#cx').onclick=closeForm;$('#ok').onclick=async()=>{closeForm();S.data[e]=S.data[e].filter(x=>x.A!==r.A);await delRec(e,r.A);await logJ(e,r.A,'Suppression',ENT[e].name(r)?String(ENT[e].name(r)).slice(0,80):'');toast('Supprimé');go('e:'+e)}}
+ <p>${refs?`<b>${refs} enregistrement(s)</b> y font référence et deviendront orphelins. `:''}${gov?'Bonne pratique : ne pas supprimer un échange, un paiement ou une décision – ajoutez plutôt une nouvelle ligne (ex. remboursement). ':''}${corbOn()?'La fiche sera placée dans la corbeille : vous pourrez la restaurer. La suppression est notée dans le journal.':'Cette suppression est définitive (elle reste tracée dans le journal).'}</p>
+ <div class="bar" style="justify-content:flex-end;margin:0"><button class="btn" id="cx">Annuler</button><button class="btn d" id="ok">${corbOn()?'Mettre à la corbeille':'Supprimer définitivement'}</button></div></div></div>`;
+ $('#cx').onclick=closeForm;$('#ok').onclick=async()=>{closeForm();S.data[e]=S.data[e].filter(x=>x.A!==r.A);const nm=String(ENT[e].name(r)||'').slice(0,160);await delRec(e,r.A,nm);await logJ(e,r.A,'Suppression',nm.slice(0,80));toast(corbOn()?'Placé dans la corbeille':'Supprimé');go('e:'+e)}}
 
 /* ---------- Paramètres ---------- */
 const PFIELDS=[['repLocal','Représentant local'],['pays','Pays de réglementation'],['autorite','Autorité réglementaire concernée'],['utilisateur','Nom de l’utilisateur (journal)'],['prefix','Préfixe des références internes'],['devRef','Devise de référence (consolidation)'],['dateOverride',"Date de référence forcée (vide = aujourd'hui)",'date'],['T1','Horizon de surveillance des alertes (jours)','n'],['jaune','Seuil JAUNE : jours restants ≤','n'],['orange','Seuil ORANGE : jours restants ≤','n'],['dComplet',"Délai interne cible de complétude d'un dossier (j)",'n'],['dTransm','Délai interne de transmission après validation (j)','n'],['dInact',"Délai d'inactivité d'un dossier actif (j)",'n'],['dQuery','Délai de réponse par défaut aux questions (j)','n'],['dRenouv','Avance de préparation des renouvellements (j)','n'],['dVar','Délai indicatif de décision sur une variation (j)','n']];
@@ -933,7 +934,7 @@ function readXlsx(buf){const wb=XLSX.read(buf,{type:'array',cellDates:true});con
  * « @x » désigne une fiche du même fichier, « ?BASE:nom » une fiche déjà présente. Une fiche déjà enregistrée n'est pas recréée. */
 function planAjout(o){const REG=LSKEY.includes('dkt')?'DKT':'UNI PHARMA';if(o.registre!==REG)throw new Error('ce fichier est destiné au registre '+o.registre);
  const N=v=>nrm2(v),ref={},add=[],deja=[],maj=[],nid={};
- const idNew=e=>{if(!nid[e])nid[e]=parseInt(nextId(e).replace(ENT[e].p,''));return ENT[e].p+String(nid[e]++).padStart(ENT[e].n,'0')};
+ const idNew=e=>{if(!nid[e])nid[e]=parseInt(nextId0(e).replace(ENT[e].p,''));return ENT[e].p+String(nid[e]++).padStart(ENT[e].n,'0')};
  const val=v=>{if(typeof v!=='string')return v;if(v[0]==='@'){if(!ref[v.slice(1)])throw new Error('référence inconnue '+v);return ref[v.slice(1)]}if(v[0]==='?'){const i=v.indexOf(':'),e=v.slice(1,i),x=(S.data[e]||[]).find(r=>N(r.B)===N(v.slice(i+1)));if(!x)throw new Error('fiche introuvable dans le registre : '+v.slice(i+1));return x.A}return v};
  for(const x of o.fiches){const e=x.base;if(!ENT[e])throw new Error('base inconnue '+e);const r={};for(const k in x.valeurs)r[k]=val(x.valeurs[k]);
   const old=x.cle&&(S.data[e]||[]).find(d=>x.cle.every(k=>N(d[k])===N(r[k])));if(old){if(x.ref)ref[x.ref]=old.A;deja.push([e,old]);continue}
@@ -1075,7 +1076,7 @@ phReady.then(()=>{if(PHOTOS.size&&!$('#mdl')&&(view.name==='produits'||view.name
 /* ---------- Accueil d'un appareil encore vide ---------- */
 function vEmpty(){setTitle('Tableau de bord');const db0=mode==='db';
  $('#main').innerHTML=`<section class="full" style="margin-top:-14px"><div class="vide"><h1>Importez votre classeur pour afficher le tableau de bord</h1><p>${db0?'La base partagée ne contient encore aucun dossier.':'L’application est installée, mais cet appareil ne contient encore aucun dossier.'}</p>
- ${isRO()?'<p style="margin-top:18px">Accès en consultation : les données arriveront dès que l’administrateur les aura envoyées.</p>':`<label class="cta" for="fi">Choisir le classeur Excel</label><input type="file" id="fi" accept=".json,.xlsx,.xlsm" class="vh"><p id="imsg" role="status">Fichier .xlsx, ou sauvegarde .json de cette application.</p>`}</div></section>
+ ${!isAdminUser()?'<p style="margin-top:18px">Les données arriveront dès que l’administrateur les aura envoyées.</p>':`<label class="cta" for="fi">Choisir le classeur Excel</label><input type="file" id="fi" accept=".json,.xlsx,.xlsm" class="vh"><p id="imsg" role="status">Fichier .xlsx, ou sauvegarde .json de cette application.</p>`}</div></section>
  ${STANDALONE&&!syncOn()?'<h2 class="sec">Rejoindre un registre déjà partagé</h2><div class="bar"><button class="btn" id="wScan">Scanner le QR code</button><button class="btn" id="wKey">Saisir un code personnel</button></div>':''}<div style="margin-top:18px">${installCard()}</div>`;
  if($('#fi'))$('#fi').onchange=onImport;if($('#wScan'))$('#wScan').onclick=scanQR;if($('#wKey'))$('#wKey').onclick=()=>pinScreen('key');if($('#instCard'))$('#instCard').onclick=doInstall}
 /* ---------- Tableau de bord ---------- */
@@ -1208,7 +1209,7 @@ function vCal(){setTitle('Calendrier');const E={};const add=(iso,k,t,s,at)=>{con
  $('#main').innerHTML='<div class="bar"><button type="button" class="btn" id="cap">Exporter en PDF</button></div>'+(Object.entries(M).sort((a,b)=>a[0]==='late'?-1:b[0]==='late'?1:a[0].localeCompare(b[0])).map(([k,L])=>`<section class="mo"><b>${k==='late'?'Dépassées':mn(k)[0].toUpperCase()+mn(k).slice(1)}<small>${k==='late'?pl(L.length,'échéance'):k.slice(0,4)}</small></b><div>${L.map(v=>`<button class="ev ${v.d<TD?'r':''}" ${v.at}><strong>${fromDn(v.d).slice(8)}</strong><span><b>${esc(v.t)}</b><small>${v.n>1?v.n+' questions, ':''}${esc(v.s)}${v.s?', ':''}${k==='late'?fmtD(fromDn(v.d))+', ':''}${jj(v.d-TD)}</small></span></button>`).join('')}</div></section>`).join('')||'<p class="empty">Aucune échéance enregistrée.</p>');$('#cap').onclick=pdfCal;bindX()}
 
 /* ---------- Registres ---------- */
-function vRegs(){setTitle('Registres');const G=[['Suivi des dossiers',['REGISTRE_AMM',...CHILD_ORDER].map(e=>['e:'+e,ENT[e].l,Dt(e).length])],['Référentiels',NAV[2][1].map(([k,l])=>[k,l,Dt(k.slice(2)).length])],['Analyses',[['stats','Statistiques',''],['notifs','Centre de notifications',ntNew().length],['alertes','Alertes et échéances',ALERTS.length],['controles','Contrôles qualité',''],['rapports','Rapports',''],['portefeuille','Portefeuille par laboratoire','']]],['Administration',NAV[3][1].map(([k,l])=>[k,l,k==='e:JOURNAL'?Dt('JOURNAL').length:''])]];
+function vRegs(){setTitle('Registres');const G=[['Suivi des dossiers',['REGISTRE_AMM',...CHILD_ORDER].map(e=>['e:'+e,ENT[e].l,Dt(e).length])],['Référentiels',NAV[2][1].map(([k,l])=>[k,l,Dt(k.slice(2)).length])],['Analyses',[['stats','Statistiques',''],['notifs','Centre de notifications',ntNew().length],['alertes','Alertes et échéances',ALERTS.length],['controles','Contrôles qualité',''],['rapports','Rapports',''],['portefeuille','Portefeuille par laboratoire','']]],['Administration',[['corbeille','Corbeille',''],...NAV[3][1].map(([k,l])=>[k,l,k==='e:JOURNAL'?Dt('JOURNAL').length:''])]]];
  $('#main').innerHTML=`<label for="gs" class="mute">Rechercher dans tout le registre</label><input class="f" id="gs" type="search" placeholder="Produit, référence de courrier, document" style="margin-top:6px"><div id="gr"></div>
  ${G.map(([g,I])=>{I=I.filter(([k])=>allowedView(k.startsWith('e:')?'entity':k,k.startsWith('e:')?k.slice(2):null));return I.length?`<h2 class="sec">${g}</h2><div class="rg">${I.map(([k,l,n])=>`<button data-nav="${k}"><span>${esc(l)}</span><b>${n}</b></button>`).join('')}</div>`:''}).join('')}<div style="margin-top:34px">${whoCard()}</div>`;
  $('#gs').oninput=x=>{const q=x.target.value.trim().toLowerCase();if(q.length<2){$('#gr').innerHTML='';return}const R=[];for(const e in ENT){if(!allowedView('detail',e)||e==='PAYS')continue;for(const r of Dt(e))if((JSON.stringify(stripCalc(r))+JSON.stringify({...C(r),fix:0})).toLowerCase().includes(q))R.push([e,r])}
@@ -1238,22 +1239,22 @@ try{Object.assign(SY,JSON.parse(localStorage.getItem(SYNCKEY)||'{}'))}catch(e){}
 function saveSync(){try{localStorage.setItem(SYNCKEY,JSON.stringify(SY))}catch(e){}}
 const syncOn=()=>STANDALONE&&mode==='local'&&!!SY.url&&!!SY.key;
 const isRO=()=>syncOn()&&SY.role==='lecteur';
-function applyRole(){document.body.classList.toggle('ro',isRO());const t=$('#ttl');if(t&&isRO()&&!t.querySelector('.robadge'))t.insertAdjacentHTML('beforeend','<span class="robadge">Consultation</span>')}
-function roGuard(){if(isRO()){toast('Accès en consultation : seul l’administrateur peut modifier');return true}return false}
+function applyRole(){document.body.classList.toggle('ro',isRO());document.body.classList.toggle('gest',isGest());const t=$('#ttl');if(t&&isRO()&&!t.querySelector('.robadge'))t.insertAdjacentHTML('beforeend','<span class="robadge">Consultation</span>')}
+function roGuard(){if(isRO()){toast('Accès en consultation : modification impossible');return true}return false}
 const keysOf=e=>['A',...FIELDS(e).map(f=>f.k),...(e==='PRODUITS'?PHK:[])],labelsOf=e=>[label(e,'A'),...FIELDS(e).map(f=>f.l),...(e==='PRODUITS'?['Photo 1','Photo 2','Photo 3']:[])];
 async function api(body){const k0=SY.key;body=await phBody(body);if(SY.key!==k0)throw new Error('session changée');const r=await fetch(SY.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:k0}),redirect:'follow'});
  const txt=await r.text();let j;try{j=JSON.parse(txt)}catch(e){const t=(txt.match(/<title>([^<]*)<\/title>/i)||[])[1]||'';const low=txt.toLowerCase();
   let why='réponse inattendue';if(/accounts\.google|connexion|sign in|se connecter/.test(low))why='Google demande une connexion : réglez « Qui a accès » sur « Tout le monde » puis redéployez';
   else if(/introuvable|not found|dopost|doget/.test(low))why='le script déployé ne contient pas le code AMM : collez-le, enregistrez, puis Gérer les déploiements → Nouvelle version';
   else if(/autoris|authoriz|permission/.test(low))why='le script n’est pas autorisé : exécutez la fonction « autoriser » dans Apps Script';
-  throw new Error(why+(t?' (page reçue : « '+t.trim().slice(0,80)+' »)':''))}if(SY.key!==k0)throw new Error('session changée');if(j.role==='admin'&&SY.key&&SY.adminKey!==SY.key){SY.adminKey=SY.key;saveSync()}if(j.role&&j.role!==SY.role){SY.role=j.role;saveSync();applyRole()}if(typeof j.utilisateur==='string'&&j.utilisateur!==SY.who){SY.who=j.utilisateur;saveSync()}if(!j.ok)throw new Error(j.erreur||'erreur du script');if(j.version)SY.ver=j.version;if(typeof j.laboratoire==='string'){SY.labN=j.laboratoireNom||'';setLab(j.laboratoire)}return j}
+  throw new Error(why+(t?' (page reçue : « '+t.trim().slice(0,80)+' »)':''))}if(SY.key!==k0)throw new Error('session changée');if(j.role==='admin'&&SY.key&&SY.adminKey!==SY.key){SY.adminKey=SY.key;saveSync()}if(j.role&&j.role!==SY.role){SY.role=j.role;saveSync();applyRole()}if(typeof j.utilisateur==='string'&&j.utilisateur!==SY.who){SY.who=j.utilisateur;saveSync()}if(!j.ok)throw new Error(j.erreur||'erreur du script');if(j.version){SY.ver=j.version;if(!!j.roles!==!!SY.roles){SY.roles=j.roles?1:0;saveSync()}}if(typeof j.laboratoire==='string'){SY.labN=j.laboratoireNom||'';setLab(j.laboratoire)}return j}
 function syncStatus(){const el=$('#syncInfo');if(!el||!STANDALONE)return;const n=SY.queue.length;
  el.textContent=`Situation au ${fmtD(fromDn(TD))} · `+(!syncOn()?'non synchronisé':SY.err?'⚠ synchro en échec':n?`${n} envoi(s) en attente`:'synchronisé ✓'+(SY.last?' '+SY.last.slice(11):''));const h=$('#tdSy');if(h)h.textContent=el.textContent}
 function queueOp(op){if(!syncOn())return;if(op.action==='cfg')SY.queue=SY.queue.filter(x=>x.action!=='cfg');SY.queue.push(op);saveSync();syncStatus();flush()}
 let flushing=false;
 async function flush(){if(flushing||!syncOn()||!SY.queue.length)return true;flushing=true;
- try{while(SY.queue.length){const j=await api(SY.queue[0]);if(j.avant&&j.avant===SY.maj&&j.maj)SY.maj=j.maj;SY.queue.shift();saveSync()}setTimeout(()=>ntTick(true),1200);SY.err='';SY.last=nowStamp();saveSync();return true}
- catch(e){SY.err=String(e.message||e);saveSync();return false}finally{flushing=false;syncStatus()}}
+ try{while(SY.queue.length){const j=await api(SY.queue[0]);if(j.avant&&j.avant===SY.maj&&j.maj)SY.maj=j.maj;apresEnvoi(SY.queue[0],j);SY.queue.shift();saveSync()}setTimeout(()=>ntTick(true),1200);SY.err='';SY.last=nowStamp();saveSync();return true}
+ catch(e){if(envoiRefuse())return true;SY.err=String(e.message||e);saveSync();return false}finally{flushing=false;syncStatus()}}
 function packAll(){return{action:'pushAll',cfg:{...cfgObj(),params:{...S.params,utilisateur:''}},bases:Object.keys(ENT).map(e=>({ent:e,keys:keysOf(e),labels:labelsOf(e),rows:(S.data[e]||[]).map(stripCalc)}))}}
 async function pushAll(){if(!syncOn())throw new Error('synchronisation non configurée');await flush();SY.queue=SY.queue.filter(x=>x.action!=='pushAll');{const j=await api(packAll());if(j.maj)SY.maj=j.maj}setTimeout(()=>ntTick(true),1200);SY.err='';SY.last=nowStamp();saveSync();syncStatus()}
 async function pullSync(silent){if(!syncOn())return;const ok=await flush();if(!ok){if(!silent)toast('Envoi en attente impossible : '+SY.err);return}
@@ -1279,7 +1280,7 @@ function syncCard(){if(!STANDALONE)return '';return `<div class="card"><h3>Synch
  <p class="mute" id="syMsg" style="font-size:13.5px">${syncOn()?`Dernière synchronisation : ${esc(SY.last||'—')} · ${SY.queue.length} envoi(s) en attente${SY.err?' · <b style="color:var(--red)">'+esc(SY.err)+'</b>':''}`:'Non configurée.'}</p></div>`}
 function bindSync(){if(!$('#syF'))return;const msg=$('#syMsg');
  $('#syF').onsubmit=async ev=>{ev.preventDefault();SY.url=$('#syU').value.trim();SY.key=$('#syK').value.trim();SY.err='';saveSync();msg.textContent='Test de connexion…';
-  try{const j=await api({action:'ping'});SY.role=j.role||'admin';SY.readKey=j.cleLecture||'';saveSync();applyRole();msg.textContent=`Connecté à « ${j.nom} » (${SY.role==='lecteur'?'consultation':'administrateur'}). Récupération…`;await pullSync(false);render()}catch(e){SY.err=e.message;saveSync();msg.textContent='Échec : '+e.message;syncStatus()}};
+  try{const j=await api({action:'ping'});SY.role=j.role||'admin';SY.readKey=j.cleLecture||'';saveSync();applyRole();msg.textContent=`Connecté à « ${j.nom} » (${SY.role==='lecteur'?'consultation':isGest()?'gestionnaire':'administrateur'}). Récupération…`;await pullSync(false);render()}catch(e){SY.err=e.message;saveSync();msg.textContent='Échec : '+e.message;syncStatus()}};
  if($('#syPull'))$('#syPull').onclick=()=>askConfirm('Remplacer les données de ce téléphone par celles du Google Sheets ?',async()=>{await pullSync(false);vData()});
  if($('#syPush'))$('#syPush').onclick=()=>askConfirm('Remplacer le contenu du Google Sheets par les données de ce téléphone ?',async()=>{msg.textContent='Envoi…';try{await pushAll();toast('Google Sheets mis à jour');vData()}catch(e){msg.textContent='Échec : '+e.message}});
  $('#syQR').onclick=showQR;$('#syScan').onclick=scanQR;
@@ -1453,6 +1454,36 @@ function pdfSynProduit(P,p,seul){const r=dosOf(p.A)[0],a=qOf(p.A),o=a.filter(isO
 const pdfSynthProduit=p=>pdfFaire({titre:[p.B,p.E].filter(Boolean).join(', '),nom:'Synthèse '+p.B+' '+(p.E||''),sous:LANGUE.tr('Synthèse du produit')},P=>pdfSynProduit(P,p,1));
 function pdfSyntheses(L){if(!L.length)return toast('Aucun produit à exporter');return pdfFaire({titre:'Synthèses des produits',sous:[pdfLabo(),LANGUE.tr(pl(L.length,'produit'))].filter(Boolean).join(' · ')},async P=>{P.table(['Produit','Dosage','Laboratoire','Statut'],L.map(p=>[p.B,p.E||'',labName(p)||'',dosOf(p.A)[0]?.AE||C(p).W||'']),{l:[0,38,44,46]});for(const p of L){P.page();pdfSynProduit(P,p);await new Promise(r=>setTimeout(r))}})}
 
+/* ---------- Gestionnaire et corbeille ----------
+   Trois niveaux : administrateur (tout), gestionnaire (crée, modifie, met à la corbeille, restaure), consultation.
+   Le script Google applique ces droits lui-même : cet affichage ne fait que les suivre. */
+const isGest=()=>syncOn()&&SY.role==='gestion',corbOn=()=>syncOn()&&!!SY.roles;
+const admGuard=()=>{if(isAdminUser())return false;toast('Réservé à l’administrateur');return true};
+const NEUFS=new Set();
+/* deux créations faites au même moment sur deux appareils : le serveur attribue la référence suivante, on l'applique ici */
+function renumero(e,a,b){const F=(e2,r)=>{if(!r)return;if(e2===e&&r.A===a)r.A=b;if(e2==='JOURNAL'&&r.D===e&&r.E===a)r.E=b;else if(e2!=='JOURNAL')for(const f of FIELDS(e2))if(f.t==='ref'&&f.ref===e&&r[f.k]===a)r[f.k]=b};
+ const suite=SY.queue.slice(1).filter(o=>o.rec),ids=new Set(suite.map(o=>o.ent+'|'+o.rec.A));
+ for(const r of S.data[e]||[])if(r.A===a)r.A=b;for(const e2 in S.data)if(e2!==e)for(const r of S.data[e2]||[])if(ids.has(e2+'|'+r.A))F(e2,r);
+ for(const o of suite)F(o.ent,o.rec);if(view.id===a&&(view.ent===e||(e==='PRODUITS'&&view.name==='produit')))view.id=b;saveSync();saveLocal();if(e!=='JOURNAL'){toast('Référence déjà prise sur un autre appareil : '+a+' devient '+b);if(!$('#frm'))refresh()}}
+function apresEnvoi(op,j){if(op.action!=='upsert')return;if(j.id&&j.id!==op.rec.A)renumero(op.ent,op.rec.A,j.id);if(j.absent){SY.maj='';toast('Modification non enregistrée : la fiche '+op.rec.A+' a été supprimée entre-temps. Elle se trouve dans la corbeille.');setTimeout(()=>pullSync(true),300)}}
+/* accès repassé en consultation : les envois en attente seront toujours refusés */
+function envoiRefuse(){if(SY.role!=='lecteur'||!SY.queue.length)return false;const n=SY.queue.length;SY.queue=[];SY.maj='';SY.err='';saveSync();toast(n+' modification(s) refusée(s) : votre accès est en consultation');setTimeout(()=>pullSync(true),300);return true}
+const quand=t=>{const d=new Date(t);return isNaN(d)?'':fmtD(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)+' à '+hhmm(d)};
+async function vCorbeille(){setTitle('Corbeille');const m=$('#main');
+ if(!corbOn()){m.innerHTML=`<p class="empty">${syncOn()?'La corbeille sera disponible après la mise à jour du script Google.':'La corbeille fonctionne avec le registre partagé. Connectez d’abord cet appareil.'}</p>`;return}
+ m.innerHTML='<p class="mute">Chargement…</p>';let L;try{await flush();L=(await api({action:'corbeille'})).liste}catch(e){if(view.name==='corbeille')m.innerHTML=`<p class="empty">Corbeille inaccessible : ${esc(e.message||e)}</p>`;return}if(view.name!=='corbeille')return;
+ const adm=isAdminUser();m.innerHTML=`<p class="mute">Une fiche supprimée reste ici jusqu’à ce que l’administrateur l’efface. Restaurée, elle reprend sa place et sa référence.</p>
+ ${adm&&L.length?'<div class="bar"><button type="button" class="btn d" id="cbV">Vider la corbeille</button></div>':''}
+ ${L.length?`<div class="cbl">${L.map(c=>`<article class="q"><header><span><b>${esc(ENT[c.ent]?.s||c.ent)} ${esc(c.id)}</b></span><span>${esc(quand(c.le))}</span></header>${c.nom?`<p data-notr>${esc(c.nom)}</p>`:''}<p class="mute"><span>Supprimée par</span> <span data-notr>${esc(c.par||'–')}</span></p><div class="ac"><button type="button" class="btn p" data-cr="${esc(c.no)}">Restaurer</button>${adm?`<button type="button" class="btn d" data-cv="${esc(c.no)}">Supprimer définitivement</button>`:''}</div></article>`).join('')}</div>`:'<p class="empty">La corbeille est vide.</p>'}`;
+ const nom=no=>{const c=L.find(x=>x.no===no);return(ENT[c.ent]?.s||c.ent)+' '+c.id};
+ m.querySelectorAll('[data-cr]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const j=await api({action:'restaurer',no:b.dataset.cr});await logJ(j.ent,j.id,'Restauration',String(j.nom||'').slice(0,80));SY.maj='';await pullSync(true);toast('Fiche restaurée : '+j.id);vCorbeille()}catch(e){b.disabled=false;toast('Restauration impossible : '+(e.message||e))}});
+ const vide=async(no,t)=>{try{await api({action:'corbeille_vider',no});await logJ('CORBEILLE',no==='*'?'—':t,'Suppression','Effacement définitif');toast('Effacement définitif terminé');vCorbeille()}catch(e){toast('Échec : '+(e.message||e))}};
+ m.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>askConfirm('Effacer définitivement cette fiche ('+nom(b.dataset.cv)+') ? Elle ne pourra plus être restaurée.',()=>vide(b.dataset.cv,nom(b.dataset.cv))));
+ if($('#cbV'))$('#cbV').onclick=()=>askConfirm(`Effacer définitivement ${pl(L.length,'fiche')} ? Cette action est irréversible.`,()=>vide('*'))}
+
+/* les saisies faites hors connexion repartent seules dès le retour du réseau, y compris juste après la première connexion */
+if(STANDALONE){addEventListener('online',()=>{if(syncOn())flush()});setInterval(()=>{if(syncOn()&&SY.queue.length&&!document.hidden&&navigator.onLine!==false)flush()},2e4)}
+
 /* ---------- Installation de l'application (icône) ---------- */
 let instPrompt=null;
 const isInstalled=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
@@ -1493,7 +1524,7 @@ function applyConnect(txt){const m=String(txt||'').match(/#connect=([A-Za-z0-9_-
 function loadScript(src){return new Promise((ok,ko)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=ko;document.head.append(sc)})}
 async function showQR(){if(!syncOn()){toast('Configurez d’abord la synchronisation Google Sheets');return}
  try{await loadScript('qrcode.js')}catch(e){toast('Générateur de QR code indisponible');return}
- if(isRO()){toast('Seul l’administrateur peut générer un QR code');return}
+ if(!isAdminUser()){toast('Seul l’administrateur peut générer un QR code');return}
  try{const j=await api({action:'ping'});if(j.cleLecture){SY.readKey=j.cleLecture;saveSync()}}catch(e){}
  const hasRead=!!SY.readKey;
  const draw=m=>qrLogo(connectLink(m));
@@ -1525,10 +1556,10 @@ if(BOOT_CONNECT){try{history.replaceState(null,'',location.pathname)}catch(e){}}
 const WHO={name:'',role:'',since:Date.now(),claude:false};
 function localName(){return (S.params&&S.params.utilisateur)||''}
 function whoName(){return WHO.claude?(WHO.name||'Vous'):(SY.who||localName()||'Utilisateur non nommé')}
-function whoRole(){if(WHO.claude)return WHO.role||'Utilisateur';if(!syncOn())return 'Utilisateur de cet appareil (non synchronisé)';return SY.role==='lecteur'?(SY.lab?'Laboratoire '+(SY.labN||'')+' – consultation':SY.who?'Responsable – consultation':'Consultation'):'Administrateur'}
+function whoRole(){if(WHO.claude)return WHO.role||'Utilisateur';if(!syncOn())return 'Utilisateur de cet appareil (non synchronisé)';return SY.role==='lecteur'?(SY.lab?'Laboratoire '+(SY.labN||'')+' – consultation':SY.who?'Responsable – consultation':'Consultation'):isGest()?'Gestionnaire de dossiers':'Administrateur'}
 const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'?';
 function hhmm(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
-function whoCard(){const n=whoName(),r=whoRole();const rc=/Consultation/.test(r)?'o':/Administrateur|Propriétaire|Éditeur/.test(r)?'g':'';
+function whoCard(){const n=whoName(),r=whoRole();const rc=/Consultation/.test(r)?'o':/Administrateur|Propriétaire|Éditeur|Gestionnaire/.test(r)?'g':'';
  const dev=/android|iphone|ipad|mobile/i.test(navigator.userAgent)?'Téléphone / tablette':'Ordinateur';
  return `<div class="card who" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="av" aria-hidden="true">${esc(initials(n))}</div><div style="flex:1 1 220px"><div class="mute" style="font-size:13px">Connecté</div><div style="font-size:19px;font-weight:600;line-height:1.25">${esc(n)}</div><div style="margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="bd ${rc}">${esc(r)}</span><span class="mute" style="font-size:13px">Session ouverte à ${hhmm(WHO.since)} · ${dev}${STANDALONE&&syncOn()&&SY.last?' · Dernière synchro '+esc(SY.last.slice(11)):''}</span></div></div>${!WHO.claude&&!SY.who?`<button class="btn s" id="whoEdit">${localName()?'Modifier le nom':'Indiquer mon nom'}</button>`:''}${STANDALONE?'<button class="btn s" id="whoOut">Se déconnecter</button>':''}</div>`}
 function bindWho(){if($('#whoEdit'))$('#whoEdit').onclick=askName;if($('#whoOut'))$('#whoOut').onclick=logout}
@@ -1595,24 +1626,25 @@ function vAbo(){setTitle('Abonnement et paiement');const v=vtLoad(),on=v.actif;
  if($('#vtPay'))$('#vtPay').onclick=()=>askConfirm(`Confirmez-vous avoir reçu ${vtTot(v)}, référence ${vtRef(v)} ?`,async()=>{if(roGuard())return;await vtSave({...v,fin:vtNext(v),recus:[...v.recus,{d:fromDn(TD),ref:vtRef(v),m:vtTot(v)}]});await logJ('PARAMETRES','Abonnement','Modification','Paiement reçu '+vtRef(v));toast('Abonnement prolongé');vAbo()})}
 
 function vAcces(){setTitle('Accès des utilisateurs');
- const intro=`<p>Créez un <b>code d’accès personnel</b> pour chaque utilisateur. Il <b>consulte</b> sans rien pouvoir modifier.</p><ul style="margin:0 0 14px;padding-left:20px"><li><b>Équipe ${esc(S.params.repLocal||'')}</b> : voit tous les laboratoires.</li><li><b>Un laboratoire</b> : reçoit uniquement ses propres produits et dossiers. Le filtre est appliqué par le script Google : les données des autres laboratoires ne lui sont jamais envoyées.</li></ul>`;
+ const intro=`<p>Créez un <b>code d’accès personnel</b> pour chaque utilisateur, selon ce qu’il doit faire.</p><ul style="margin:0 0 14px;padding-left:20px"><li><b>Équipe ${esc(S.params.repLocal||'')}</b> : consulte tous les laboratoires.</li><li><b>Gestionnaire de dossiers</b> : voit tous les laboratoires, crée et modifie les fiches, les met à la corbeille et les restaure. Il n’accède ni aux paramètres, ni aux accès, ni aux imports.</li><li><b>Un laboratoire</b> : consulte uniquement ses propres produits et dossiers. Le filtre est appliqué par le script Google : les données des autres laboratoires ne lui sont jamais envoyées.</li></ul>`;
  if(!STANDALONE){$('#main').innerHTML=`<div class="card"><h3>Accès des utilisateurs</h3>${intro}<p class="mute">Dans cette version, l’accès se gère avec le bouton Partager de la page. Les codes personnels n’existent que dans la version installable, reliée au Google Sheets.</p></div>`;return}
  if(!syncOn()){$('#main').innerHTML=`<div class="card"><h3>Accès des utilisateurs</h3>${intro}<p class="miss-note">Connectez d’abord cet appareil au Google Sheets avec la clé administrateur (Import / export → Synchronisation).</p><a class="btn p" href="#donnees" data-k="donnees" style="text-decoration:none">Configurer la synchronisation</a></div>`;return}
  if(isRO()){$('#main').innerHTML=`<div class="card"><h3>Accès des utilisateurs</h3><p>Réservé à l’administrateur. Cet appareil est en consultation.</p></div>`;return}
  if(ACC_USERS===null){$('#main').innerHTML=`<div class="card"><h3>Accès des utilisateurs</h3><p class="mute">Chargement de la liste…</p></div>`;loadUsers();return}
  const U=ACC_USERS;
  $('#main').innerHTML=`<div class="card"><h3>Accès des utilisateurs</h3>${intro}
- <div class="bar"><button class="btn p" id="accAdd">+ Utilisateur</button><button class="btn" id="accRef">Actualiser</button></div>
+ ${corbOn()?"":`<p class="miss-note">Pour créer un gestionnaire et utiliser la corbeille, installez d’abord la dernière version du script Google.</p>`}<div class="bar"><button class="btn p" id="accAdd">+ Utilisateur</button><button class="btn" id="accRef">Actualiser</button></div>
  ${ACC_ERR?`<p class="miss-note">Impossible de charger la liste : ${esc(ACC_ERR)}${/inconnue/i.test(ACC_ERR)?' – installez la dernière version du script (onglet ACCES) puis redéployez une nouvelle version.':''}</p>`:''}
- ${U.length?`<div class="scroll"><table class="t stack"><thead><tr><th>ID</th><th>Nom</th><th>Fonction</th><th>Voit</th><th>Statut</th><th>Créé le</th><th>Dernier accès</th><th></th></tr></thead><tbody>${U.map(u=>`<tr style="cursor:default"><td class="id">${esc(u.id)}</td><td>${esc(u.nom)}</td><td>${esc(u.fonction||'')}</td><td>${u.lab?'<b>'+esc(IDX.LABORATOIRES[u.lab]?.B||u.lab)+'</b>':'Tous les laboratoires'}</td><td><span class="bd ${u.actif==='Oui'?'g':'r'}">${u.actif==='Oui'?'Actif':'Révoqué'}</span></td><td>${esc(fmtD((u.cree||'').slice(0,10)))}</td><td>${u.vu?esc(fmtD(u.vu.slice(0,10))+' '+u.vu.slice(11,16)):'<span class="mute">jamais</span>'}</td><td style="white-space:nowrap"><button class="btn s" data-rst="${esc(u.id)}">Nouveau code</button> ${u.actif==='Oui'?`<button class="btn s d" data-rev="${esc(u.id)}">Révoquer</button>`:`<button class="btn s" data-rea="${esc(u.id)}">Réactiver</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Aucun responsable pour l’instant.</p>'}
+ ${U.length?`<div class="scroll"><table class="t stack"><thead><tr><th>ID</th><th>Nom</th><th>Fonction</th><th>Voit</th><th>Rôle</th><th>Statut</th><th>Créé le</th><th>Dernier accès</th><th></th></tr></thead><tbody>${U.map(u=>`<tr style="cursor:default"><td class="id">${esc(u.id)}</td><td>${esc(u.nom)}</td><td>${esc(u.fonction||'')}</td><td>${u.lab?'<b>'+esc(IDX.LABORATOIRES[u.lab]?.B||u.lab)+'</b>':'Tous les laboratoires'}</td><td>${u.role==='gestion'?'<b>Gestionnaire</b>':'Consultation'}</td><td><span class="bd ${u.actif==='Oui'?'g':'r'}">${u.actif==='Oui'?'Actif':'Révoqué'}</span></td><td>${esc(fmtD((u.cree||'').slice(0,10)))}</td><td>${u.vu?esc(fmtD(u.vu.slice(0,10))+' '+u.vu.slice(11,16)):'<span class="mute">jamais</span>'}</td><td style="white-space:nowrap"><button class="btn s" data-rst="${esc(u.id)}">Nouveau code</button> ${corbOn()&&!u.lab&&u.actif==="Oui"?`<button class="btn s" data-rol="${esc(u.id)}">${u.role==="gestion"?"Passer en consultation":"Rendre gestionnaire"}</button> `:""}${u.actif==='Oui'?`<button class="btn s d" data-rev="${esc(u.id)}">Révoquer</button>`:`<button class="btn s" data-rea="${esc(u.id)}">Réactiver</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Aucun responsable pour l’instant.</p>'}
  <p class="mute" style="font-size:13px">Les codes sont conservés sous forme chiffrée dans l’onglet ACCES du Google Sheets : ils ne peuvent plus être affichés après leur création. En cas d’oubli, attribuez un nouveau code.</p></div>`;
  $('#accAdd').onclick=()=>userForm();$('#accRef').onclick=()=>{ACC_USERS=null;vAcces()};
  document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{const u=U.find(x=>x.id===b.dataset.rev);askConfirm(`Révoquer l’accès de ${u.nom} ? Son code ne fonctionnera plus (l’appareil gardera les données déjà consultées hors connexion).`,async()=>{try{await api({action:'users_revoke',id:u.id});toast('Accès révoqué');ACC_USERS=null;vAcces()}catch(e){toast('Échec : '+e.message)}})});
  document.querySelectorAll('[data-rea]').forEach(b=>b.onclick=async()=>{try{await api({action:'users_reactivate',id:b.dataset.rea});toast('Accès réactivé');ACC_USERS=null;vAcces()}catch(e){toast('Échec : '+e.message)}});
+ document.querySelectorAll('[data-rol]').forEach(b=>b.onclick=()=>{const u=U.find(x=>x.id===b.dataset.rol),g=u.role!=='gestion';askConfirm(g?`Donner à ${u.nom} le droit de créer, modifier et mettre à la corbeille les fiches de tous les laboratoires ?`:`Retirer à ${u.nom} le droit de modifier ? Son code reste valable en consultation.`,async()=>{try{await api({action:'users_role',id:u.id,role:g?'gestion':''});await logJ('ACCES',u.id,'Modification',(g?'Gestionnaire : ':'Consultation : ')+u.nom);toast(g?'Rôle de gestionnaire attribué':'Accès repassé en consultation');ACC_USERS=null;vAcces()}catch(e){toast('Échec : '+e.message)}})});
  document.querySelectorAll('[data-rst]').forEach(b=>b.onclick=()=>{const u=U.find(x=>x.id===b.dataset.rst);userForm(u)})}
 function userForm(u){const code=genCode();
  $('#modalRoot').innerHTML=`<div class="modal" id="mdl"><form class="box" id="uF" style="max-width:520px"><h3>${u?'Nouveau code pour '+esc(u.nom):'Nouvel utilisateur'}</h3><div class="fg">
- ${u?'':`<label for="uN">Nom et prénom<input class="f" id="uN" required maxlength="60"></label><label for="uFo">Fonction<input class="f" id="uFo" maxlength="60" placeholder="ex. Responsable réglementaire"></label><label class="wide" for="uL">Ce que cette personne peut voir<select class="f" id="uL" required><option value="">Choisir…</option><option value="*">Équipe ${esc(S.params.repLocal||'')} : tous les laboratoires</option>${Dt('LABORATOIRES').map(l=>`<option value="${esc(l.A)}">${esc(l.B)} : ses produits uniquement</option>`).join('')}</select></label>`}
+ ${u?'':`<label for="uN">Nom et prénom<input class="f" id="uN" required maxlength="60"></label><label for="uFo">Fonction<input class="f" id="uFo" maxlength="60" placeholder="ex. Responsable réglementaire"></label><label class="wide" for="uL">Droits de cette personne<select class="f" id="uL" required><option value="">Choisir…</option><option value="*">Équipe ${esc(S.params.repLocal||'')} : tous les laboratoires, consultation</option>${corbOn()?'<option value="G">Gestionnaire de dossiers : tous les laboratoires, avec modification</option>':''}${Dt('LABORATOIRES').map(l=>`<option value="${esc(l.A)}">${esc(l.B)} : ses produits uniquement</option>`).join('')}</select></label>`}
  <label class="wide" for="uC">Code d’accès personnel (commence par UNI)<input class="f" id="uC" value="${code}" required maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>
  <p class="mute" style="font-size:13px">Un code est proposé automatiquement ; vous pouvez le modifier. Il ne sera plus affiché après validation : notez-le ou transmettez-le par le QR code qui suit.</p>
  <div class="bar" style="justify-content:flex-end;margin:12px 0 0"><button type="button" class="btn" id="cx">Annuler</button><button class="btn p">${u?'Attribuer ce code':'Créer l’accès'}</button></div><p id="uM" class="mute"></p></form></div>`;
@@ -1620,27 +1652,27 @@ function userForm(u){const code=genCode();
  $('#uF').onsubmit=async ev=>{ev.preventDefault();const c=$('#uC').value.trim();const m=$('#uM');
   if(!/^(UNI|COSMOS)/.test(c)||c.length<9||/\s/.test(c)){m.textContent='Le code doit commencer par UNI et comporter au moins 9 caractères, sans espace.';return}
   m.textContent='Enregistrement…';
-  try{let nom;if(u){await api({action:'users_reset',id:u.id,code:c});nom=u.nom}else{nom=$('#uN').value.trim();const fo=$('#uFo').value.trim(),lb=$('#uL').value;if(!lb){m.textContent='Choisissez ce que cette personne peut voir.';return}
-    if(lb!=='*'){const v=await api({action:'ping'});if(!(v.version>=3))throw new Error('le script Google doit d’abord être mis à jour (version 3) pour limiter un accès à un laboratoire')}
-    await api({action:'users_add',nom,fonction:fo,code:c,lab:lb==='*'?'':lb})}
-   ACC_USERS=null;showUserCode(nom,c)}catch(e){m.textContent='Échec : '+e.message}};
+  try{let nom;if(u){await api({action:'users_reset',id:u.id,code:c});nom=u.nom}else{nom=$('#uN').value.trim();const fo=$('#uFo').value.trim(),lb=$('#uL').value;if(!lb){m.textContent='Choisissez les droits de cette personne.';return}
+    if(lb!=='*'&&lb!=='G'){const v=await api({action:'ping'});if(!(v.version>=3))throw new Error('le script Google doit d’abord être mis à jour (version 3) pour limiter un accès à un laboratoire')}
+    await api({action:'users_add',nom,fonction:fo,code:c,lab:lb==='*'||lb==='G'?'':lb,role:lb==='G'?'gestion':''});if(lb==='G')u={role:'gestion'}}
+   ACC_USERS=null;showUserCode(nom,c,u&&u.role==='gestion')}catch(e){m.textContent='Échec : '+e.message}};
  setTimeout(()=>{const f=document.querySelector('#uF .f');f&&f.focus()},40)}
-async function showUserCode(nom,c){const link=linkWithKey(c);let svg='';try{svg=await qrSvg(link)}catch(e){}
+async function showUserCode(nom,c,g){const link=linkWithKey(c);let svg='';try{svg=await qrSvg(link)}catch(e){}
  $('#modalRoot').innerHTML=`<div class="modal" id="mdl"><div class="box" style="max-width:460px;text-align:center"><h3>Accès créé pour ${esc(nom)}</h3>
- <p style="margin:6px 0">Code d’accès personnel (consultation seule) :</p><div style="font-size:26px;font-weight:700;letter-spacing:2px;background:var(--soft);border-radius:10px;padding:10px;margin-bottom:12px;user-select:all">${esc(c)}</div>
- ${svg?`<div style="background:#fff;border-radius:12px;padding:8px;max-width:320px;margin:0 auto">${svg}</div><p class="mute" style="font-size:13.5px">Sur l’appareil du responsable : scannez ce QR code, installez l’application et choisissez un code de verrouillage commençant par UNI. Il sera connecté en consultation, à son nom.</p>`:''}
+ <p style="margin:6px 0">${g?'Code d’accès personnel (gestionnaire de dossiers) :':'Code d’accès personnel (consultation seule) :'}</p><div style="font-size:26px;font-weight:700;letter-spacing:2px;background:var(--soft);border-radius:10px;padding:10px;margin-bottom:12px;user-select:all">${esc(c)}</div>
+ ${svg?`<div style="background:#fff;border-radius:12px;padding:8px;max-width:320px;margin:0 auto">${svg}</div><p class="mute" style="font-size:13.5px">Sur l’appareil du responsable : scannez ce QR code, installez l’application et choisissez un code de verrouillage commençant par UNI. ${g?'Il sera connecté comme gestionnaire, à son nom.':'Il sera connecté en consultation, à son nom.'}</p>`:''}
  <p class="mute" style="font-size:13px;text-align:left">Autre méthode : dans l’application du responsable, Import / export → Synchronisation, saisir l’URL du script et ce code comme clé.<br>⚠ Ce code ne sera plus affiché. Transmettez-le uniquement à ${esc(nom)}.</p>
  <div class="bar" style="justify-content:center;margin:10px 0 0"><button class="btn" id="cpL">Copier le lien</button><button class="btn" id="cpC">Copier le code</button><button class="btn p" id="cx">Terminé</button></div></div></div>`;
  const cp=async t=>{try{await navigator.clipboard.writeText(t);toast('Copié')}catch(e){toast('Copie impossible')}};
  $('#cpL').onclick=()=>cp(link);$('#cpC').onclick=()=>cp(c);$('#cx').onclick=()=>{closeForm();vAcces()}}
 
 /* ---------- Connexion par code personnel (Responsable / administrateur) ---------- */
-async function keyLogin(code,setPin){const prev={url:SY.url,key:SY.key,role:SY.role,who:SY.who,queue:(SY.queue||[]).slice()};
+async function keyLogin(code,setPin){const prev={url:SY.url,key:SY.key,role:SY.role,who:SY.who,queue:(SY.queue||[]).slice()};if(prev.role==='gestion'&&prev.queue.length&&prev.key!==code){if(!await flush())throw new Error('les modifications de l’utilisateur précédent ne sont pas encore envoyées. Vérifiez Internet, puis réessayez');prev.queue=[]}
  if(!SY.url&&!DEFAULT_SYNC_URL)throw new Error('cet appareil n’est pas encore relié au Google Sheets UNI PHARMA. Scannez le QR code fourni par l’administrateur.');SY.url=SY.url||DEFAULT_SYNC_URL;SY.key=code;
  try{const j=await api({action:'ping'});
-  if(j.role==='lecteur'){if(!setPin&&prev.role!=='lecteur')SY.back={url:prev.url,key:prev.key,role:prev.role,queue:prev.queue};SY.queue=[]}else SY.back=null;if(typeof j.laboratoire!=='string')setLab('');
+  if(j.role==='lecteur'||j.role==='gestion'){if(!setPin&&prev.role!=='lecteur'&&prev.role!=='gestion')SY.back={url:prev.url,key:prev.key,role:prev.role,queue:prev.queue};SY.queue=prev.key===code&&j.role==='gestion'?prev.queue:[]}else SY.back=null;if(typeof j.laboratoire!=='string')setLab('');
   SY.role=j.role||'admin';SY.who=j.role==='admin'?'':(typeof j.utilisateur==='string'?j.utilisateur:'');SY.readKey=j.cleLecture||'';if(SY.role==='admin')SY.adminKey=code;SY.err='';saveSync();
-  if(SY.role==='admin'&&prev.role==='lecteur'&&prev.key&&getPin()&&getPin()===await hashPin(prev.key)){try{localStorage.setItem(PINKEY,await hashPin(code))}catch(e){}}
+  if(SY.role==='admin'&&(prev.role==='lecteur'||prev.role==='gestion')&&prev.key&&getPin()&&getPin()===await hashPin(prev.key)){try{localStorage.setItem(PINKEY,await hashPin(code))}catch(e){}}
   if(setPin){try{localStorage.setItem(PINKEY,await hashPin(code));localStorage.setItem('amm-cosmos-pin-ok','1')}catch(e){}}
   applyRole();pullSync(true);return j}
  catch(e){SY.url=prev.url;SY.key=prev.key;SY.role=prev.role;SY.who=prev.who;saveSync();throw e}}
@@ -1675,8 +1707,8 @@ function pinScreen(kind){const old=document.getElementById('pinOv');if(old)old.r
  ov.querySelector('#pinF').onsubmit=async ev=>{ev.preventDefault();const a=i1.value.replace(/[\u200b-\u200d\ufeff\u00a0]/g,'').trim().replace(/^['"‘’“”]+|['"‘’“”;]+$/g,'');
   if(set&&(!/^(UNI|COSMOS)/.test(a)||a.length<9||a.length>20||/\s/.test(a))){msg.innerHTML=!/^(UNI|COSMOS)/.test(a)?'Le code doit commencer par <b>UNI</b> (en majuscules).':'Le code doit comporter de 9 à 20 caractères en tout, sans espace.';return}
   if(set){WHO.since=Date.now();if(ov.querySelector('#pin2').value.trim()!==a){msg.textContent='Les deux codes ne correspondent pas.';return}try{localStorage.setItem(PINKEY,await hashPin(a));localStorage.setItem('amm-cosmos-pin-ok','1')}catch(e){}ov.remove();toast('Code d’accès enregistré');render();if(!localName()&&!SY.who)setTimeout(askName,250)}
-  else if(kind==='key'||(await hashPin(a))!==getPin()){if(a.length<6){msg.textContent='Code incorrect.';i1.value='';i1.focus();return}msg.textContent='Vérification du code auprès du serveur…';try{const j=await keyLogin(a,kind==='key'&&!getPin());ov.remove();WHO.since=Date.now();render();toast(j.utilisateur?'Bienvenue '+j.utilisateur+' (consultation)':(j.role==='admin'?'Connecté en administrateur':'Connecté en consultation'));if(!localName()&&!SY.who)setTimeout(askName,250)}catch(e){msg.textContent=/invalide/i.test(e.message)?'Code refusé : ce n’est ni le code de cet appareil, ni un code reconnu par le Google Sheets UNI PHARMA. Si vous venez de changer la clé dans le script, déployez une « Nouvelle version ».':'Connexion impossible : '+e.message;i1.value='';i1.focus()}return}
-  else{if(await hashPin(a)===getPin()){ov.remove();WHO.since=Date.now();if(SY.role==='lecteur'&&(SY.back||SY.adminKey)){const b=SY.back||{};SY.url=b.url??SY.url;SY.key=b.key||SY.adminKey||'';SY.role=b.role||(SY.key?'admin':'');SY.who='';SY.queue=b.queue||[];SY.back=null;setLab('');saveSync();applyRole();if(syncOn())pullSync(true);toast('Session administrateur')}render();if(!localName()&&!SY.who)setTimeout(askName,250);let ok=false;try{ok=localStorage.getItem('amm-cosmos-pin-ok')==='1'}catch(e){}if(!ok)pinScreen('upgrade')}else{msg.textContent='Code incorrect.';i1.value='';i1.focus()}}}}
+  else if(kind==='key'||(await hashPin(a))!==getPin()){if(a.length<6){msg.textContent='Code incorrect.';i1.value='';i1.focus();return}msg.textContent='Vérification du code auprès du serveur…';try{const j=await keyLogin(a,kind==='key'&&!getPin());ov.remove();WHO.since=Date.now();render();toast(j.utilisateur?'Bienvenue '+j.utilisateur+(j.role==='gestion'?' (gestionnaire)':' (consultation)'):(j.role==='admin'?'Connecté en administrateur':'Connecté en consultation'));if(!localName()&&!SY.who)setTimeout(askName,250)}catch(e){msg.textContent=/invalide/i.test(e.message)?'Code refusé : ce n’est ni le code de cet appareil, ni un code reconnu par le Google Sheets UNI PHARMA. Si vous venez de changer la clé dans le script, déployez une « Nouvelle version ».':'Connexion impossible : '+e.message;i1.value='';i1.focus()}return}
+  else{if(await hashPin(a)===getPin()){ov.remove();WHO.since=Date.now();if((SY.role==='lecteur'||SY.role==='gestion')&&(SY.back||SY.adminKey)){const b=SY.back||{};SY.url=b.url??SY.url;SY.key=b.key||SY.adminKey||'';SY.role=b.role||(SY.key?'admin':'');SY.who='';SY.queue=b.queue||[];SY.back=null;setLab('');saveSync();applyRole();if(syncOn())pullSync(true);toast('Session administrateur')}render();if(!localName()&&!SY.who)setTimeout(askName,250);let ok=false;try{ok=localStorage.getItem('amm-cosmos-pin-ok')==='1'}catch(e){}if(!ok)pinScreen('upgrade')}else{msg.textContent='Code incorrect.';i1.value='';i1.focus()}}}}
 
 /* ---------- Démarrage ---------- */
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-k]');if(a){ev.preventDefault();go(a.dataset.k)}});

@@ -1632,7 +1632,131 @@ Question de l'autorité (anglais)|Authority's question (English)
 Documents complémentaires requis (anglais)|Additional documents required (English)
 Commentaires (anglais)|Comments (English)
 Traduction anglaise à refaire|English translation to be redone
-Réf. {a} du {b}|Ref. {a} of {b}`;
+Réf. {a} du {b}|Ref. {a} of {b}
+Centre de notifications|Notification centre
+Centre de notifications, # alertes non lues|Notification centre, # unread alerts
+Centre de notifications, # alerte non lue|Notification centre, # unread alert
+# alertes non lues|# unread alerts
+# alerte non lue|# unread alert
+# alertes non lues, dont # critiques|# unread alerts, including # critical
+# alertes non lues, dont # critique|# unread alerts, including # critical
+# alerte non lue, dont # critique|# unread alert, including # critical
+Critique|Critical
+Critiques|Critical
+Importante|Important
+Importantes|Important
+Normale|Normal
+Normales|Normal
+# non lue|# unread
+# non lues|# unread
+tout est lu|all read
+Non lue|Unread
+Non lues|Unread
+Résolue|Resolved
+Filtrer les notifications|Filter notifications
+Rechercher une notification|Search notifications
+Produit, nature, référence|Product, type, reference
+Tout marquer comme lu|Mark all as read
+Marquer comme lue|Mark as read
+Marquer comme lues|Mark as read
+Marquer # alertes comme lues ?|Mark # alerts as read?
+Marquer # alerte comme lue ?|Mark # alert as read?
+Alertes calculées sur cet appareil.|Alerts calculated on this device.
+Alertes calculées sur cet appareil. Pour les partager entre les appareils, ajoutez le fichier « Alertes » dans Apps Script.|Alerts calculated on this device. To share them between devices, add the “Alertes” file in Apps Script.
+Connexion interrompue : les dernières alertes reçues restent affichées.|Connection lost: the latest alerts received are still shown.
+Mise à jour automatique toutes les # secondes, sur tous vos appareils.|Updated automatically every # seconds, on all your devices.
+# élément|# item
+# éléments|# items
+échéance le #, dans # jours|due # (in # days)
+échéance le #, dans # jour|due # (in # day)
+échéance le #, # jours de retard|due # (# days overdue)
+échéance le #, # jour de retard|due # (# day overdue)
+échéance le #, aujourd'hui|due # (today)
+échéance le #, réglée|due # (settled)
+Reçue le # à #|Received on # at #
+Relancée le # à #|Raised again on # at #
+Résolue le # à #|Resolved on # at #
+# à #|# at #
+Concerne :|Concerns:
+Afficher la suite (#)|Show more (#)
+Aucune alerte non lue.|No unread alerts.
+Aucune notification pour ce filtre.|No notifications for this filter.
+Liste détaillée des échéances|Detailed list of deadlines
+Journal technique|Technical log
+Journal technique des alertes|Technical log of alerts
+Envoyer une alerte de test|Send a test alert
+Alerte de test envoyée|Test alert sent
+Alerte de test demandée par l'administrateur|Test alert requested by the administrator
+Envoi impossible : {a}|Could not send: {a}
+# alerte critique|# critical alert
+# alertes critiques|# critical alerts
+À traiter sans attendre. Un rappel s'affichera tant qu'elles ne sont pas lues.|Needs action now. A reminder will appear until these alerts are read.
+# autre dans le centre de notifications.|# more in the notification centre.
+# autres dans le centre de notifications.|# more in the notification centre.
+Voir toutes les alertes|View all alerts
+Me le rappeler plus tard|Remind me later
+# nouvelles alertes importantes|# new important alerts
+Alerte importante|Important alert
+Dossier incomplet|Incomplete dossier
+Document à renouveler|Document to renew
+Mandat à renouveler|Mandate to renew
+Dossier validé, non transmis|Dossier validated, not submitted
+Réponse attendue par l'autorité|Response expected by the authority
+Paiement en attente|Payment pending
+Dossier sans mise à jour|Dossier without update
+Expiration d'AMM|MA expiry
+Renouvellement à préparer|Renewal to prepare
+Variation en attente|Variation pending
+Engagement à échéance|Commitment due
+Échantillons à surveiller|Samples to monitor
+Action prévue|Planned action
+Certificat BPF à renouveler|GMP certificate to renew
+AMM du pays d'origine à renouveler|MA in the country of origin to renew
+Échéance à renseigner|Deadline to enter
+Nouvelle question de l'autorité|New question from the authority
+Nouvel échange avec l'autorité|New correspondence with the authority
+Décision de l'autorité|Decision of the authority
+Changement de statut du dossier|Dossier status change
+Avancement des questions|Progress of questions
+Alerte de test|Test alert
+Nouveau dossier|New dossier
+Échantillons périmés, en retard ou proches de la péremption|Samples expired, overdue or close to expiry
+Actions prévues à échéance|Planned actions due
+Certificats BPF expirés ou proches de l'expiration|GMP certificates expired or close to expiry
+AMM du pays d'origine expirées ou proches de l'expiration|Country-of-origin MAs expired or close to expiry
+Suivis sans échéance renseignée|Items with no deadline entered
+date de réception du dossier initial à renseigner|date of receipt of the initial dossier to be entered
+fin du mandat|end of mandate
+prochaine action|next action
+échantillons demandés, non reçus|samples requested, not received
+Alertes en cours|Active alerts
+Transmises à tous les comptes concernés|Delivered to all accounts concerned
+Lues par tous|Read by everyone
+Échecs enregistrés|Failures recorded
+Retour aux notifications|Back to notifications
+Suivi par alerte|Tracking by alert
+Une alerte est transmise quand l'appareil du compte l'a reçue. Un compte qui n'a pas encore ouvert l'application reste « en attente ».|An alert is delivered when the account's device has received it. An account that has not opened the application yet stays “pending”.
+Générée|Generated
+Transmise|Delivered
+Affichée|Displayed
+Lue|Read
+Réactivée|Reactivated
+Priorité relevée|Priority raised
+Complétée|Extended
+Échec de transmission|Delivery failure
+Échec de génération|Generation failure
+Événements|Events
+Événement|Event
+Type d'événement|Event type
+Tous les événements|All events
+Alerte|Alert
+Appareil|Device
+Priorité|Priority
+Aucune alerte en cours.|No active alerts.
+Aucun événement.|No events.
+# autre dans l'export Excel.|# more in the Excel export.
+# autres dans l'export Excel.|# more in the Excel export.
+Journal inaccessible : {a}|Log unavailable: {a}`;
 let L='fr';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')localStorage.setItem(KEY,q);L=localStorage.getItem(KEY)==='en'?'en':'fr'}catch(e){}
 const N='(\\d[\\d/.,: \\u00a0\\u202f]*\\d|\\d)',DD=new Map(),norm=s=>s.replace(/[\s\u00a0\u202f]+/g,' ').replace(/’/g,"'").trim(),D=new Map(),P=[];
 for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i<0)continue;const f=norm(l.slice(0,i)),e=l.slice(i+1).replace(/'/g,'’');
@@ -1641,7 +1765,7 @@ P.sort((a,b)=>b[3]-a[3]);
 const cache=new Map(),RN=new RegExp(N,'g');
 /* renvoie la traduction, ou null si le texte n'est pas connu */
 function known(s,d){if(DD.has(s))return DD.get(s);if(D.has(s))return D.get(s);
- if(DD.size){const m=/^((?:DOS|QRY|INT)-\d+ [–·] )(.+)$/.exec(s);if(m&&DD.has(m[2]))return m[1]+DD.get(m[2])}
+ if(DD.size){const m=/^(.{2,60}? [–·] )(.+)$/.exec(s);if(m&&DD.has(m[2]))return m[1]+DD.get(m[2])}
  const nums=[],k=s.replace(RN,m=>{nums.push(m);return '#'});if(nums.length&&D.has(k)){let i=0;return D.get(k).replace(/#/g,()=>nums[i++]??'')}
  let m;
  if(m=/^([⚠◀▸+·:,–-]\s*)(.+)$/.exec(s)){const t=known(m[2],d+1);if(t!=null)return m[1]+t}

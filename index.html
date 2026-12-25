@@ -41,7 +41,7 @@ a{color:light-dark(#0b6b66,var(--sky))}
 </style>
 <div class="app">
 <div id="side" hidden><button id="burger"></button><div id="navlinks"></div><a id="outSide"></a></div>
-<header class="hd"><a class="brandx" href="#dashboard" data-k="dashboard" aria-label="AMM UNI PHARMA, tableau de bord"><img src="logo-uni.png" alt="" width="300" height="249">AMM <span>UNI PHARMA</span></a><nav id="tabs" aria-label="Navigation principale"></nav><span class="sp"></span><span id="whoChip" class="whochip" title=""></span><button id="instBtn" class="btn p" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px"><img src="icon-192.png" alt="" width="24" height="24" style="border-radius:6px"><span class="outl">Installer</span></button><button id="outBtn" class="btn" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px" title="Se déconnecter (verrouiller l’application)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="outl">Déconnexion</span></button></header>
+<header class="hd"><a class="brandx" href="#dashboard" data-k="dashboard" aria-label="AMM UNI PHARMA, tableau de bord"><img src="logo-uni.png" alt="" width="300" height="249">AMM <span>UNI PHARMA</span></a><nav id="tabs" aria-label="Navigation principale"></nav><span class="sp"></span><button id="ntBtn" type="button" hidden aria-label="Centre de notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7.5H3.5C3.5 16.5 6 15.500 6 9.500z"/><path d="M10 20.5a2.200 2.200 0 0 0 4 0"/></svg><i hidden></i></button><span id="whoChip" class="whochip" title=""></span><button id="instBtn" class="btn p" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px"><img src="icon-192.png" alt="" width="24" height="24" style="border-radius:6px"><span class="outl">Installer</span></button><button id="outBtn" class="btn" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px" title="Se déconnecter (verrouiller l’application)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="outl">Déconnexion</span></button></header>
 <div class="pt" id="pt"><h1 id="ttl">Tableau de bord</h1><small id="syncInfo"></small></div>
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
@@ -282,6 +282,22 @@ h2.sec:has(.ll){display:flex;align-items:center;gap:14px;flex-wrap:wrap}h2.sec:h
 @media(max-width:600px){.tdk{grid-template-columns:repeat(2,minmax(0,1fr))}.tdd .r{grid-template-columns:minmax(0,1fr)}.tkc{padding:12px}.tkc>b{font-size:32px}.tdt{gap:10px 20px}}
 @media(max-width:600px){#tdb{gap:18px}.tdk{gap:12px}}
 @media print{.tdd .btn,.sg2{display:none}.tkc,.tdx,.tdd,.chip2{box-shadow:none;border:1px solid #bbb}}
+/* Centre de notifications */
+:root{--nc:light-dark(#c02b31,#ff8d90);--ni:light-dark(#b8400f,#ff9a70);--nn:light-dark(#3d6f8f,#8fc4e4)}
+#ntBtn{position:relative;width:44px;height:44px;flex:none;border:1px solid #ffffff55;border-radius:10px;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}#ntBtn[hidden]{display:none}#ntBtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#ntBtn.on{background:#ffffff26}#ntBtn i{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#ffd27a;color:#2a1c00;font:700 14px/22px TNW,"Times New Roman",Tinos,serif;text-align:center;box-shadow:0 0 0 2px var(--sea)}#ntBtn i[hidden]{display:none}#ntBtn.c i{background:#e5484d;color:#fff}
+.ntp{width:28px;height:28px;flex:none}.ntp path:first-child,.ntp circle{fill:var(--c)}.ntp .k{fill:none;stroke:light-dark(#fff,#1b0f0c);stroke-width:2.6;stroke-linecap:round}.ntp.C{--c:var(--nc)}.ntp.I{--c:var(--ni)}.ntp.N{--c:var(--nn)}
+.ntk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}.ntk button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:2px solid var(--edge,var(--line));border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:var(--sh)}.ntk button[aria-pressed=true]{border-color:light-dark(var(--field),var(--mint))}.ntk b{font-size:32px;line-height:1}.ntk strong{display:block;line-height:1.2}.ntk small{font-size:14.5px;color:var(--mute)}
+.sg3{display:flex;border:1px solid light-dark(var(--field),var(--mint));border-radius:9px;overflow:hidden}.sg3 button{border:0;background:none;min-height:46px;padding:0 14px;color:light-dark(var(--field),var(--mint));cursor:pointer}.sg3 [aria-pressed=true]{background:light-dark(var(--field),var(--mint));color:light-dark(#fff,var(--field))}
+.ntst{margin:0 0 14px}.ntl{display:grid;gap:12px;margin-bottom:14px}.ntl article{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh)}.ntl article>div{flex:1;min-width:0}.ntl article.C:not(.lu){background:light-dark(#fff1f1,#3a1a1e);border-color:var(--nc)}.ntl article.I:not(.lu){background:light-dark(#fff6ee,#33221a);border-color:var(--ni)}.ntl article.lu{box-shadow:none}.ntl article.lu .ntp{opacity:.6}
+.ntl header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.ntl header strong{font-size:18.5px;line-height:1.25}.ntl .lu header strong{font-weight:500}.ntl .pr{font-size:15px}.ntl .C .pr{color:var(--nc)}.ntl .I .pr{color:var(--ni)}.ntl .N .pr{color:var(--nn)}.ntl em{font-style:normal;font-size:14px;border-radius:7px;padding:1px 8px;background:light-dark(var(--field),var(--mint));color:light-dark(#fff,var(--field))}.ntl em.z{background:var(--t-g);color:light-dark(#fff,#06231c)}
+.ntl p{margin:4px 0 0;overflow-wrap:anywhere}.ntl p.mute{font-size:15px;line-height:1.35;display:flex;flex-wrap:wrap;gap:0 16px}.ntl .ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#ntPop{position:fixed;inset:0;z-index:80;background:#0b0f18b8;display:grid;place-items:center;padding:16px}#ntPop .bx{width:min(520px,100%);max-height:100%;overflow:auto;background:var(--card);color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 0 0 3px var(--nc),0 30px 60px -20px #000}#ntPop h2{display:flex;align-items:center;gap:12px;margin:0;font-size:25px;line-height:1.15}#ntPop h2 svg{width:36px;height:36px}#ntPop p{margin:10px 0}#ntPop .ls button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:inherit;padding:10px 0;min-height:48px;cursor:pointer}#ntPop .ls b,#ntPop .ls span,#ntPop .ls small{display:block;line-height:1.3}#ntPop .ls small{color:var(--nc);font-size:15px}#ntPop .ac{display:grid;gap:8px;margin-top:14px}
+#ntBand{position:fixed;z-index:70;right:16px;top:76px;width:min(430px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);border:2px solid var(--ni);border-radius:14px;padding:12px;box-shadow:0 18px 36px -14px #000a}#ntBand>div{flex:1;min-width:0}#ntBand b,#ntBand span{display:block;line-height:1.25}#ntBand span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute)}
+@media(max-width:600px){.ntk{gap:8px}.ntk button{flex-direction:column;align-items:flex-start;gap:4px;padding:10px;position:relative}.ntk .ntp{position:absolute;top:10px;right:10px;width:22px;height:22px}.ntk strong{font-size:15.5px}.sg3{grid-column:1/-1;width:100%}.sg3 button{flex:1 1 auto;padding:0 6px;white-space:nowrap}.bar:has(.sg3)>*{grid-column:1/-1}#ntBand{right:12px;top:70px}.ntl article{padding:14px;gap:11px}}
+@media print{#ntPop,#ntBand,.ntl .ac{display:none}}
+@media(max-width:1140px){.brandx span{display:none}}
+@media(min-width:700px) and (max-width:900px){.hd .outl{display:none}#tabs button{padding:0 8px}.hd{gap:8px}}
+@media(min-width:700px) and (max-width:760px){#tabs button{padding:0 4px;font-size:14.5px}.hd{gap:5px}}
 </style>
 <main id="main"><p class="mute">Chargement…</p></main>
 </div></div>
@@ -438,28 +454,94 @@ function computeAll(){
 }
 function level(d){const P=S.params;return d<0?'Rouge':d<=num(P.orange)?'Orange':d<=num(P.jaune)?'Jaune':'Vert'}
 
-/* ---------- Alertes (12 types, comme la feuille ALERTES) ---------- */
-const ATYPES=['Dossiers incomplets','Documents manquants','Documents expirés ou proches de l’expiration','Mandats arrivant à échéance','Retards de transmission à l’autorité','Questions réglementaires non résolues','Paiements en attente','Dossiers sans mise à jour','AMM proches de l’expiration (ou expirées)','Renouvellements à préparer','Variations en attente de décision','Engagements en retard / à échéance'];
-function buildAlerts(){
- const P=S.params,T1=num(P.T1),A=[],D=e=>S.data[e]||[];
- const add=(t,e,r,d,txt,due)=>A.push({t,e,id:r.A,d,lv:level(d),txt,due});
- for(const r of D('REGISTRE_AMM')){const c=r.__c;
-  if(c.dInc!=null)add(1,'REGISTRE_AMM',r,c.dInc,`${c.H} – complétude ${c.R===''?'checklist non créée':Math.round(c.R*100)+' %'}`,fromDn(dn(r.P)+num(P.dComplet)));
-  if(c.dTr!=null)add(5,'REGISTRE_AMM',r,c.dTr,`${c.H} – validé le ${fmtD(r.T)}, non transmis`,fromDn(dn(r.T)+num(P.dTransm)));
-  if(c.dIn!=null&&c.dIn<=T1)add(8,'REGISTRE_AMM',r,c.dIn,`${c.H} – dernière activité ${fmtD(c.AJ)}`,fromDn(dn(c.AJ)+num(P.dInact)))}
- for(const r of D('CHECKLIST_DOCS')){const c=r.__c,dos=IDX.REGISTRE_AMM[r.B];
-  if(r.H==='Oui'&&r.I!=='Oui'&&r.P!=='Non applicable'&&dos&&dos.__c.dInc!=null)add(2,'CHECKLIST_DOCS',r,dos.__c.dInc,`${c.F} (${r.B})`,'');
-  if(r.N&&r.H!=='Non'&&r.P!=='Non applicable'&&dos&&dos.__c.AG==='Oui'&&dn(r.N)-TD<=T1)add(3,'CHECKLIST_DOCS',r,dn(r.N)-TD,`${c.F} (${r.B})`,r.N)}
- for(const r of D('MANDATS'))if(r.G&&['Actif','En renouvellement'].includes(r.L)&&dn(r.G)-TD<=T1)add(4,'MANDATS',r,dn(r.G)-TD,`${r.__c.P} / ${r.__c.Q}`,r.G);
- for(const r of D('QUERIES'))if(r.__c.S==='Oui'&&r.__c.Q)add(6,'QUERIES',r,dn(r.__c.Q)-TD,`${r.B} – ${String(r.G||'').slice(0,110)}`,r.__c.Q);
- for(const r of D('PAIEMENTS')){const c=r.__c;if(c.first&&['En attente','En retard','Partiellement payé'].includes(c.P)&&c.AA>0&&c.AA-TD<=T1)add(7,'PAIEMENTS',r,c.AA-TD,`${r.B} – ${r.F||''} : solde ${fmtN(c.Q)} ${r.J||''}`,fromDn(c.AA))}
- for(const r of D('DECISIONS_AMM')){const c=r.__c,h=dn(r.H);
-  if(['Accordée','Expirée'].includes(c.W)&&h!=null&&h-TD<=T1)add(9,'DECISIONS_AMM',r,h-TD,`${c.T} – AMM ${r.D||''}`,r.H);
-  if(c.W==='Accordée'&&c.R&&dn(c.R)-TD<=T1)add(10,'DECISIONS_AMM',r,dn(c.R)-TD,`${c.T} – préparer le renouvellement`,c.R)}
- for(const r of D('VARIATIONS_RENOUV'))if(['Déposée','En évaluation','Complément demandé'].includes(r.N)&&r.L)add(11,'VARIATIONS_RENOUV',r,num(P.dVar)-(TD-dn(r.L)),`${r.__c.E} – ${r.G||''}`,fromDn(dn(r.L)+num(P.dVar)));
- for(const r of D('ENGAGEMENTS'))if(r.H!=='Clos'&&r.G&&dn(r.G)-TD<=T1)add(12,'ENGAGEMENTS',r,dn(r.G)-TD,`${r.B} – ${r.D||''} : ${String(r.E||'').slice(0,100)}`,r.G);
- A.sort((a,b)=>a.d-b.d);ALERTS=A;
-}
+/* ---------- Règles d'alerte : texte identique dans l'application et dans le script Google ----------
+   Une seule définition des alertes : ce que l'application affiche est exactement ce que le serveur enregistre et distribue. */
+const REGLES=(function(){
+const TYPES=['Dossiers incomplets','Documents manquants','Documents expirés ou proches de l’expiration','Mandats arrivant à échéance','Retards de transmission à l’autorité','Questions réglementaires non résolues','Paiements en attente','Dossiers sans mise à jour','AMM proches de l’expiration (ou expirées)','Renouvellements à préparer','Variations en attente de décision','Engagements en retard / à échéance','Échantillons périmés, en retard ou proches de la péremption','Actions prévues à échéance','Certificats BPF expirés ou proches de l’expiration','AMM du pays d’origine expirées ou proches de l’expiration','Suivis sans échéance renseignée'];
+const NATURE={1:'Dossier incomplet',2:'Documents manquants',3:'Document à renouveler',4:'Mandat à renouveler',5:'Dossier validé, non transmis',6:'Réponse attendue par l’autorité',7:'Paiement en attente',8:'Dossier sans mise à jour',9:'Expiration d’AMM',10:'Renouvellement à préparer',11:'Variation en attente',12:'Engagement à échéance',13:'Échantillons à surveiller',14:'Action prévue',15:'Certificat BPF à renouveler',16:'AMM du pays d’origine à renouveler',17:'Échéance à renseigner',21:'Nouvelle question de l’autorité',22:'Nouvel échange avec l’autorité',23:'Décision de l’autorité',24:'Changement de statut du dossier',25:'Avancement des questions',90:'Alerte de test'};
+/* types dont le dépassement exige une intervention immédiate ; les autres délais sont internes et restent au plus « importants » */
+const CRIT={3:1,4:1,6:1,7:1,9:1,12:1,13:1,14:1,15:1};
+const FERME=['Clôturée',"Réponse transmise à l'autorité"];
+const num=function(v){const x=parseFloat(v);return isNaN(x)?0:x};
+const dn=function(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}/.test(s))return null;const a=s.slice(0,10).split('-').map(Number);return Math.floor(Date.UTC(a[0],a[1]-1,a[2])/864e5)};
+const iso=function(n){return new Date(n*864e5).toISOString().slice(0,10)};
+const fr=function(s){return dn(s)==null?'':s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4)};
+const nb=function(v){return String(Math.round(num(v))).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')};
+/* toutes les alertes en cours, une par élément concerné */
+function alertes(D0,cfg,TD){
+ const P=cfg.params||{},phase=cfg.phase||{},rates=cfg.rates||{},T1=num(P.T1),A=[],D=function(e){return D0[e]||[]},I={};
+ for(const e in D0){I[e]={};D(e).forEach(function(r){I[e][r.A]=r})}
+ const get=function(e,id){return (I[e]||{})[id]},nom=function(e,id){if(!id)return '';const r=get(e,id);return r?r.B||'':'⚠ introuvable'};
+ const G={};['CHECKLIST_DOCS','PAIEMENTS','ECHANGES_AUTORITE','QUERIES','WORKFLOW'].forEach(function(e){G[e]={};D(e).forEach(function(r){(G[e][r.B]=G[e][r.B]||[]).push(r)})});
+ const by=function(e,id){return G[e][id]||[]},cat={};(cfg.catalogue||[]).forEach(function(c){cat[c.code]=c});
+ const labP=function(p){if(!p)return '';if(p.AB)return p.AB;const x=D('REGISTRE_AMM').filter(function(y){return y.G===p.A})[0];return x?x.E||'':''};
+ const LP={};D('PRODUITS').forEach(function(p){LP[p.A]=labP(p)});
+ const cd=function(d){return{dos:d?d.A:'',pr:d?d.G||'':'',labs:d&&LP[d.G]?[LP[d.G]]:[]}},cp=function(id){return{dos:'',pr:id||'',labs:LP[id]?[LP[id]]:[]}};
+ const niv=function(d){return d==null?'Jaune':d<0?'Rouge':d<=num(P.orange)?'Orange':d<=num(P.jaune)?'Jaune':'Vert'};
+ const add=function(t,e,r,d,txt,due,x,o){A.push(Object.assign({t:t,e:e,id:r.A,d:d,lv:niv(d),txt:txt,due:due||''},x,o||{}))};
+ const qdue=function(r){return r.K||(dn(r.H)!=null?iso(dn(r.H)+num(P.dQuery)):'')},ouv=function(r){return FERME.indexOf(r.P)<0};
+ const DI={},QD={};D('QUERIES').forEach(function(q){if(ouv(q)&&qdue(q))QD[q.B+'|'+qdue(q)]=1});
+ D('REGISTRE_AMM').forEach(function(r){const id=r.A,ph=phase[r.AE]||'Autre',act=['Préparation','Déposé','Évaluation','Compléments'].indexOf(ph)>=0,x=cd(r),H=nom('PRODUITS',r.G);
+  const req=by('CHECKLIST_DOCS',id).filter(function(c){return c.H==='Oui'&&c.P!=='Non applicable'}),ok=req.filter(function(c){return c.P==='Conforme'&&!(dn(c.N)!=null&&dn(c.N)<TD)}).length,R=req.length?ok/req.length:'';
+  const t=[r.O,r.P,r.Q,r.T,r.U,r.W];by('ECHANGES_AUTORITE',id).forEach(function(k){t.push(k.G,k.H,k.Q)});by('QUERIES',id).forEach(function(k){t.push(k.H,k.M,k.O)});by('PAIEMENTS',id).forEach(function(k){t.push(k.M)});by('WORKFLOW',id).forEach(function(k){t.push(k.F,k.G)});
+  const la=Math.max.apply(null,[0].concat(t.map(function(k){return dn(k)||0}))),aj=la?iso(la):'';DI[id]={act:act,inc:null};
+  if(act&&ph==='Préparation'&&!(R!==''&&R>=1)){if(dn(r.P)!=null){const d=num(P.dComplet)-(TD-dn(r.P));DI[id].inc=d;add(1,'REGISTRE_AMM',r,d,H+' – complétude '+(R===''?'checklist non créée':Math.round(R*100)+' %'),iso(dn(r.P)+num(P.dComplet)),x)}
+   else add(17,'REGISTRE_AMM',r,null,H+' – date de réception du dossier initial à renseigner','',x)}
+  if(act&&dn(r.T)!=null&&!r.U)add(5,'REGISTRE_AMM',r,num(P.dTransm)-(TD-dn(r.T)),H+' – validé le '+fr(r.T)+', non transmis',iso(dn(r.T)+num(P.dTransm)),x);
+  if(act&&aj){const d=num(P.dInact)-(TD-la);if(d<=T1)add(8,'REGISTRE_AMM',r,d,H+' – dernière activité '+fr(aj),iso(la+num(P.dInact)),x)}
+  if(act&&dn(r.AL)!=null&&dn(r.AL)-TD<=T1)add(14,'REGISTRE_AMM',r,dn(r.AL)-TD,H+' – '+(r.AK||'prochaine action'),r.AL,x,QD[id+'|'+r.AL]?{db:1}:null)});
+ D('CHECKLIST_DOCS').forEach(function(r){const d=DI[r.B],k=cat[r.D],F=k?k.nom:'⚠ code',x=cd(get('REGISTRE_AMM',r.B));if(!d)return;
+  if(r.H==='Oui'&&r.I!=='Oui'&&r.P!=='Non applicable'&&d.inc!=null)add(2,'CHECKLIST_DOCS',r,d.inc,F+' ('+r.B+')','',x);
+  if(dn(r.N)!=null&&r.H!=='Non'&&r.P!=='Non applicable'&&d.act&&dn(r.N)-TD<=T1)add(3,'CHECKLIST_DOCS',r,dn(r.N)-TD,F+' ('+r.B+')',r.N,x)});
+ D('MANDATS').forEach(function(r){if(dn(r.G)!=null&&['Actif','En renouvellement'].indexOf(r.L)>=0&&dn(r.G)-TD<=T1)add(4,'MANDATS',r,dn(r.G)-TD,nom('DEMANDEURS',r.B)+' / '+nom('LABORATOIRES',r.C),r.G,{dos:'',pr:'',labs:r.C?[r.C]:[]})});
+ const labsDe=function(k,id){const s={};D('PRODUITS').forEach(function(p){if(p[k]===id&&LP[p.A])s[LP[p.A]]=1});return s};
+ D('DEMANDEURS').forEach(function(r){if(dn(r.N)!=null&&!/résili|inactif|suspendu|clos|termin/i.test(r.L||'')&&dn(r.N)-TD<=T1&&!D('MANDATS').some(function(m){return m.B===r.A}))add(4,'DEMANDEURS',r,dn(r.N)-TD,r.B+' – fin du mandat',r.N,{dos:'',pr:'',labs:Object.keys(labsDe('S',r.A))})});
+ D('QUERIES').forEach(function(r){if(!ouv(r))return;const x=cd(get('REGISTRE_AMM',r.B)),q=qdue(r),t=r.B+' – '+String(r.G||'').slice(0,110);if(dn(q)!=null)add(6,'QUERIES',r,dn(q)-TD,t,q,x);else add(17,'QUERIES',r,null,t,'',x)});
+ const K={},rt=function(v){const b=num(rates[P.devRef]);return b?num(rates[v||P.devRef])/b:0};D('PAIEMENTS').forEach(function(r){const k=r.B+'|'+(r.G||r.A);(K[k]=K[k]||[]).push(r)});
+ for(const k in K){const g=K[k],r=g[0],Y=g.reduce(function(s,x){return s+num(x.H)*rt(x.J)},0),Z=g.filter(function(x){return x.C!=='Remboursement'}).reduce(function(s,x){return s+num(x.I)*rt(x.J)},0),Q=g.reduce(function(s,x){return s+num(x.H)},0)-g.filter(function(x){return x.C!=='Remboursement'}).reduce(function(s,x){return s+num(x.I)},0),L=Math.max.apply(null,[0].concat(g.map(function(x){return dn(x.L)||0})));
+  if((Y===0&&Z===0)||Y-Z<=0)continue;const t=r.B+' – '+(r.F||'')+' : solde '+nb(Q)+' '+(r.J||''),x=cd(get('REGISTRE_AMM',r.B));if(L>0){if(L-TD<=T1)add(7,'PAIEMENTS',r,L-TD,t,iso(L),x)}else add(17,'PAIEMENTS',r,null,t,'',x)}
+ D('DECISIONS_AMM').forEach(function(r){const h=dn(r.H),T=nom('PRODUITS',r.C),x=r.C?cp(r.C):cd(get('REGISTRE_AMM',r.B));x.dos=r.B||'';if(['Accordée','Expirée'].indexOf(r.O)<0)return;
+  if(h==null)return add(17,'DECISIONS_AMM',r,null,T+' – AMM '+(r.D||''),'',x);
+  if(h-TD<=T1)add(9,'DECISIONS_AMM',r,h-TD,T+' – AMM '+(r.D||''),r.H,x);
+  const n=h-num(P.dRenouv);if(r.O==='Accordée'&&h>=TD&&n-TD<=T1)add(10,'DECISIONS_AMM',r,n-TD,T+' – préparer le renouvellement',iso(n),x)});
+ D('VARIATIONS_RENOUV').forEach(function(r){if(['Déposée','En évaluation','Complément demandé'].indexOf(r.N)<0)return;const a=get('DECISIONS_AMM',r.B),p=a?get('PRODUITS',a.C):null,t=(p?p.B:'⚠ introuvable')+' – '+(r.G||''),x=r.C?cd(get('REGISTRE_AMM',r.C)):cp(a?a.C:'');if(dn(r.L)!=null)add(11,'VARIATIONS_RENOUV',r,num(P.dVar)-(TD-dn(r.L)),t,iso(dn(r.L)+num(P.dVar)),x);else add(17,'VARIATIONS_RENOUV',r,null,t,'',x)});
+ D('ENGAGEMENTS').forEach(function(r){if(r.H==='Clos')return;const t=r.B+' – '+(r.D||'')+' : '+String(r.E||'').slice(0,100),x=cd(get('REGISTRE_AMM',r.B));if(dn(r.G)==null)add(17,'ENGAGEMENTS',r,null,t,'',x);else if(dn(r.G)-TD<=T1)add(12,'ENGAGEMENTS',r,dn(r.G)-TD,t,r.G,x,QD[r.B+'|'+r.G]?{db:1}:null)});
+ D('ECHANTILLONS').forEach(function(r){const d=get('REGISTRE_AMM',r.B),x=cd(d),L=dn(r.L),N=d?nom('PRODUITS',d.G):'⚠ introuvable';if(['Clôturé','Annulé'].indexOf(r.AF)>=0)return;
+  const per=L!=null&&L<TD&&['Détruit','Retourné au fabricant'].indexOf(r.AD)<0,ret=r.AF==='Demandé'&&dn(r.O)!=null&&TD-dn(r.O)>num(P.dComplet);
+  if(!per&&ret)add(13,'ECHANTILLONS',r,dn(r.O)+num(P.dComplet)-TD,N+' – échantillons demandés, non reçus',iso(dn(r.O)+num(P.dComplet)),x);
+  else if(L!=null&&(per||(L-TD<=T1&&L>=TD)))add(13,'ECHANTILLONS',r,L-TD,N+' – '+(r.E||'')+(r.F?', lot '+r.F:''),r.L,x)});
+ D('FABRICANTS').forEach(function(r){if(dn(r.P)==null||dn(r.P)-TD>T1)return;const s=labsDe('T',r.A);D('LIENS_PROD_FAB').forEach(function(l){if(l.C===r.A&&LP[l.B])s[LP[l.B]]=1});add(15,'FABRICANTS',r,dn(r.P)-TD,r.B+(r.M?' – n° '+r.M:''),r.P,{dos:'',pr:'',labs:Object.keys(s)})});
+ D('PRODUITS').forEach(function(r){if(dn(r.AD)!=null&&dn(r.AD)-TD<=T1)add(16,'PRODUITS',r,dn(r.AD)-TD,r.B||r.A,r.AD,cp(r.A))});
+ A.forEach(function(a){a.on=a.pr?nom('PRODUITS',a.pr):''});
+ return A.sort(function(a,b){return(a.d==null?1e9:a.d)-(b.d==null?1e9:b.d)})}
+const RG={C:3,I:2,N:1};
+/* priorité : C = critique, I = importante, N = normale */
+function prio(a,P){if(a.d==null)return 'N';if(a.d<0||a.d<=num(P.T5||7))return CRIT[a.t]?'C':'I';return a.d<=num(P.orange)?'I':'N'}
+/* notifications d'échéance : les éléments d'un même dossier, d'un même type et d'une même date sont réunis, sans en omettre */
+function grouper(A,P){const G={};A.forEach(function(a){if(a.db)return;const k=[a.t,a.dos||a.e+':'+a.id,a.t===2?'':a.due].join('|'),p=prio(a,P);const g=G[k]=G[k]||{id:k,t:a.t,p:p,n:0,due:a.due,e:a.e,r:a.id,dos:a.dos||'',pr:a.pr||'',labs:a.labs||[],adm:a.t===17?1:0,refs:[],x:a.txt,on:a.on};if(RG[p]>RG[g.p])g.p=p;g.n++;g.refs.push(a.id)});
+ return Object.keys(G).map(function(k){const g=G[k];if(g.n>1)g.x=g.on||g.dos||g.x;else if(g.on&&g.x.indexOf(g.on)<0)g.x=g.on+' – '+g.x.replace(/^DOS-\d+ – /,'').replace(/ \(DOS-\d+\)$/,'');delete g.on;return g})}
+/* empreinte des éléments suivis, pour repérer ce qui est nouveau ou ce qui a changé */
+function empreinte(D){const s={},f=function(e,k,c){(D[e]||[]).forEach(function(r){s[k+r.A]=String(r[c]||'')})};f('QUERIES','Q:','P');f('ECHANGES_AUTORITE','X:','R');f('DECISIONS_AMM','D:','O');f('REGISTRE_AMM','S:','AE');return s}
+function evenements(D,av,ap,quand){const I={},G={},out=[];['REGISTRE_AMM','PRODUITS','QUERIES','ECHANGES_AUTORITE','DECISIONS_AMM'].forEach(function(e){I[e]={};(D[e]||[]).forEach(function(r){I[e][r.A]=r})});
+ const lab=function(pr){const p=I.PRODUITS[pr];if(!p)return [];if(p.AB)return [p.AB];const x=(D.REGISTRE_AMM||[]).filter(function(y){return y.G===pr})[0];return x&&x.E?[x.E]:[]};
+ const ev=function(t,p,e,id,dos,k,fin){const d=I.REGISTRE_AMM[dos]||{},pr=d.G||'',n=(I.PRODUITS[pr]||{}).B||dos||id,key='ev'+t+'|'+(k||id)+'|'+quand;const g=G[key];if(g){g.n++;g.refs.push(id);return}G[key]={id:key,t:t,p:p,n:1,due:'',e:e,r:id,dos:dos||'',pr:pr,labs:lab(pr),adm:0,ev:1,refs:[id],x:n+(fin?' – '+fin:'')};out.push(G[key])};
+ for(const k in ap){const id=k.slice(2),neuf=!(k in av);if(!neuf&&av[k]===ap[k])continue;
+  if(k[0]==='Q'){const q=I.QUERIES[id];if(neuf)ev(21,'I','QUERIES',id,q.B,q.B);else ev(25,'N','QUERIES',id,q.B,q.B+'/'+ap[k],ap[k])}
+  if(k[0]==='X'&&neuf){const x=I.ECHANGES_AUTORITE[id];ev(22,/Entrant/.test(x.F||'')?'I':'N','ECHANGES_AUTORITE',id,x.B,id,x.I||x.E||'')}
+  if(k[0]==='D'){const x=I.DECISIONS_AMM[id];if(ap[k])ev(23,'I','DECISIONS_AMM',id,x.B,id,ap[k])}
+  if(k[0]==='S')ev(24,/refus|complément|suspen|rejet/i.test(ap[k])?'I':'N','REGISTRE_AMM',id,id,id,ap[k]||'Nouveau dossier')}
+ return out}
+/* met à jour le registre des notifications ; rien n'est effacé : une alerte réglée passe à l'état « résolue » et reste dans l'historique */
+function fusion(L,GR,EV,quand){const M={},J=[],V={};L.forEach(function(n){M[n.id]=n});
+ GR.forEach(function(g){V[g.id]=1;const n=M[g.id];if(!n){const o=Object.assign({},g,{v:1,c:quand,m:quand,s:'A',z:''});L.push(o);M[g.id]=o;J.push(['Générée',o]);return}
+  const old={};n.refs.forEach(function(r){old[r]=1});const plus=g.refs.some(function(r){return !old[r]}),haut=RG[g.p]>RG[n.p],re=n.s!=='A';
+  Object.assign(n,g);if(re){n.s='A';n.z=''}if(plus||haut||re){n.v++;n.m=quand;J.push([re?'Réactivée':haut?'Priorité relevée':'Complétée',n])}});
+ L.forEach(function(n){if(!n.ev&&n.t<90&&n.s==='A'&&!V[n.id]){n.s='R';n.z=quand;J.push(['Résolue',n])}});
+ EV.forEach(function(g){if(M[g.id])return;const o=Object.assign({},g,{v:1,c:quand,m:quand,s:'A',z:''});L.push(o);M[g.id]=o;J.push(['Générée',o])});return J}
+return{TYPES:TYPES,NATURE:NATURE,alertes:alertes,grouper:grouper,empreinte:empreinte,evenements:evenements,fusion:fusion,dn:dn,iso:iso}})();
+
+const ATYPES=REGLES.TYPES;
+function buildAlerts(){ALERTS=REGLES.alertes(S.data,S,TD).filter(a=>!(a.t===17&&isRO()))}
 
 /* ---------- Contrôles qualité ---------- */
 function controls(){
@@ -560,15 +642,15 @@ const NAV=[['Pilotage',[['dashboard','Tableau de bord'],['alertes','Alertes & é
  ['Dossiers',['REGISTRE_AMM',...CHILD_ORDER].map(e=>['e:'+e,ENT[e].l])],
  ['Référentiels',['DEMANDEURS','LABORATOIRES','FABRICANTS','PRODUITS','MANDATS','PAYS','LIENS_DEM_LABO','LIENS_PROD_FAB'].map(e=>['e:'+e,ENT[e].l])],
  ['Administration',[['parametres','Paramètres & listes'],['acces','Accès des utilisateurs'],['abonnement','Abonnement et paiement'],['e:JOURNAL','Journal'],['donnees','Import / export'],['aide','Aide']]]];
-const RO_VIEWS=new Set(['dashboard','produits','produit','reponses','calendrier','registres','stats','alertes','controles','rapports','portefeuille']);
+const RO_VIEWS=new Set(['notifs','dashboard','produits','produit','reponses','calendrier','registres','stats','alertes','controles','rapports','portefeuille']);
 const roEnts=()=>new Set(['REGISTRE_AMM',...CHILD_ORDER]);
-const ADMIN_VIEWS=new Set(['parametres','acces','abonnement','donnees','aide']);
+const ADMIN_VIEWS=new Set(['ntjournal','parametres','acces','abonnement','donnees','aide']);
 function isAdminUser(){if(STANDALONE)return !syncOn()||SY.role==='admin';return !WHO.claude||WHO.role==='Propriétaire'}
 function allowedView(name,ent){if(!isAdminUser()&&(ADMIN_VIEWS.has(name)||((name==='entity'||name==='detail')&&ent==='JOURNAL')))return false;if(typeof isRO!=='function'||!isRO())return true;if(SY.lab&&(name==='controles'||name==='portefeuille'))return false;if(name==='entity'||name==='detail')return roEnts().has(ent);return RO_VIEWS.has(name)}
 function go(k,id){{const nm=k.startsWith('e:')?(id?'detail':'entity'):k,en=k.startsWith('e:')?k.slice(2):null;if(!allowedView(nm,en)){toast('Non accessible en consultation');return}}view.q='';view.f='';view.sort=null;if(k.startsWith('e:')){view.name='entity';view.ent=k.slice(2)}else view.name=k;if(id){view.name='detail';view.id=id}
  const h=view.name==='detail'?view.ent+'-'+view.id:view.name==='entity'?view.ent:view.name;try{history.replaceState(null,'','#'+h.replace(/_/g,'-').replace(/[^A-Za-z0-9-]/g,''))}catch(e){}snapHot()
  $('#side').classList.remove('open');render();window.scrollTo(0,0)}
-function fromHash(){const h=(location.hash||'').slice(1);if(!h)return;for(const e of Object.keys(ENT).sort((a,b)=>b.length-a.length)){const k=e.replace(/_/g,'-');if(h===k){view.name='entity';view.ent=e;return}if(h.startsWith(k+'-')){view.name='detail';view.ent=e;view.id=h.slice(k.length+1);return}}if(h.startsWith('produit-')){view.name='produit';view.id=h.slice(8);return}if(['dashboard','produits','reponses','calendrier','registres','stats','alertes','controles','rapports','portefeuille','parametres','donnees','aide','acces','abonnement'].includes(h))view.name=h}
+function fromHash(){const h=(location.hash||'').slice(1);if(!h)return;for(const e of Object.keys(ENT).sort((a,b)=>b.length-a.length)){const k=e.replace(/_/g,'-');if(h===k){view.name='entity';view.ent=e;return}if(h.startsWith(k+'-')){view.name='detail';view.ent=e;view.id=h.slice(k.length+1);return}}if(h.startsWith('produit-')){view.name='produit';view.id=h.slice(8);return}if(['notifs','ntjournal','dashboard','produits','reponses','calendrier','registres','stats','alertes','controles','rapports','portefeuille','parametres','donnees','aide','acces','abonnement'].includes(h))view.name=h}
 
 function refresh(){computeAll();render()}
 function render(){
@@ -577,7 +659,7 @@ function render(){
  const pRef=S.params.dateOverride?` (forcée)`:'';
  $('#syncInfo').textContent=`Situation au ${fmtD(fromDn(TD))}${pRef} · ${mode==='db'?'base partagée':'données sur cet appareil'}`;syncStatus();
  if(!allowedView(view.name,view.ent)){view.name='dashboard';view.ent=null;view.id=null;try{history.replaceState(null,'',location.pathname)}catch(e){}renderNav()}
- const V={dashboard:vDash,produits:vProds,produit:vProd,reponses:vRep,calendrier:vCal,registres:vRegs,stats:vStats,alertes:vAlerts,controles:vCtl,rapports:vRpt,portefeuille:vPort,parametres:vParams,acces:vAcces,abonnement:vAbo,donnees:vData,aide:vHelp,entity:vEntity,detail:vDetail}[view.name]||vDash;
+ const V={dashboard:vDash,produits:vProds,produit:vProd,reponses:vRep,calendrier:vCal,registres:vRegs,stats:vStats,notifs:vNotifs,ntjournal:vNtJournal,alertes:vAlerts,controles:vCtl,rapports:vRpt,portefeuille:vPort,parametres:vParams,acces:vAcces,abonnement:vAbo,donnees:vData,aide:vHelp,entity:vEntity,detail:vDetail}[view.name]||vDash;
  V();
 }
 /* ---------- Vue : tableau de bord ---------- */
@@ -611,7 +693,7 @@ function vStats(){setTitle('Statistiques');const P=S.params,f=view.dash;
  </div>
  <div class="g2">
  <div class="card"><h3>Dossiers par statut réglementaire</h3>${hb(byStat,mx)}</div>
- <div class="card"><h3>Prochaines échéances</h3>${top.length?`<table class="t stack"><thead><tr><th>Niveau</th><th>Échéance</th><th>Objet</th></tr></thead><tbody>${top.map(a=>`<tr data-go="${a.e}|${esc(a.id)}"><td><span class="bd ${badgeCls(a.lv)}">${a.lv}</span></td><td>${a.d<0?Math.abs(a.d)+' j de retard':'dans '+a.d+' j'}</td><td>${esc(a.txt)}</td></tr>`).join('')}</tbody></table><p><a href="#alertes" data-k="alertes">Toutes les alertes ▸</a></p>`:'<p class="empty">Aucune alerte</p>'}</div>
+ <div class="card"><h3>Prochaines échéances</h3>${top.length?`<table class="t stack"><thead><tr><th>Niveau</th><th>Échéance</th><th>Objet</th></tr></thead><tbody>${top.map(a=>`<tr ${allowedView('detail',a.e)?`data-go="${a.e}|${esc(a.id)}"`:a.pr?`data-p="${esc(a.pr)}" data-t="d"`:''}><td><span class="bd ${badgeCls(a.lv)}">${a.lv}</span></td><td>${a.d<0?Math.abs(a.d)+' j de retard':'dans '+a.d+' j'}</td><td>${esc(a.txt)}</td></tr>`).join('')}</tbody></table><p><a href="#alertes" data-k="alertes">Toutes les alertes ▸</a></p>`:'<p class="empty">Aucune alerte</p>'}</div>
  <div class="card"><h3>Dépôts officiels – 10 derniers mois</h3><div class="cols">${months.map((m,i)=>`<div><b>${dep[i]||''}</b><i style="height:${dep[i]/mxd*100}%"></i>${m.slice(5)}<br>${m.slice(2,4)}</div>`).join('')}</div></div>
  <div class="card"><h3>Questions ouvertes par produit</h3>${hb(byQ,Math.max(1,...Object.values(byQ)),true)}</div>
  </div>`;
@@ -623,14 +705,14 @@ function vStats(){setTitle('Statistiques');const P=S.params,f=view.dash;
 /* ---------- Vue : alertes ---------- */
 function vAlerts(){setTitle('Alertes & échéances');const T1=S.params.T1;
  const cnt=t=>{const a=ALERTS.filter(x=>x.t===t);return{n:a.length,r:a.filter(x=>x.lv==='Rouge').length,o:a.filter(x=>x.lv==='Orange').length,y:a.filter(x=>x.lv==='Jaune').length,g:a.filter(x=>x.lv==='Vert').length}};
- const f=view.f;const L=ALERTS.filter(a=>!f||String(a.t)===f||a.lv===f).filter(a=>!isRO()||roEnts().has(a.e));
+ const f=view.f;const L=ALERTS.filter(a=>!f||String(a.t)===f||a.lv===f);
  $('#main').innerHTML=`<div class="card"><h3>Synthèse (horizon de surveillance : ${T1} jours)</h3><div class="scroll"><table class="t"><thead><tr><th>N°</th><th>Type d’alerte</th><th>Total</th><th>Rouge</th><th>Orange</th><th>Jaune</th><th>Vert</th></tr></thead><tbody>
- ${ATYPES.map((l,i)=>{const c=cnt(i+1);return `<tr data-af="${i+1}"><td>${i+1}</td><td>${esc(l)}</td><td><b>${c.n}</b></td><td>${c.r?`<span class="bd r">${c.r}</span>`:''}</td><td>${c.o?`<span class="bd o">${c.o}</span>`:''}</td><td>${c.y?`<span class="bd y">${c.y}</span>`:''}</td><td>${c.g?`<span class="bd g">${c.g}</span>`:''}</td></tr>`}).join('')}
+ ${ATYPES.map((l,i)=>{const c=cnt(i+1);if((i===12&&!ENT.ECHANTILLONS)||(i===16&&isRO()))return '';return `<tr data-af="${i+1}"><td>${i+1}</td><td>${esc(l)}</td><td><b>${c.n}</b></td><td>${c.r?`<span class="bd r">${c.r}</span>`:''}</td><td>${c.o?`<span class="bd o">${c.o}</span>`:''}</td><td>${c.y?`<span class="bd y">${c.y}</span>`:''}</td><td>${c.g?`<span class="bd g">${c.g}</span>`:''}</td></tr>`}).join('')}
  </tbody></table></div><p class="mute" style="font-size:13px">Rouge : échéance dépassée · Orange : ≤ ${S.params.orange} j · Jaune : ≤ ${S.params.jaune} j · Vert : au-delà. Délais internes paramétrables (non officiels).</p></div>
- <div class="bar"><select class="f" id="af"><option value="">Toutes les alertes (${ALERTS.length})</option>${ATYPES.map((l,i)=>`<option value="${i+1}" ${f==String(i+1)?'selected':''}>${i+1}. ${esc(l)}</option>`).join('')}${['Rouge','Orange','Jaune','Vert'].map(l=>`<option ${f===l?'selected':''}>${l}</option>`).join('')}</select></div>
- <div class="card">${L.length?`<table class="t stack"><thead><tr><th>Niveau</th><th>Type</th><th>Réf.</th><th>Objet</th><th>Échéance</th><th>Jours</th></tr></thead><tbody>${L.map(a=>`<tr data-go="${a.e}|${esc(a.id)}"><td><span class="bd ${badgeCls(a.lv)}">${a.lv}</span></td><td>${esc(ATYPES[a.t-1])}</td><td class="id">${esc(a.id)}</td><td>${esc(a.txt)}</td><td>${fmtD(a.due)}</td><td>${a.d<0?`<b style="color:var(--red)">${a.d}</b>`:a.d}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Aucune alerte pour ce filtre.</p>'}</div>`;
+ <div class="bar"><select class="f" id="af"><option value="">Toutes les alertes (${ALERTS.length})</option>${ATYPES.map((l,i)=>(i===12&&!ENT.ECHANTILLONS)||(i===16&&isRO())?'':`<option value="${i+1}" ${f==String(i+1)?'selected':''}>${i+1}. ${esc(l)}</option>`).join('')}${['Rouge','Orange','Jaune','Vert'].map(l=>`<option ${f===l?'selected':''}>${l}</option>`).join('')}</select></div>
+ <div class="card">${L.length?`<table class="t stack"><thead><tr><th>Niveau</th><th>Type</th><th>Réf.</th><th>Objet</th><th>Échéance</th><th>Jours</th></tr></thead><tbody>${L.map(a=>`<tr ${allowedView('detail',a.e)?`data-go="${a.e}|${esc(a.id)}"`:a.pr?`data-p="${esc(a.pr)}" data-t="d"`:''}><td><span class="bd ${badgeCls(a.lv)}">${a.lv}</span></td><td>${esc(ATYPES[a.t-1])}</td><td class="id">${esc(a.id)}</td><td>${esc(a.txt)}</td><td>${fmtD(a.due)}</td><td>${a.d==null?'–':a.d<0?`<b style="color:var(--red)">${a.d}</b>`:a.d}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Aucune alerte pour ce filtre.</p>'}</div>`;
  $('#af').onchange=e=>{view.f=e.target.value;vAlerts()};
- document.querySelectorAll('[data-af]').forEach(tr=>tr.onclick=()=>{view.f=tr.dataset.af;vAlerts()});
+ document.querySelectorAll('[data-af]').forEach(tr=>tr.onclick=()=>{view.f=tr.dataset.af;vAlerts()});bindRows();bindX();
 }
 
 /* ---------- Vue : contrôles ---------- */
@@ -834,7 +916,7 @@ function exportTable(name,e,rows,cols){if(!window.XLSX){toast('Bibliothèque Exc
  saveFile(name.replace(/[^\wÀ-ÿ -]/g,'')+' '+fromDn(TD)+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
 function exportAll(){if(!window.XLSX){toast('Bibliothèque Excel indisponible (hors ligne ?)');return}const wb=XLSX.utils.book_new();
  for(const e in ENT){const cols=['A',...FIELDS(e).map(f=>f.k),...calcKeys(e)];XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(sheetRows(e,S.data[e]||[],cols).length?sheetRows(e,S.data[e]||[],cols):[Object.fromEntries(cols.map(k=>[label(e,k),'']))]),e.slice(0,31))}
- XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(ALERTS.map(a=>({'Niveau':a.lv,'Type':ATYPES[a.t-1],'Référence':a.id,'Objet':a.txt,'Échéance':fmtD(a.due),'Jours restants':a.d}))),'ALERTES');
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(ALERTS.map(a=>({'Niveau':a.lv,'Type':ATYPES[a.t-1],'Référence':a.id,'Objet':a.txt,'Échéance':fmtD(a.due),'Jours restants':a.d??''}))),'ALERTES');
  saveFile('Registre AMM UNI PHARMA '+fromDn(TD)+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
 function backupJSON(){const o={app:'amm-registre',version:1,exported:nowStamp(),...cfgObj(),data:Object.fromEntries(Object.entries(S.data).map(([e,a])=>[e,a.map(r=>e==='PRODUITS'?phOut(stripCalc(r)):stripCalc(r))]))};saveFile('Sauvegarde AMM '+fromDn(TD)+'.json',new Blob([JSON.stringify(o,null,1)],{type:'application/json'}))}
 function readXlsx(buf){const wb=XLSX.read(buf,{type:'array',cellDates:true});const data={};let n=0;
@@ -1124,7 +1206,7 @@ function vCal(){setTitle('Calendrier');const E={};const add=(iso,k,t,s,at)=>{con
  $('#main').innerHTML=Object.entries(M).sort((a,b)=>a[0]==='late'?-1:b[0]==='late'?1:a[0].localeCompare(b[0])).map(([k,L])=>`<section class="mo"><b>${k==='late'?'Dépassées':mn(k)[0].toUpperCase()+mn(k).slice(1)}<small>${k==='late'?pl(L.length,'échéance'):k.slice(0,4)}</small></b><div>${L.map(v=>`<button class="ev ${v.d<TD?'r':''}" ${v.at}><strong>${fromDn(v.d).slice(8)}</strong><span><b>${esc(v.t)}</b><small>${v.n>1?v.n+' questions, ':''}${esc(v.s)}${v.s?', ':''}${k==='late'?fmtD(fromDn(v.d))+', ':''}${jj(v.d-TD)}</small></span></button>`).join('')}</div></section>`).join('')||'<p class="empty">Aucune échéance enregistrée.</p>';bindX()}
 
 /* ---------- Registres ---------- */
-function vRegs(){setTitle('Registres');const G=[['Suivi des dossiers',['REGISTRE_AMM',...CHILD_ORDER].map(e=>['e:'+e,ENT[e].l,Dt(e).length])],['Référentiels',NAV[2][1].map(([k,l])=>[k,l,Dt(k.slice(2)).length])],['Analyses',[['stats','Statistiques',''],['alertes','Alertes et échéances',ALERTS.length],['controles','Contrôles qualité',''],['rapports','Rapports',''],['portefeuille','Portefeuille par laboratoire','']]],['Administration',NAV[3][1].map(([k,l])=>[k,l,k==='e:JOURNAL'?Dt('JOURNAL').length:''])]];
+function vRegs(){setTitle('Registres');const G=[['Suivi des dossiers',['REGISTRE_AMM',...CHILD_ORDER].map(e=>['e:'+e,ENT[e].l,Dt(e).length])],['Référentiels',NAV[2][1].map(([k,l])=>[k,l,Dt(k.slice(2)).length])],['Analyses',[['stats','Statistiques',''],['notifs','Centre de notifications',ntNew().length],['alertes','Alertes et échéances',ALERTS.length],['controles','Contrôles qualité',''],['rapports','Rapports',''],['portefeuille','Portefeuille par laboratoire','']]],['Administration',NAV[3][1].map(([k,l])=>[k,l,k==='e:JOURNAL'?Dt('JOURNAL').length:''])]];
  $('#main').innerHTML=`<label for="gs" class="mute">Rechercher dans tout le registre</label><input class="f" id="gs" type="search" placeholder="Produit, référence de courrier, document" style="margin-top:6px"><div id="gr"></div>
  ${G.map(([g,I])=>{I=I.filter(([k])=>allowedView(k.startsWith('e:')?'entity':k,k.startsWith('e:')?k.slice(2):null));return I.length?`<h2 class="sec">${g}</h2><div class="rg">${I.map(([k,l,n])=>`<button data-nav="${k}"><span>${esc(l)}</span><b>${n}</b></button>`).join('')}</div>`:''}).join('')}<div style="margin-top:34px">${whoCard()}</div>`;
  $('#gs').oninput=x=>{const q=x.target.value.trim().toLowerCase();if(q.length<2){$('#gr').innerHTML='';return}const R=[];for(const e in ENT){if(!allowedView('detail',e)||e==='PAYS')continue;for(const r of Dt(e))if((JSON.stringify(stripCalc(r))+JSON.stringify({...C(r),fix:0})).toLowerCase().includes(q))R.push([e,r])}
@@ -1132,8 +1214,8 @@ function vRegs(){setTitle('Registres');const G=[['Suivi des dossiers',['REGISTRE
  bindX();bindWho()}
 
 const TABS=[['dashboard','Tableau<span class="lx"> de bord</span>','<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/>'],['produits','Produits','<rect x="3" y="8.5" width="18" height="7" rx="3.5"/><path d="M12 8.5v7"/>'],['reponses','Réponses','<path d="M4 4h16v12H9l-5 4z"/><path d="m9 10 2 2 4-4"/>'],['calendrier','Calendrier','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'],['registres','Registres','<path d="M4 5h16M4 12h16M4 19h16"/>']];
-function renderNav(){const n=view.name,cur=n==='produit'?'produits':['dashboard','produits','reponses','calendrier'].includes(n)?n:'registres';const a=Dt('QUERIES').filter(q=>isOpen(q)).length;
- $('#tabs').innerHTML=TABS.map(([k,l,p])=>`<button type="button" data-tab="${k}" ${k==='dashboard'?'aria-label="Tableau de bord"':''} class="${cur===k?'on':''}" ${cur===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${l}${k==='reponses'&&a?`<i>${a}</i>`:''}</button>`).join('');
+function renderNav(){const n=view.name,cur=n==='produit'?'produits':['dashboard','produits','reponses','calendrier'].includes(n)?n:n==='notifs'?'':'registres';const a=Dt('QUERIES').filter(q=>isOpen(q)).length;
+ ntBell();$('#tabs').innerHTML=TABS.map(([k,l,p])=>`<button type="button" data-tab="${k}" ${k==='dashboard'?'aria-label="Tableau de bord"':''} class="${cur===k?'on':''}" ${cur===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${l}${k==='reponses'&&a?`<i>${a}</i>`:''}</button>`).join('');
  for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>go(b.dataset.tab);$('#pt').hidden=n==='dashboard'||n==='produit'}
 function setTitle(t){$('#ttl').textContent=t;document.title=t+' – AMM UNI PHARMA';if(typeof applyRole==='function'&&STANDALONE)applyRole()}
 
@@ -1168,10 +1250,10 @@ function syncStatus(){const el=$('#syncInfo');if(!el||!STANDALONE)return;const n
 function queueOp(op){if(!syncOn())return;if(op.action==='cfg')SY.queue=SY.queue.filter(x=>x.action!=='cfg');SY.queue.push(op);saveSync();syncStatus();flush()}
 let flushing=false;
 async function flush(){if(flushing||!syncOn()||!SY.queue.length)return true;flushing=true;
- try{while(SY.queue.length){await api(SY.queue[0]);SY.queue.shift();saveSync()}SY.err='';SY.last=nowStamp();saveSync();return true}
+ try{while(SY.queue.length){const j=await api(SY.queue[0]);if(j.avant&&j.avant===SY.maj&&j.maj)SY.maj=j.maj;SY.queue.shift();saveSync()}setTimeout(()=>ntTick(true),1200);SY.err='';SY.last=nowStamp();saveSync();return true}
  catch(e){SY.err=String(e.message||e);saveSync();return false}finally{flushing=false;syncStatus()}}
 function packAll(){return{action:'pushAll',cfg:{...cfgObj(),params:{...S.params,utilisateur:''}},bases:Object.keys(ENT).map(e=>({ent:e,keys:keysOf(e),labels:labelsOf(e),rows:(S.data[e]||[]).map(stripCalc)}))}}
-async function pushAll(){if(!syncOn())throw new Error('synchronisation non configurée');await flush();SY.queue=SY.queue.filter(x=>x.action!=='pushAll');await api(packAll());SY.err='';SY.last=nowStamp();saveSync();syncStatus()}
+async function pushAll(){if(!syncOn())throw new Error('synchronisation non configurée');await flush();SY.queue=SY.queue.filter(x=>x.action!=='pushAll');{const j=await api(packAll());if(j.maj)SY.maj=j.maj}setTimeout(()=>ntTick(true),1200);SY.err='';SY.last=nowStamp();saveSync();syncStatus()}
 async function pullSync(silent){if(!syncOn())return;const ok=await flush();if(!ok){if(!silent)toast('Envoi en attente impossible : '+SY.err);return}
  try{const who=()=>SY.key+'|'+(SY.lab||'');await phReady;
   /* rien n'a changé dans la base : inutile de tout retélécharger (photos comprises) ; relecture complète au moins toutes les 30 min */
@@ -1200,6 +1282,94 @@ function bindSync(){if(!$('#syF'))return;const msg=$('#syMsg');
  if($('#syPush'))$('#syPush').onclick=()=>askConfirm('Remplacer le contenu du Google Sheets par les données de ce téléphone ?',async()=>{msg.textContent='Envoi…';try{await pushAll();toast('Google Sheets mis à jour');vData()}catch(e){msg.textContent='Échec : '+e.message}});
  $('#syQR').onclick=showQR;$('#syScan').onclick=scanQR;
  if($('#syOff'))$('#syOff').onclick=()=>{SY.url='';SY.key='';SY.queue=[];SY.err='';SY.role='';SY.readKey='';SY.who='';SY.adminKey='';SY.back=null;setLab('');saveSync();applyRole();syncStatus();vData()}}
+
+/* ---------- Centre de notifications ----------
+   Le serveur (Google Sheets) enregistre les notifications et l'état « lu » de chaque compte ; l'application les demande toutes les 30 secondes.
+   Sans réponse du serveur, les alertes sont calculées sur l'appareil avec les mêmes règles : elles s'affichent donc toujours. */
+const NTKEY=LSKEY+'-ntf',NTN={C:'Critique',I:'Importante',N:'Normale'},NTR={C:3,I:2,N:1},NT_POLL=3e4,NT_RAPPEL=4*36e5;
+let NT={k:'',u:'',v:'',L:[],q:{recues:[],affichees:[],lues:[],echecs:[]},srv:null},ntBusy=false,ntLast=0,ntSoon=null,ntNag=0,ntSeen=null,ntF='u',ntQ='',ntOff=0,ntAck=null,ntCut=40;
+try{const x=JSON.parse(localStorage.getItem(NTKEY)||'null');if(x&&Array.isArray(x.L))NT={...NT,...x,q:{...NT.q,...x.q}}}catch(e){}
+function ntSave(){try{localStorage.setItem(NTKEY,JSON.stringify(NT));const a=ntNew();localStorage.setItem(LSKEY+'-ntn',JSON.stringify({n:a.length,c:a.filter(x=>x.p==='C').length,i:a.filter(x=>x.p==='I').length}))}catch(e){}ntBell()}
+const ntLu=n=>(n.lu||0)>=n.v,ntAct=n=>n.s==='A',ntNew=()=>NT.L.filter(n=>ntAct(n)&&!ntLu(n)).sort((a,b)=>NTR[b.p]-NTR[a.p]||(a.m<b.m?1:-1));
+const ntId=()=>syncOn()?SY.key:'local',ntVis=()=>!document.hidden&&innerWidth>0&&!document.getElementById('pinOv');
+const ntDev=()=>{const u=navigator.userAgent;return(/iphone|ipad/i.test(u)?'iPhone / iPad':/android/i.test(u)?'Android':/windows/i.test(u)?'Windows':/mac/i.test(u)?'Mac':'Autre appareil')+(innerWidth<700?', téléphone':'')};
+const ntAt=s=>{const d=new Date(s);if(isNaN(d))return '';const p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} à ${p(d.getHours())}:${p(d.getMinutes())}`};
+const ntQui=n=>n.adm?'Administrateur':(n.labs||[]).map(l=>IDX.LABORATOIRES?.[l]?.B||(SY.lab===l?SY.labN:'')||l).join(', ')||(S.params.repLocal||'Équipe');
+function ntDelai(n){const d=dn(n.due);if(d==null||n.ev)return '';const j=d-TD;return `échéance le ${fmtD(n.due)}, `+(ntAct(n)?j<0?pl(-j,'jour')+' de retard':j===0?'aujourd’hui':'dans '+pl(j,'jour'):'réglée')}
+function ntReset(){const k=ntId();if(NT.k===k)return;NT={k,u:'',v:'',L:[],q:{recues:[],affichees:[],lues:[],echecs:[]},srv:null};ntSeen=null;ntNag=0;ntPopClose();ntSave()}
+function ntBell(){const b=document.getElementById('ntBtn');if(!b)return;const a=ntNew(),c=a.some(n=>n.p==='C'),i=b.querySelector('i');i.textContent=a.length>99?'99+':a.length;i.hidden=!a.length;b.classList.toggle('c',c);b.classList.toggle('on',view.name==='notifs');b.setAttribute('aria-label',a.length?'Centre de notifications, '+pl(a.length,'alerte')+(a.length>1?' non lues':' non lue'):'Centre de notifications')}
+/* calcul sur l'appareil, quand le script du Google Sheets n'a pas encore le fichier « Alertes » ou sans synchronisation */
+function ntLocal(){if(!Object.values(S.data).some(a=>a&&a.length))return;const q=new Date().toISOString(),D=S.data,ap=REGLES.empreinte(D),ro=isRO();
+ const G=REGLES.grouper(REGLES.alertes(D,S,TD),S.params).filter(g=>!(g.adm&&ro)),L=NT.L.map(n=>({...n,refs:n.refs||[]})),E=NT.et?REGLES.evenements(D,NT.et,ap,q):[];if(!ro)for(const e of E)e.lu=1;
+ REGLES.fusion(L,G,E,q);NT.L=L.sort((a,b)=>a.m<b.m?1:-1).slice(0,1500);NT.et=ap;ntSave();ntArrive()}
+/* erreurs passagères : notées, puis transmises au journal technique dès que la liaison revient */
+function ntPanne(m){const q=NT.q.echecs,x=q[q.length-1];if(!x||x.fin)q.push({at:new Date().toISOString(),m:String(m||'').slice(0,200)});if(q.length>20)q.shift();ntSave()}
+function ntRetabli(){const x=NT.q.echecs[NT.q.echecs.length-1];if(x&&!x.fin)x.fin=new Date().toISOString()}
+async function ntTick(force){if(document.getElementById('pinOv')||ntBusy)return;ntReset();
+ if(!S.params.dateOverride&&TD!==localToday()&&!ntOccupe())refresh();
+ if(!syncOn()){if(force||Date.now()-ntLast>NT_POLL){ntLast=Date.now();ntLocal()}return}
+ if(!force&&Date.now()-ntLast<(document.hidden?3e5:NT_POLL)-1500)return;if(NT.srv===false&&!force&&Date.now()-ntOff<6e5)return ntDonnees();
+ ntBusy=true;ntLast=Date.now();const k=NT.k;let j;
+ try{j=await api({action:'notifs',depuis:NT.v})}
+ catch(e){ntBusy=false;if(NT.k!==ntId())return;const m=String(e.message||e);if(/Action inconnue|consultation|Accès/.test(m)){NT.srv=false;ntOff=Date.now();ntLocal();return ntDonnees()}if(!/session changée/.test(m)){ntPanne(m);if(!NT.L.length)ntLocal()}return}
+ ntBusy=false;if(NT.k!==k||k!==ntId())return;ntRetabli();NT.panne=j.panne||'';
+ if(NT.srv!==true){NT.srv=true;delete NT.et}
+ if(!j.idem&&j.notifs){const at=new Map(NT.q.lues.map(x=>[x.id,x.v]));const av=new Map(NT.L.map(x=>[x.id,x.av]));NT.L=j.notifs.map(n=>({...n,av:av.get(n.id),lu:Math.max(n.lu||0,at.get(n.id)||0)}));NT.v=j.v;NT.u=j.u;
+  for(const n of NT.L)if(!n.rc||(n.lu===0&&n.rc<n.m))ntNote('recues',n)}
+ ntSave();ntArrive(!!j.idem);ntEnvoi();ntDonnees(j.maj)}
+function ntNote(l,n){const q=NT.q[l],x=q.find(y=>y.id===n.id);if(x){if(x.v>=n.v)return;x.v=n.v;x.at=new Date().toISOString()}else q.push({id:n.id,v:n.v,at:new Date().toISOString()})}
+/* accusés : gardés sur l'appareil tant que le serveur ne les a pas confirmés */
+function ntEnvoi(){const q=NT.q;if(ntAck||!syncOn()||NT.srv!==true||!(q.recues.length+q.affichees.length+q.lues.length+q.echecs.filter(x=>x.fin).length))return;
+ ntAck=setTimeout(async()=>{const k=NT.k,p={};for(const l of['recues','affichees','lues'])p[l]=NT.q[l].slice();p.echecs=NT.q.echecs.filter(x=>x.fin);
+  try{await api({action:'notif_ack',appareil:ntDev(),...p});if(NT.k!==k)return;for(const l of['recues','affichees','lues'])NT.q[l]=NT.q[l].filter(x=>!p[l].some(y=>y.id===x.id&&y.v===x.v));NT.q.echecs=NT.q.echecs.filter(x=>!p.echecs.includes(x));
+   for(const x of p.recues){const n=NT.L.find(y=>y.id===x.id);if(n)n.rc=x.at}ntSave();ntAck=null;ntEnvoi()}
+  catch(e){if(NT.k===k)ntPanne(e.message||e);ntAck=setTimeout(()=>{ntAck=null;ntEnvoi()},2e4)}finally{if(NT.k!==k){clearTimeout(ntAck);ntAck=null}}},1200)}
+function ntLire(L){let n=0;for(const x of L)if(!ntLu(x)){x.lu=x.v;x.ld=new Date().toISOString();n++;if(syncOn()&&NT.srv===true)ntNote('lues',x)}if(n){ntSave();ntEnvoi()}return n}
+function ntVues(L){if(!syncOn()||NT.srv!==true||!ntVis())return;let k=0;for(const n of L)if(n.av!==n.v&&!ntLu(n)){n.av=n.v;ntNote('affichees',n);k++}if(k){ntSave();ntEnvoi()}}
+/* nouvelles données du registre : récupérées seules, sans interrompre une saisie */
+const ntOccupe=()=>!!FORM||!!document.getElementById('mdl')||!!document.getElementById('mdl2')||['parametres','donnees','acces','abonnement'].includes(view.name)||!!document.activeElement?.closest?.('#main input,#main textarea,#main select');
+async function ntDonnees(maj){if(!syncOn()||document.hidden||ntOccupe()||SY.queue.length)return;if(maj?maj===SY.maj:Date.now()-lastPull<6e4)return;lastPull=Date.now();const y=scrollY;await pullSync(true);if(NT.srv===false)ntLocal();window.scrollTo(0,y)}
+/* ---------- Fenêtres : critique = fenêtre à traiter ; importante = bandeau ---------- */
+function ntPopClose(){document.getElementById('ntPop')?.remove()}
+function ntArrive(idem){ntBell();if(!idem&&view.name==='notifs'&&!document.activeElement?.closest?.('#main input'))vNotifs();const N=ntNew(),k=n=>n.id+'#'+n.v,first=ntSeen===null,nv=first?[]:N.filter(n=>!ntSeen.has(k(n)));
+ if(!ntVis()||FORM||document.getElementById('mdl')||document.getElementById('mdl2'))return;
+ ntSeen=new Set(N.map(k));if(document.getElementById('ntPop')){if(!N.some(n=>n.p==='C'))ntPopClose();else if(nv.some(n=>n.p==='C'))ntPop(N);return}
+ if(view.name==='notifs')return;const C=N.filter(n=>n.p==='C');if(C.length&&(nv.some(n=>n.p==='C')||Date.now()-ntNag>NT_RAPPEL))return ntPop(N);
+ const I=nv.filter(n=>n.p==='I');if(I.length)ntBand(I)}
+function ntPop(N){const C=N.filter(n=>n.p==='C'),L=C.slice(0,4);ntNag=Date.now();ntPopClose();document.getElementById('ntBand')?.remove();const prev=document.activeElement,o=document.createElement('div');o.id='ntPop';o.innerHTML=`<div class="bx" role="alertdialog" aria-modal="true" aria-labelledby="ntPT"><h2 id="ntPT">${ntIc('C')}<span>${C.length>1?C.length+' alertes critiques':'1 alerte critique'}</span></h2><p>À traiter sans attendre. Un rappel s’affichera tant qu’elles ne sont pas lues.</p><div class="ls">${L.map(n=>`<button type="button" data-nti="${esc(n.id)}"><b>${esc(REGLES.NATURE[n.t]||'')}</b><span>${esc(n.x)}</span><small>${esc(ntDelai(n))}</small></button>`).join('')}</div>${C.length>L.length?`<p class="mute">${pl(C.length-L.length,'autre')} dans le centre de notifications.</p>`:''}<div class="ac"><button type="button" class="btn p" id="ntPv">Voir toutes les alertes</button><button type="button" class="btn" id="ntPl">Marquer comme lues</button><button type="button" class="btn" id="ntPx">Me le rappeler plus tard</button></div></div>`;
+ document.body.append(o);ntVues(L);const q=s=>o.querySelector(s),fin=()=>{ntPopClose();try{prev?.focus?.()}catch(e){}};q('#ntPv').onclick=()=>{fin();ntF='u';go('notifs')};q('#ntPl').onclick=()=>{ntLire(C);fin()};q('#ntPx').onclick=fin;o.onkeydown=e=>{if(e.key==='Escape')return fin();if(e.key==='Tab'){const f=[...o.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}};ntBind(o,fin);q('#ntPv').focus()}
+function ntBand(I){document.getElementById('ntBand')?.remove();const n=I[0],o=document.createElement('div');o.id='ntBand';o.setAttribute('role','status');o.innerHTML=`${ntIc('I')}<div><b>${I.length>1?I.length+' nouvelles alertes importantes':esc(REGLES.NATURE[n.t]||'Alerte importante')}</b><span>${esc(n.x)}</span></div><button type="button" class="btn p" id="ntBv">Voir</button><button type="button" class="btn" id="ntBx" aria-label="Fermer">×</button>`;document.body.append(o);ntVues(I.slice(0,1));o.querySelector('#ntBv').onclick=()=>{o.remove();if(I.length===1)ntOuvre(n);else{ntF='u';go('notifs')}};o.querySelector('#ntBx').onclick=()=>o.remove();setTimeout(()=>o.remove(),15000)}
+/* une forme par priorité, en plus de la couleur */
+const ntIc=p=>`<svg class="ntp ${p}" viewBox="0 0 24 24" aria-hidden="true">${p==='C'?'<path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path class="k" d="M12 7v6M12 16.6v.4"/>':p==='I'?'<path d="M12 2.5 22.5 21h-21z"/><path class="k" d="M12 9.5v5M12 17.6v.3"/>':'<circle cx="12" cy="12" r="10"/><path class="k" d="M12 11v6M12 7.2v.3"/>'}</svg>`;
+const ntPeut=n=>n.e&&allowedView('detail',n.e)&&IDX[n.e]?.[n.r];
+function ntOuvre(n){ntLire([n]);const P=n.pr&&IDX.PRODUITS?.[n.pr];
+ if([6,21,25].includes(n.t)&&P)return goP(n.pr,'q');if(n.t===22&&P)return goP(n.pr,'x');if([13,14].includes(n.t)&&P)return goP(n.pr,'d');if([2,3].includes(n.t)&&P)return goP(n.pr,'k');
+ if(ntPeut(n)&&n.n<2){view.ent=n.e;return go('e:'+n.e,n.r)}if(P)return goP(n.pr,'d');if(n.t<20&&allowedView('alertes')){go('alertes');view.f=String(n.t);return vAlerts()}go('notifs')}
+function ntBind(z,fin){z.querySelectorAll('[data-nti]').forEach(b=>b.onclick=()=>{const n=NT.L.find(x=>x.id===b.dataset.nti);if(!n)return;if(fin)fin();ntOuvre(n)});z.querySelectorAll('[data-ntl]').forEach(b=>b.onclick=()=>{const n=NT.L.find(x=>x.id===b.dataset.ntl);if(n){ntLire([n]);vNotifs()}})}
+function vNotifs(){setTitle('Centre de notifications');const N=ntNew(),A=NT.L,c=p=>N.filter(n=>n.p===p).length;
+ const F={u:n=>ntAct(n)&&!ntLu(n),t:ntAct,h:()=>true,C:n=>ntAct(n)&&n.p==='C',I:n=>ntAct(n)&&n.p==='I',N:n=>ntAct(n)&&n.p==='N'},q=ntQ.trim().toLowerCase();
+ let L=A.filter(F[ntF]||F.u);if(q)L=L.filter(n=>[n.x,REGLES.NATURE[n.t],LANGUE.tr(REGLES.NATURE[n.t]||''),n.r,n.dos,ntQui(n)].join(' ').toLowerCase().includes(q));
+ L=L.slice().sort((a,b)=>ntF==='h'?(a.m<b.m?1:-1):(ntLu(a)-ntLu(b))||NTR[b.p]-NTR[a.p]||(dn(a.due)??1e9)-(dn(b.due)??1e9)||(a.m<b.m?1:-1));const V=L.slice(0,ntCut);
+ const kp=[['C',c('C'),A.filter(F.C).length],['I',c('I'),A.filter(F.I).length],['N',c('N'),A.filter(F.N).length]];
+ $('#main').innerHTML=`<div class="ntk">${kp.map(([p,u,t])=>`<button type="button" class="${p}" data-ntf="${p}" aria-pressed="${ntF===p}">${ntIc(p)}<b>${t}</b><span><strong>${NTN[p]}${t>1?'s':''}</strong><small>${u?pl(u,'non lue'):'tout est lu'}</small></span></button>`).join('')}</div>
+ <div class="bar"><div class="sg3" role="group" aria-label="Filtrer les notifications">${[['u','Non lues'],['t','En cours'],['h','Historique']].map(([k,l])=>`<button type="button" data-ntf="${k}" aria-pressed="${ntF===k}">${l} <b>${k==='u'?N.length:k==='t'?A.filter(ntAct).length:A.length}</b></button>`).join('')}</div><input class="f" id="ntS" type="search" placeholder="Produit, nature, référence" aria-label="Rechercher une notification" value="${esc(ntQ)}">${N.length?`<button type="button" class="btn" id="ntAll">Tout marquer comme lu</button>`:''}</div>
+ <p class="mute ntst" role="status">${!syncOn()?'Alertes calculées sur cet appareil.':NT.srv===false?(isAdminUser()?'Alertes calculées sur cet appareil. Pour les partager entre les appareils, ajoutez le fichier « Alertes » dans Apps Script.':'Alertes calculées sur cet appareil.'):NT.q.echecs.some(x=>!x.fin)?'Connexion interrompue : les dernières alertes reçues restent affichées.':'Mise à jour automatique toutes les 30 secondes, sur tous vos appareils.'}${NT.panne?` <b style="color:var(--red)">${esc(NT.panne)}</b>`:''}</p>
+ ${V.length?`<div class="ntl">${V.map(n=>`<article class="${n.p} ${ntLu(n)||!ntAct(n)?'lu':''}">${ntIc(n.p)}<div><header><b class="pr">${NTN[n.p]}</b><strong>${esc(REGLES.NATURE[n.t]||'')}</strong>${ntAct(n)?ntLu(n)?'':'<em>Non lue</em>':'<em class="z">Résolue</em>'}</header><p>${esc(n.x)}</p>${n.n>1?`<p class="mute"><span>${pl(n.n,'élément')}</span></p>`:''}${ntDelai(n)?`<p class="mute"><span>${esc(ntDelai(n))}</span></p>`:''}<p class="mute"><span>Reçue le ${ntAt(n.c)}</span>${n.m!==n.c?`<span>Relancée le ${ntAt(n.m)}</span>`:''}${n.z?`<span>Résolue le ${ntAt(n.z)}</span>`:''}<span>Concerne : <span>${esc(ntQui(n))}</span></span></p><div class="ac"><button type="button" class="btn p" data-nti="${esc(n.id)}">Ouvrir</button>${ntAct(n)&&!ntLu(n)?`<button type="button" class="btn" data-ntl="${esc(n.id)}">Marquer comme lue</button>`:''}</div></div></article>`).join('')}</div>${L.length>V.length?`<button type="button" class="btn" id="ntPlus">Afficher la suite (${L.length-V.length})</button>`:''}`:`<p class="empty">${ntF==='u'?'Aucune alerte non lue.':'Aucune notification pour ce filtre.'}</p>`}
+ <div class="bar" style="margin-top:22px"><button type="button" class="btn" data-nav="alertes">Liste détaillée des échéances</button>${isAdminUser()&&NT.srv===true?'<button type="button" class="btn" data-nav="ntjournal">Journal technique</button><button type="button" class="btn" id="ntT">Envoyer une alerte de test</button>':''}</div>`;
+ ntBell();ntVues(V);const z=$('#main');z.querySelectorAll('[data-ntf]').forEach(b=>b.onclick=()=>{ntF=ntF===b.dataset.ntf&&NTN[ntF]?'u':b.dataset.ntf;ntCut=40;vNotifs()});ntBind(z);if($('#ntAll'))$('#ntAll').onclick=()=>{const n=N.length;askConfirm(`Marquer ${pl(n,'alerte')} comme lue${n>1?'s':''} ?`,()=>{ntLire(ntNew());vNotifs()})};if($('#ntPlus'))$('#ntPlus').onclick=()=>{ntCut+=60;vNotifs()};
+ const i=$('#ntS');i.oninput=()=>{ntQ=i.value;const p=i.selectionStart;vNotifs();const m=$('#ntS');m.focus();m.setSelectionRange(p,p)};if($('#ntT'))$('#ntT').onclick=async()=>{try{await api({action:'notif_test',appareil:ntDev()});toast('Alerte de test envoyée');ntTick(true)}catch(e){toast('Envoi impossible : '+(e.message||e))}};bindX()}
+/* ---------- Journal technique (administrateur) ---------- */
+let ntJ=null,ntJf='';
+async function vNtJournal(){setTitle('Journal technique des alertes');if(!ntJ){$('#main').innerHTML='<p class="mute">Chargement…</p>';try{ntJ=await api({action:'notif_journal'})}catch(e){if(view.name==='ntjournal')$('#main').innerHTML=`<p class="empty">Journal inaccessible : ${esc(e.message||e)}</p>`;return}if(view.name!=='ntjournal')return}
+ const J=ntJ,E=[...new Set(J.journal.map(r=>r[1]))],R=J.journal.filter(r=>!ntJf||r[1]===ntJf),dest=n=>J.comptes.filter(c=>c.adm||(!n.adm&&(!c.lab||(n.labs||[]).includes(c.lab)))),h=k=>J.journal.filter(r=>r[1]===k).length;
+ const D=J.suivi.filter(n=>n.s==='A').map(n=>{const a=dest(n),d=n.d.filter(x=>x[1]>=n.v&&a.some(c=>c.nom===x[0])),f=i=>new Set(d.filter(x=>x[i]).map(x=>x[0]));return{n,a,t:f(2),v:f(3),l:f(4)}}),ec=h('Échec de transmission')+h('Échec de génération');
+ $('#main').innerHTML=`<div class="kpis">${[[D.length,'Alertes en cours'],[D.filter(x=>x.t.size===x.a.length).length,'Transmises à tous les comptes concernés'],[D.filter(x=>x.l.size===x.a.length).length,'Lues par tous'],[ec,'Échecs enregistrés']].map((k,i)=>`<div class="kpi"><b ${i===3&&k[0]?'style="color:var(--red)"':''}>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div><div class="bar"><button type="button" class="btn" data-nav="notifs">Retour aux notifications</button><button type="button" class="btn" id="ntJr">Actualiser</button><button type="button" class="btn" id="ntJx">Exporter en Excel</button></div>
+ <h2 class="sec">Suivi par alerte</h2><p class="mute">Une alerte est transmise quand l’appareil du compte l’a reçue. Un compte qui n’a pas encore ouvert l’application reste « en attente ».</p><div class="card"><table class="t stack"><thead><tr><th>Priorité</th><th>Alerte</th><th>Générée</th><th>Transmise</th><th>Affichée</th><th>Lue</th><th>En attente</th></tr></thead><tbody>${D.slice(0,150).map(x=>`<tr><td><span class="bd ${x.n.p==='C'?'r':x.n.p==='I'?'o':'y'}">${NTN[x.n.p]}</span></td><td><b>${esc(REGLES.NATURE[x.n.t]||'')}</b><br><span>${esc(x.n.x)}</span></td><td>${ntAt(x.n.m)}</td><td>${x.t.size} / ${x.a.length}</td><td>${x.v.size} / ${x.a.length}</td><td>${x.l.size} / ${x.a.length}</td><td data-notr>${esc(x.a.filter(c=>!x.t.has(c.nom)).map(c=>c.nom).join(', '))||'–'}</td></tr>`).join('')||'<tr><td colspan="7">Aucune alerte en cours.</td></tr>'}</tbody></table></div>
+ <h2 class="sec">Événements</h2><div class="bar"><select class="f" id="ntJf" aria-label="Type d’événement"><option value="">Tous les événements</option>${E.map(e=>`<option value="${esc(e)}" ${e===ntJf?'selected':''}>${esc(e)}</option>`).join('')}</select></div><div class="card"><table class="t stack"><thead><tr><th>Date et heure</th><th>Événement</th><th>Alerte</th><th>Utilisateur</th><th>Appareil</th><th>Détail</th></tr></thead><tbody>${R.slice(0,200).map(r=>`<tr><td>${ntAt(r[0])}</td><td><span class="bd ${/Échec/.test(r[1])?'r':r[1]==='Lue'?'g':'y'}">${esc(r[1])}</span></td><td><b>${esc(r[2])}</b>${r[4]?'<br><span>'+esc(r[4])+'</span>':''}</td><td data-notr>${esc(r[5])||'–'}</td><td>${esc(r[6])||'–'}</td><td>${esc(r[7])||'–'}</td></tr>`).join('')||'<tr><td colspan="6">Aucun événement.</td></tr>'}</tbody></table>${R.length>200?`<p class="mute">${pl(R.length-200,'autre')} dans l’export Excel.</p>`:''}</div>`;
+ $('#ntJf').onchange=e=>{ntJf=e.target.value;vNtJournal()};$('#ntJr').onclick=()=>{ntJ=null;vNtJournal()};$('#ntJx').onclick=()=>{const wb=XLSX.utils.book_new(),f=(L,n)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(LANGUE.rows(L)),n);f(J.journal.map(r=>({'Date et heure':ntAt(r[0]),'Événement':r[1],'Nature':r[2],'Priorité':NTN[r[3]]||'','Objet':r[4],'Utilisateur':r[5],'Appareil':r[6],'Détail':r[7]})),'EVENEMENTS');f(D.map(x=>({'Priorité':NTN[x.n.p],'Nature':REGLES.NATURE[x.n.t]||'','Objet':x.n.x,'Générée le':ntAt(x.n.m),'Comptes concernés':x.a.length,'Transmise':x.t.size,'Affichée':x.v.size,'Lue':x.l.size,'En attente':x.a.filter(c=>!x.t.has(c.nom)).map(c=>c.nom).join(', ')})),'SUIVI');XLSX.writeFile(wb,'Journal_alertes_'+fromDn(TD)+'.xlsx')};bindX()}
+function ntStart(){$('#ntBtn').hidden=false;$('#ntBtn').onclick=()=>{ntF='u';go('notifs')};ntReset();ntBell();setTimeout(()=>ntTick(true),900);let ov=!!document.getElementById('pinOv');
+ setInterval(()=>{const o=!!document.getElementById('pinOv');if(o){ov=true;ntPopClose();document.getElementById('ntBand')?.remove();return}if(ov){ov=false;ntSeen=null;ntNag=0;ntReset();ntJ=null;return ntTick(true)}if(ntId()!==NT.k)return ntTick(true);if(ntVis()&&ntNew().some(n=>n.p==='C')&&(ntSeen===null||Date.now()-ntNag>NT_RAPPEL))ntArrive();ntTick()},1000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ntLast>5000)ntTick(true)});addEventListener('online',()=>{ntTick(true)})}
 
 /* ---------- Installation de l'application (icône) ---------- */
 let instPrompt=null;
@@ -1434,7 +1604,7 @@ addEventListener('hashchange',()=>{const before=JSON.stringify([view.name,view.e
 addEventListener('langue',()=>{if(!$('#mdl'))render()});
 fromHash();
 initLocal();
-if(!STANDALONE)initDb();else{pinInit();syncStart();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(!STANDALONE)initDb();else{pinInit();syncStart();ntStart();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 function snapHot(){try{window.claude?.hot?.snapshot?.(()=>({name:view.name,ent:view.ent,id:view.id}))}catch(e){}}
 try{const hot=window.claude?.hot;if(hot?.ready)hot.ready(d=>{if(d&&d.name){view.name=d.name;view.ent=d.ent;view.id=d.id;render()}})}catch(e){}
 }

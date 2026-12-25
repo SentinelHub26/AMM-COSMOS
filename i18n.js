@@ -1627,15 +1627,21 @@ nov. #|Nov #
 déc. #|Dec #
 Registre de cet appareil|Register on this device
 Retirer ce registre le masque ici. Ses données ne sont pas effacées.|Removing this register hides it here. Its data are not deleted.
-Dossiers par statut|Dossiers by status`;
+Dossiers par statut|Dossiers by status
+Question de l'autorité (anglais)|Authority's question (English)
+Documents complémentaires requis (anglais)|Additional documents required (English)
+Commentaires (anglais)|Comments (English)
+Traduction anglaise à refaire|English translation to be redone
+Réf. {a} du {b}|Ref. {a} of {b}`;
 let L='fr';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')localStorage.setItem(KEY,q);L=localStorage.getItem(KEY)==='en'?'en':'fr'}catch(e){}
-const N='(\\d[\\d/.,: \\u00a0\\u202f]*\\d|\\d)',norm=s=>s.replace(/[\s\u00a0\u202f]+/g,' ').replace(/’/g,"'").trim(),D=new Map(),P=[];
+const N='(\\d[\\d/.,: \\u00a0\\u202f]*\\d|\\d)',DD=new Map(),norm=s=>s.replace(/[\s\u00a0\u202f]+/g,' ').replace(/’/g,"'").trim(),D=new Map(),P=[];
 for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i<0)continue;const f=norm(l.slice(0,i)),e=l.slice(i+1).replace(/'/g,'’');
  if(/\{[abi]\}/.test(f)){const v=[];P.push([new RegExp('^'+f.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{([abi])\}|#/g,(m,x)=>{v.push(x||'#');return x==='i'?'([A-Z]{2,3}-[\\w-]+)':x?'(.+?)':N})+'$'),v,e,f.length])}else D.set(f,e)}
 P.sort((a,b)=>b[3]-a[3]);
 const cache=new Map(),RN=new RegExp(N,'g');
 /* renvoie la traduction, ou null si le texte n'est pas connu */
-function known(s,d){if(D.has(s))return D.get(s);
+function known(s,d){if(DD.has(s))return DD.get(s);if(D.has(s))return D.get(s);
+ if(DD.size){const m=/^((?:DOS|QRY|INT)-\d+ [–·] )(.+)$/.exec(s);if(m&&DD.has(m[2]))return m[1]+DD.get(m[2])}
  const nums=[],k=s.replace(RN,m=>{nums.push(m);return '#'});if(nums.length&&D.has(k)){let i=0;return D.get(k).replace(/#/g,()=>nums[i++]??'')}
  let m;
  if(m=/^([⚠◀▸+·:,–-]\s*)(.+)$/.exec(s)){const t=known(m[2],d+1);if(t!=null)return m[1]+t}
@@ -1669,7 +1675,9 @@ function deco(){if(nested||!document.body)return;const q=s=>document.querySelect
  const b=q('#bar');if(b&&!b.querySelector('.lgb'))b.insertBefore(mk('min-height:36px;margin:0 2px;'),q('#ib'));
  const c=q('#scr');if(c&&!q('#lgs')){const x=mk('position:fixed;top:14px;right:14px;z-index:6;min-height:44px;background:#1d2433;');x.id='lgs';document.body.append(x)}
  const x=q('#lgs');if(x&&c&&x.hidden!==c.hidden)x.hidden=c.hidden}
-window.LANGUE={tr,get l(){return L},set,rows:r=>L!=='en'?r:r.map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[tr(k),typeof v==='string'&&v.length<120?tr(v):v])))};
+/* couples [français, anglais] venant du registre ; les listes abrègent certains textes, d'où les versions coupées */
+function data(R){DD.clear();for(let [f,t] of R||[]){if(!f||!t)continue;const e=String(t).replace(/'/g,'’');f=String(f);DD.set(norm(f),e);for(const n of [70,100,110,120])if(f.length>n)DD.set(norm(f.slice(0,n)),e.slice(0,n))}cache.clear()}
+window.LANGUE={tr,data,get l(){return L},set,rows:r=>L!=='en'?r:r.map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[tr(k),typeof v==='string'&&(v.length<120||DD.has(norm(v)))?tr(v):v])))};
 const go=()=>{deco();if(L==='en')walk(document.documentElement);document.documentElement.lang=L;const c=document.getElementById('scr');if(c)new MutationObserver(deco).observe(c,{attributes:true,attributeFilter:['hidden']})};
 document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go();
 })();

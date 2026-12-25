@@ -1792,7 +1792,23 @@ Le signe « ? » remplace un caractère non latin, visible dans l'application.|T
 Les # événements les plus récents sont imprimés. L'export Excel les contient tous.|The # most recent events are printed. The Excel export contains them all.
 À fournir|To provide
 Parcours du dossier|Dossier workflow
-Dénomination commune internationale|International non-proprietary name`;
+Dénomination commune internationale|International non-proprietary name
+Synthèse en PDF|Summary as PDF
+Synthèses en PDF|Summaries as PDF
+Synthèse du produit|Product summary
+Synthèses des produits|Product summaries
+Aucune échéance|No deadline
+Jours de retard|Days overdue
+Étapes terminées|Steps completed
+Documents conformes|Compliant documents
+Situation du dossier|Dossier status
+Référence du dossier|Dossier reference
+Étape en cours|Current step
+Dépôt|Submission
+Expiration de l'AMM|MA expiry
+Date limite|Due date
+Autres questions ouvertes, à lire dans le dossier complet : #|Other open questions, listed in the full dossier: #
+Dernier échange avec l'autorité|Latest exchange with the authority`;
 let L='fr';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')localStorage.setItem(KEY,q);L=localStorage.getItem(KEY)==='en'?'en':'fr'}catch(e){}
 const N='(\\d[\\d/.,: \\u00a0\\u202f]*\\d|\\d)',DD=new Map(),norm=s=>s.replace(/[\s\u00a0\u202f]+/g,' ').replace(/’/g,"'").trim(),D=new Map(),P=[];
 for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i<0)continue;const f=norm(l.slice(0,i)),e=l.slice(i+1).replace(/'/g,'’');

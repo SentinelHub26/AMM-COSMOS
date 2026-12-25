@@ -1,5 +1,5 @@
 // Service worker : fonctionnement hors ligne de l'application AMM COSMOS
-const CACHE='amm-cosmos-v25';
+const CACHE='amm-cosmos-v26';
 const FILES=['./','./index.html','./manifest.json','./i18n.js','./tinos-400.woff2','./tinos-700.woff2','./xlsx.full.min.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./qrcode.js','./pdf.min.js','./pdf-400.ttf','./pdf-700.ttf','./jsQR.js','./logo-uni.png','./logo-cosmos.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('amm-cosmos-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

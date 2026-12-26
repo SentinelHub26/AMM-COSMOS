@@ -1855,7 +1855,252 @@ Donner à {a} le droit de créer, modifier et mettre à la corbeille les fiches 
 Retirer à {a} le droit de modifier ? Son code reste valable en consultation.|Remove the editing right from {a}? The code remains valid for read-only access.
 Pour créer un gestionnaire et utiliser la corbeille, installez d'abord la dernière version du script Google.|To create a manager and use the recycle bin, first install the latest version of the Google script.
 Code d'accès personnel (gestionnaire de dossiers) :|Personal access code (dossier manager):
-La fiche sera placée dans la corbeille : vous pourrez la restaurer. La suppression est notée dans le journal.|The record will be moved to the recycle bin and can be restored. The deletion is recorded in the log.`;
+La fiche sera placée dans la corbeille : vous pourrez la restaurer. La suppression est notée dans le journal.|The record will be moved to the recycle bin and can be restored. The deletion is recorded in the log.
+Fichier joint|File attached
+Fichiers joints|Attached files
+Joindre un courrier|Attach a letter
+Joindre une réponse|Attach a response
+Joindre un fichier|Attach a file
+Courrier de l’autorité|Letter from the authority
+Réponse du demandeur|Applicant's response
+Pièce du dossier|Dossier document
+Autre document|Other document
+# Mo|# MB
+# Ko|# KB
+Fichiers (PDF, image, Word ou Excel, # Mo au maximum chacun)|Files (PDF, image, Word or Excel, # MB maximum each)
+Votre représentant sera averti et vérifiera le document.|Your representative will be notified and will check the document.
+Type de document|Document type
+Document interne, non montré au laboratoire|Internal document, not shown to the laboratory
+Envoyer|Send
+Réessayer|Try again
+Choisissez au moins un fichier.|Choose at least one file.
+Pas de connexion Internet : réessayez plus tard.|No Internet connection: try again later.
+Envoi # / #…|Sending # / #…
+# fichiers joints|# files attached
+Ouverture du fichier…|Opening the file…
+Marquer comme vérifié|Mark as checked
+Fichier vérifié|File checked
+Fichier retiré|File removed
+Retirer ce fichier ? Il restera dans la corbeille.|Remove this file? It will stay in the recycle bin.
+Retirer ce fichier ?|Remove this file?
+Le fichier est prêt.|The file is ready.
+Fichiers retirés|Removed files
+Retiré par|Removed by
+Fichier restauré|File restored
+Effacer définitivement ce fichier ? Il part dans la corbeille de Google Drive, où il reste # jours.|Permanently delete this file? It goes to the Google Drive bin, where it stays for # days.
+Autoriser les laboratoires à déposer leurs réponses et leurs pièces, pour leurs propres produits|Allow laboratories to submit their responses and documents, for their own products only
+Vous recevez une alerte à chaque dépôt et vous vérifiez le document. Le statut de la question ne change pas tout seul.|You receive an alert for each submission and check the document. The status of the question does not change by itself.
+Calcul de l’espace utilisé…|Calculating used storage…
+Espace utilisé indisponible.|Used storage unavailable.
+Les fichiers joints seront disponibles après la mise à jour du script Google.|Attached files will be available once the Google script is updated.
+Fichiers de ce registre :|Files in this register:
+Espace Google utilisé :|Google storage used:
+# Go|# GB
+Espace presque plein : à # %, Gmail cesse aussi de recevoir des messages. Libérez de la place ou augmentez l’espace Google.|Storage almost full: at # %, Gmail also stops receiving messages. Free up space or increase your Google storage.
+Les copies de nuit gardent la liste des fichiers, pas les fichiers eux-mêmes.|Nightly backups keep the list of files, not the files themselves.
+Réponse déposée, à vérifier|Response submitted, to be checked
+Courrier de l’autorité joint|Letter from the authority attached
+Complétude|Completeness
+Complétude des dossiers|Dossier completeness
+Complétude du dossier|Dossier completeness
+Prêt à déposer|Ready to submit
+Dossier complet|Complete dossier
+# pièce à fournir ou à corriger|# document to provide or correct
+# pièces à fournir ou à corriger|# documents to provide or correct
+# pièce à vérifier|# document to check
+# pièces à vérifier|# documents to check
+# pièce à renseigner|# document to record
+# pièces à renseigner|# documents to record
+Suivi des pièces non commencé|Document tracking not started
+Pièces complètes|Documents complete
+Pièces à confirmer|Documents to confirm
+# pièces requises conformes|# required documents compliant
+Conformes|Compliant
+Conformes #|Compliant #
+À vérifier|To be checked
+À vérifier #|To be checked #
+À corriger|To be corrected
+À corriger #|To be corrected #
+Manquantes|Missing
+Manquantes #|Missing #
+Non renseignées|Not recorded
+Non renseignées #|Not recorded #
+Manquante|Missing
+Reçue, à vérifier|Received, to be checked
+Copier la liste des pièces à fournir|Copy the list of documents to provide
+Pièces à fournir|Documents to provide
+Créer les lignes manquantes|Create the missing rows
+Contrôles automatiques de la fiche : #|Automatic record checks: #
+Autres données à compléter|Other data to complete
+Compléter|Complete
+DCI, dosage et forme pharmaceutique renseignés|INN, strength and dosage form recorded
+Code ATC renseigné|ATC code recorded
+Composition qualitative et quantitative renseignée|Qualitative and quantitative composition recorded
+Durée et conditions de conservation renseignées|Shelf life and storage conditions recorded
+Excipients à effet notoire vérifiés|Excipients with known effect checked
+Fabricant du produit fini renseigné|Finished product manufacturer recorded
+Certificat BPF du fabricant en cours de validité|Manufacturer's GMP certificate currently valid
+AMM du pays d’origine enregistrée et en cours de validité|Country-of-origin MA recorded and currently valid
+Mandat du représentant local en cours de validité|Local representative's mandate currently valid
+Toutes|All
+Réclamées|Requested
+Réclamée par l’ABREMA|Requested by ABREMA
+Aucune pièce dans cette liste.|No documents in this list.
+Points à contrôler|Points to check
+Source|Source
+Source :|Source:
+À confirmer selon le produit|To be confirmed for this product
+Pièces requises|Required documents
+Pièce|Document
+Requise|Required
+État|Status
+Tous|All
+Aucun dossier dans cette liste.|No dossiers in this list.
+Pièces les plus réclamées par l’ABREMA|Documents most often requested by ABREMA
+D’après les questions enregistrées dans ce registre. À vérifier en priorité avant tout nouveau dépôt.|Based on the questions recorded in this register. Check these first before any new submission.
+Générer la checklist CTD|Generate the CTD checklist
+Pièces adaptées à chaque produit|Documents adapted to each product
+Création de # lignes…|Creating # rows…
+Déposé le # à #|Submitted on # at #
+Ordonnance #|Ordinance #
+Règles de dépôt et délais officiels|Submission rules and official deadlines
+Ordonnance ministérielle n° # du #.|Ministerial Ordinance No. # of #.
+Les exigences viennent de l’ordonnance n° # du #, du guide EAC du Module # et des courriers reçus de l’ABREMA. Vérifiez-les avant le dépôt : une directive de l’autorité peut les compléter.|The requirements come from Ordinance No. # of #, the EAC Module # guideline and the letters received from ABREMA. Check them before submission: a guideline from the authority may add to them.
+Article #|Article #
+Article # et #|Articles # and #
+Une demande complète et distincte par produit, déposée par le fabricant, le propriétaire ou leur représentant local mandaté.|One complete and separate application per product, submitted by the manufacturer, the owner or their authorised local representative.
+Dossier en français ou en anglais, avec une partie administrative et une partie technique au format CTD.|Dossier in French or English, with an administrative part and a technical part in CTD format.
+Un premier examen vérifie que le dossier est complet. S’il l’est, un accusé de réception est délivré ; sinon, l’autorité demande des compléments ou rejette le dossier.|A first screening checks that the dossier is complete. If it is, an acknowledgement of receipt is issued; otherwise the authority requests additional information or rejects the dossier.
+L’évaluation dure # mois au plus.|The assessment takes no more than # months.
+Les compléments demandés sont à fournir dans les # mois. Passé ce délai, la demande est caduque.|Requested additional information must be provided within # months. After that, the application lapses.
+Une prolongation se demande par écrit. Si le nouveau délai est dépassé, la demande est rejetée et il faut en déposer une autre.|An extension is requested in writing. If the new deadline is missed, the application is rejected and a new one must be submitted.
+L’AMM est valable # ans. Elle devient caduque si le produit n’est pas exploité pendant # ans.|The MA is valid for # years. It lapses if the product is not marketed for # years.
+Le renouvellement se demande au moins # jours avant l’expiration. À défaut, l’AMM est suspendue.|Renewal must be requested at least # days before expiry. Otherwise the MA is suspended.
+Le maintien au registre national se demande au moins # mois avant l’échéance, avec le paiement des frais annuels.|Retention in the national register must be requested at least # month before the due date, with payment of the annual fee.
+Un formulaire par produit|One form per product
+Code ATC exact|Correct ATC code
+Nom et adresse complète de tous les fabricants, substance active comprise|Name and full address of all manufacturers, including the active substance
+Représentant technique local au Burundi|Local technical representative in Burundi
+Même nom commercial que dans le reste du dossier|Same trade name as in the rest of the dossier
+Signée par le titulaire ou le fabricant|Signed by the MA holder or the manufacturer
+Papier et version électronique, en français ou en anglais|Paper and electronic version, in French or English
+Mandat en cours de validité|Mandate currently valid
+Au nom du représentant local qui dépose|In the name of the local representative submitting the application
+Certificat de produit pharmaceutique au modèle OMS|Certificate of pharmaceutical product in the WHO format
+Copie notariée|Notarised copy
+En cours de validité au jour du dépôt|Valid on the day of submission
+Site du fabricant du produit fini|Site of the finished product manufacturer
+Copie notariée et en cours de validité|Notarised and currently valid copy
+Même adresse que sur le formulaire|Same address as on the form
+Montant conforme au tarif en vigueur|Amount in line with the current fee schedule
+Versement crédité sur le compte de l’autorité|Payment credited to the authority's account
+Dans au moins une langue officielle du Burundi|In at least one official language of Burundi
+DCI, forme, teneur en principes actifs, quantité contenue|INN, dosage form, active substance content, quantity contained
+Numéro de lot, date de péremption, conditions de conservation|Batch number, expiry date, storage conditions
+Nom du fabricant réel|Name of the actual manufacturer
+Excipients à effet notoire (lactose, par exemple)|Excipients with known effect (lactose, for example)
+Conditionnements primaire et secondaire de ce produit|Primary and secondary packaging of this product
+Conforme au RCP|Consistent with the SmPC
+Durée de conservation indiquée|Shelf life stated
+Notice de ce produit, et non d’un autre|Leaflet for this product, not another one
+Rubrique 6.1 : excipients identiques à la composition|Section 6.1: excipients identical to the composition
+Rubrique 6.5 : tout le conditionnement décrit|Section 6.5: all packaging described
+Code ATC et nom commercial identiques au formulaire|ATC code and trade name identical to the form
+Attestation du prix grossiste hors taxe (PGHT)|Wholesale price excluding tax statement (PGHT)
+Prix du produit fini, par présentation|Price of the finished product, per presentation
+Devise et présentation précisées|Currency and presentation stated
+Liste des pays où le produit est autorisé|List of countries where the product is authorised
+Pays, statut, dates, avec les AMM notariées|Countries, status and dates, with notarised MAs
+Demandes en cours, refus et retraits déclarés|Pending applications, refusals and withdrawals declared
+Copies notariées des AMM|Notarised copies of the MAs
+Preuve d’approbation par une autorité de référence ou l’OMS|Evidence of approval by a reference authority or WHO
+Préqualification OMS, autorité reconnue, rapport d’évaluation|WHO prequalification, recognised authority, assessment report
+Rapport d’évaluation partagé, pour une procédure abrégée|Shared assessment report, for an abridged procedure
+Déclaration de conformité aux dossiers autorisés dans la région|Declaration of sameness with dossiers authorised in the region
+Même dossier et même nom commercial que dans les autres pays de l’EAC|Same dossier and same trade name as in the other EAC countries
+Utile si le produit est autorisé au Kenya, en Ouganda ou en Tanzanie|Useful if the product is authorised in Kenya, Uganda or Tanzania
+Échantillons commerciaux du produit|Commercial samples of the product
+Modèle vente, avec certificat d’analyse|Sale pack, with certificate of analysis
+Nombre suffisant pour une analyse complète et une répétition|Sufficient number for one full analysis and one repeat
+Péremption suffisante au jour du dépôt|Sufficient remaining shelf life on the day of submission
+Table des matières des modules 1 à 5|Table of contents of Modules 1 to 5
+Pièces, volumes et onglets|Documents, volumes and tabs
+CTD présenté en 5 modules séparés|CTD presented in 5 separate modules
+Déclaration et informations sur les experts|Expert declaration and information
+Experts des résumés du Module 2|Experts for the Module 2 summaries
+Déclaration signée, formation et expérience|Signed declaration, training and experience
+CEP et lettre d’accès|CEP and letter of access
+Certificat de conformité à la Pharmacopée européenne, si disponible|Certificate of suitability to the European Pharmacopoeia, if available
+Période de recontrôle indiquée, sinon études de stabilité|Re-test period stated, otherwise stability studies
+Quantité et pourcentage de chaque composant|Quantity and percentage of each component
+Excipients conformes à une pharmacopée reconnue (BP, USP, Ph. Eur., Ph. Int.)|Excipients compliant with a recognised pharmacopoeia (BP, USP, Ph. Eur., Ph. Int.)
+Formule du lot, contrôles en cours, étapes critiques et produits intermédiaires|Batch formula, in-process controls, critical steps and intermediates
+Datées, signées, avec numéro et version en vigueur|Dated, signed, with current number and version
+Une par fabricant de substance active|One per active substance manufacturer
+Substances apparentées selon la monographie citée|Related substances according to the cited monograph
+Substance active et produit fini|Active substance and finished product
+Au moins 2 lots pilotes ou industriels, et les lots mis en stabilité|At least 2 pilot or production batches, plus the stability batches
+Produit fini : au moins 3 lots consécutifs, commerciaux ou pilotes|Finished product: at least 3 consecutive commercial or pilot batches
+Accélérée (40 °C / 75 % HR) et long terme (30 °C / 75 % HR)|Accelerated (40 °C / 75 % RH) and long term (30 °C / 75 % RH)
+Impuretés et substances apparentées comprises|Impurities and related substances included
+Couvre la durée de conservation demandée|Covers the requested shelf life
+Résultats datés et signés|Results dated and signed
+Libération et péremption|Release and shelf life
+Datées, signées, avec numéro et version|Dated, signed, with number and version
+Impuretés spécifiées, non spécifiées et totales|Specified, unspecified and total impurities
+Spécifications du produit fini, et non de la substance active|Specifications of the finished product, not of the active substance
+Protocole ou rapport de validation (3.2.P.3.5)|Validation protocol or report (3.2.P.3.5)
+Matériau du conditionnement secondaire et taille du conditionnement (3.2.P.7)|Secondary packaging material and pack size (3.2.P.7)
+Études de stabilité de la substance active|Active substance stability studies
+Accélérée et long terme (3.2.S.7)|Accelerated and long term (3.2.S.7)
+Au moins 3 lots consécutifs|At least 3 consecutive batches
+Couvre toute la période de recontrôle|Covers the full re-test period
+Rapport de développement pharmaceutique|Pharmaceutical development report
+Section 3.2.P.2, complet et signé|Section 3.2.P.2, complete and signed
+Études comparatives avec le produit de référence|Comparative studies with the reference product
+Choix des excipients et des conservateurs justifié|Choice of excipients and preservatives justified
+Informations sur le produit de référence|Reference product information
+Innovateur ou comparateur, selon OMS TRS 992, annexe 8|Innovator or comparator, according to WHO TRS 992, Annex 8
+Nom de marque, fabricant et son adresse|Brand name, manufacturer and address
+Numéro de lot et date de péremption|Batch number and expiry date
+Dossiers de lot maître et exécuté|Master and executed batch records
+Lot exécuté rempli, daté et signé|Executed batch record completed, dated and signed
+Protocole et engagement de stabilité|Stability protocol and commitment
+Suivi après autorisation (3.2.P.8.2)|Post-approval follow-up (3.2.P.8.2)
+Premier lot industriel placé en stabilité à long terme|First production batch placed on long-term stability
+Engagement à transmettre les résultats restants|Commitment to submit the remaining results
+Plan annuel de gestion des risques|Annual risk management plan
+Bioéquivalence ou justification de dispense|Bioequivalence or biowaiver justification
+Rapport d’étude contre le produit de référence, ou biowaiver|Study report against the reference product, or biowaiver
+Rapport complet au Module 5|Full report in Module 5
+Plan de surveillance après commercialisation|Post-marketing surveillance plan
+Pharmacovigilance passive|Passive pharmacovigilance
+Justification de l’association à dose fixe|Fixed-dose combination justification
+Intérêt de l’association, bénéfices et risques|Rationale for the combination, benefits and risks
+À fournir si aucun produit de référence ne contient l’association|To be provided if no reference product contains the combination
+Dossier technique au format STED|Technical dossier in STED format
+Guide EAC des dispositifs médicaux, annexe III|EAC medical device guideline, Annex III
+Version électronique|Electronic version
+Conformité aux principes essentiels de sécurité et de performance|Compliance with the essential principles of safety and performance
+Caractéristiques et performances|Characteristics and performance
+Évaluation biologique|Biological evaluation
+Données de biocompatibilité complètes|Complete biocompatibility data
+Système de management de la qualité et gestion des risques|Quality management system and risk management
+Sévérité, probabilité, détectabilité|Severity, probability, detectability
+Stabilité du dispositif|Device stability
+Durée de conservation, en cours d’utilisation, au transport|Shelf life, in-use and transport stability
+Déclaration de conformité ou certificat CE|Declaration of conformity or CE certificate
+En cours de validité|Currently valid
+Attestations des intervenants de la fabrication|Statements from the parties involved in manufacturing
+Fabrication, matières premières, articles de conditionnement|Manufacturing, raw materials, packaging components
+Désignation du responsable de matériovigilance|Appointment of the medical device vigilance officer
+Au Burundi|In Burundi
+Ordonnance #, Courriers de l’ABREMA|Ordinance #, ABREMA letters
+Guide EAC|EAC guideline
+Guide EAC, Courriers de l’ABREMA|EAC guideline, ABREMA letters
+Courriers de l’ABREMA|ABREMA letters
+Ordonnance #, Guide EAC, Courriers de l’ABREMA|Ordinance #, EAC guideline, ABREMA letters
+Ordonnance #, Guide EAC|Ordinance #, EAC guideline`;
 let L='fr';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')localStorage.setItem(KEY,q);L=localStorage.getItem(KEY)==='en'?'en':'fr'}catch(e){}
 const N='(\\d[\\d/.,: \\u00a0\\u202f]*\\d|\\d)',DD=new Map(),norm=s=>s.replace(/[\s\u00a0\u202f]+/g,' ').replace(/’/g,"'").trim(),D=new Map(),P=[];
 for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i<0)continue;const f=norm(l.slice(0,i)),e=l.slice(i+1).replace(/'/g,'’');
